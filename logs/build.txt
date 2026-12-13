@@ -1,0 +1,536 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+BLBC/Geometry.lean 07BB4E9A86534CDAD40254333A8FD55798A7C93F72CA1747A5AB650F9C4F5FB4
+BLBC/Small.lean 10129B8B8AAD471D5E4DC7C38124651BDBDC16C9AB7DD48E3C8EA8C71A3290B8
+BLBC/Projective.lean 1413340FE96C9538A4E3233B5DD4D6169C4CAD38DE3DD12E4F17597650B74D93
+BLBC/Triples.lean 064F5AEB9585201C46DC494C93B77DD70128E63C3A982AF4BB074C7E5C7ECF9B
+BLBC/Rank.lean 85174897626129DCCA53BBC503D82EF2A794048061CE164AC5FDD7C21BF5ED47
+BLBC/Forest.lean 5B7F6A5A3062DC09DCB8F3B1A8D2A0D438E59B156787BED54DCD240AB1D18C35
+BLBC/Sampling.lean D7B9D24EA0335CED612A9D8A245B9384EFB930FC2A9F698FBE4000A1F9442214
+BLBC/Incidence.lean 435CE8150DFDB0814ACC94733719EB0E3A5C95AF91695D20DE7BBC6419118E44
+BLBC/Fourier.lean B3FE0C0CCA871668FB91278957D0274378E68E478CD51A94883358ABD695E76A
+BLBC/Cone.lean 5B3BA451859F809AE7BC238921A6B900FA918780ECF268A6B7C6AFA70A972B50
+BLBC/LocalMatch.lean 140410C38CA515AA9693116517E93DAE0EB95A1D711236123D37B5130CB35313
+BLBC/OrderCut.lean 441DD001DFEE9D151B7F7467B4DA36D5732B8CD7857FB8E0FA654A2802EBAA54
+BLBC/Thin.lean D5AB19C9873D17090BF47EBA88302D6ACD910A84E84FB818B53BC2544D068F8E
+BLBC/Merge.lean A6AA49C8FD29A4F7DCB01C9BC6B8F611FB6917EAC5C93A857DA6E3ACA8B1C392
+BLBC/Gap.lean 8965B02D0DC5DF22C8FC2ABC72134F86E2D28073C6FE06A259860C1E56D438AE
+BLBC/Tail.lean D80FDB73A10F63ECA5952DD70D890DD238956AAFCB373D6195D50B7FF1CF4D7A
+BLBC/Window.lean 1ED9A21EC87DB186E3BD9F669683ACFC87CE35C39B2318A16B6C40EB50BF683A
+BLBC/RankBands.lean 928810888F7FBF523FEE45981529B6D6F616B7055B192FD3E1FBC5D9DBE3B521
+BLBC/GapCut.lean 62CF54A55EDCA579F000E897D9F9585CD3F38C887207C7E57451734F7E0DAE6B
+BLBC/LineCap.lean 73F6FD25D068A4B3ED32D6176984B676203991CA6CDDCFD38FD901E63AB4D05C
+BLBC/Quadrant.lean 0EE9778B6DCE8B07DE57C7BCECAFC49EB676CA22F0A439B1C4DF66B4764E03D5
+BLBC/Rebox.lean F44809722C9BC4E7F85E010A1219A1FEAE050C1ECA0E95CD9EFC128B8A3B5CF8
+BLBC/Directions.lean 4608D0015910082C2A222889C72E9DB02F0DA1D69BBA78DB268EEFAD49DB18DB
+BLBC/SpanCap.lean EC43775461616C8A1699D544A5308F0CFEF2504A6DDBC014A84AE4220CF75DC8
+BLBC/SpanFloor.lean 80E8B218838AA80FBE57955D130E23021E35A207941A69AA5FDD3E8C4DEEE85A
+BLBC/Crop.lean C784CFF7AC1795B22B386B7F1C5A701908DB4728904A5A85111509657337240D
+BLBC/Normal.lean 32DFBA0F29BFF91F7EA59E21418FCD83DE8EF317F57CCFE8505371CE3C199337
+BLBC/Square.lean 7A086E4F271DC124267EEFB22D0178E441A039C6A04A86F5A858987FCDBD6ED8
+BLBC/UniformTilt.lean 6012BAAB3DF2221CBD2CE32AF1B42D653BFF593B242CA858A1C5352F8A5D8C4D
+BLBC/TiltFloor.lean 294D71AAC798B04EBB227E5B39EBFD4E73FAE83E7F47386C85DC4091C85E6359
+BLBC/NoFrame.lean 9EBDF19EC2EE33D37DE764D9A3946EA0927D2B32935FB9C5EA77DF609A80170D
+BLBC/Sequence.lean 9EF64A6BCB6D58776171D8EA4B47C8EB3C7E31DA67771198EDA5B61A46EC9892
+BLBC/SeqUpper.lean FEBE6472BA310DEB03223388597EEEFB050F804AC321B2A66ED063C40F8C534B
+BLBC/SeqTails.lean 0160493A86B0D819EAE35260F855834A2B9093046F564B49419A82E8076E3E34
+BLBC/Extract.lean 105D53BC8EA30734B3ADD7147F6016F4C5181BA210E0DFE3482109395F6737A0
+BLBC/LimitTails.lean A7A7A6A0D79B6EEE883B8612E9940AB4662F2FA896624D60187635255DEAC0D5
+BLBC/RankLimit.lean 062C620839AB7DEFD8C933608D44EC21A9F6AF672852C3A6288F3526423FAB87
+BLBC/NoSample.lean B3B3E38E4701709BBC807D92C02EF969499A44A000A4193D08DD4CAB4E0B0F72
+BLBC/CloudRank.lean 1F69ED75405927FB3CB06172147E7EEDC8B395A1C5F636048321F5FE5E2DC7BB
+BLBC/CloudSample.lean 3E24CE5BE6878CE67D2F735BAC8E76142FCD489D995BF0CF5CC4E72FB51F9483
+BLBC/BlockGap.lean E24D74A94315F565D4319EE6C327E1EFE8FB5E881A6165A3EA4E71AB5EC6EF35
+BLBC/Listed.lean 1207B2ECC2948B4B5294D1C3C32B6F792D3F15BB4F1CAD476F5D151243B68409
+BLBC/BoxBound.lean 024C4A8F0DA6574C2F5091EA3BAD20A10828FE81A0E9630D6317419238150CD5
+BLBC/Center.lean 13DED1EB6153A7B3E940D89D63E73ABCAB059403501648C38553D4C7B9DC2120
+BLBC/Pigeon.lean F3ADD2672079D0516106F19C83EDA5804162CF2FC4B8EAF373DD3CC98766976A
+BLBC/BlockBound.lean 40A1C24E3BF391D86EF2FDF23DFA93D7753C78EEC234A1C8D427F32895BA9567
+BLBC/PairBins.lean 7DD5E42BADAFFDA10E48BFAD89933F4822C9D328B77C20B56DBE7B777F6FDD57
+BLBC/Untie.lean D11EC97ACCF57D800AA1AC0F5334B0E47B369948311EEA31C659EED811876F5F
+BLBC/LevelBlocks.lean 1129327C7D6E553A13DFA76CFAAEDE0984ABB67F29F484D7C65A131833393D4C
+BLBC/FanMap.lean FF9CCC4846E1948258F1702CA2B22959237F525A4C023DFA07E6E29658BD8AA9
+BLBC/Vertical.lean 002813093F117170144FE95E8BE5A945088B9D239388CB73A5778D29A5C5EEC5
+BLBC/CentralGap.lean 1547F4DE096E7421220E4303C896434DBBE4751CCFB5BA40732534328EFD0148
+BLBC/Ranks.lean 75A30AB7DC9889934A48EBC0F154DF61E92B07714C87F45C901ED1BAE8A3294F
+BLBC/NearPairs.lean 01B366F831FD56710403143A6F3061F106E83898AEC5072928B510F0635FD317
+BLBC/Normalize.lean 1218989ECA07F83A8C84F2D4B3B24674727BB2944CC18E7C1482DFEBB79C32A4
+BLBC/FanCount.lean 8118BA8F8F36E3F32EF03CF0ADE7884367035B57962B89388C9E82E3771D368E
+BLBC/FanBound.lean BACBBAC27E4E27DFD6FF5C6EE18AB960DE2D520D95EC71250CAEF2C43A2DDEA7
+BLBC/Reduction.lean 7CCB7D68B1F5B4DB9AAE430536E13C0C8ADC4CA20997B31266A50264AF4B839C
+BLBC/ListExists.lean 33E7FFDD8E65B01FE14FB4303960C0E57F18F3E472D181A998253ADCAE3BB476
+BLBC/SlabSize.lean 4A93FC7E3EEA519A202B0F5C99E3DD924050317A3A22AC9FE93A9508A561E869
+BLBC/Squash.lean 3B8AA3268EEC3DBF66CE55908C68A2D1A9E0D1FF8E99BEF913054DC56E3E4E43
+BLBC/Fifths.lean BA89A23A13A2EB5791A7295587D425200F67030715A4431048F11B01D0B7ADC4
+BLBC/Endpoints.lean 565E7E9CBBA1A37FC0EE8C700A18B06E7BE1DBF0496DD9DA283A8202CDF72D2D
+BLBC/Fit.lean E5273FDED8E7BFAB6653CDBCFFA271C37A403A424F4C3D37AFE1490721F61431
+BLBC/Bisect.lean 06C4037F55BAD51F6AD6223B006BF2D8991290E1CD9DE00C31F90E913360C2CE
+BLBC/TripleBlock.lean 458B1F4971AB358CB155D5F4F1A5805475F1E43AC69817B3C1D9ABEBC68B55D2
+BLBC/Bulk.lean BDF9B8BCAD5452552218D82E1DD5F60717690CBC27E07017F7BDBB862A45A655
+BLBC/Diagonal.lean 7228E2AAAB5667E5F80E4450C6859289578CC1BEFF6B38CA42B347186975E21B
+BLBC/TripleBulk.lean 03AD80723AD9894C04A6163E9F8C04CE84C4BADEFE45E1C9AC2B651C2FFD6391
+BLBC/EndSeq.lean 09217C4D7C7A1BE0A41C55A3903D538799C00BBD496DABE4211AF3D1F29D3C11
+BLBC/SquashLift.lean AA5531E1ACE63DA2C552DC6740DF84205B267EB811A01C58BAD6F23ED0AFABA0
+BLBC/TiltMass.lean 6877BC9308C70EFF8A77ED76A242F4F11BEB3405B754B782F216128E0E75738F
+BLBC/Degrees.lean D9B373CD714295674E66675CD80108538EA4D624631A12A417467CE903D5BB38
+BLBC/Inside.lean 9D0D61BCD926153A67388669D03BD3D02E2589ACAB3D8C147BAACCD0807F2DBA
+BLBC/Mass.lean 6E874D2B70527CCCEED75246F4F4FDA0EBD992146A2DC494D3740C942E2173DF
+BLBC/Horizontal.lean 08FD2D65E854ADFEA89AE726FCA8291DE2CB73AFFB70AF6272D7C9D63287EC37
+BLBC/RefineTriple.lean 1C2E7995AFB2F0F1B040E71F51820C9FD1BD8EDB04DEA91F2CAB1A3E36F80737
+BLBC/BandExtract.lean C39F1CB1CA30757D3CBF6CDEFB92FAACF7F9C057B6BC4136E4E2ACD0DC7A19BF
+BLBC/RelativeFlat.lean 847E604F5FC49259EC2283DD2ADCDB9845604FC2475587D5703E005C94060DA6
+BLBC/MapTriples.lean E6CAE375F606022FF07856E8F13EB0996D6CB4BB3BD0BCE36474B9F0E9C64F67
+BLBC/Transfer.lean EFFE218B3244FF207F7A868E1741950DBC8B73CFB931CA3D0D406D62ABFE64E8
+BLBC/ChooseGaps.lean 5673F14F5766C56004120CA40E62FB2FF43FF6B6661E770DBD6FD8209A411BE8
+BLBC/FitThree.lean F7E213B7218ABE99CEF0EC67906E5AA5802926D13C448F48DD3665224C6CB371
+BLBC/FrameThree.lean 461663C65435E15716C30B6D5BFA7C64B830DD1A53440689A5529EE9A0816277
+BLBC/Bridge.lean C1011AA63DC94E9F5363775726AC595A661B52DBFB3518C720FE4B7400AFC944
+BLBC/CoverAtoms.lean 28655E36DCFE613E9BAB9E75DFFF494079459A5F6129926CF2890C9B2B5E04DE
+BLBC/TripleMass.lean 235E5C3BDFE452DC642CE4FFE9B5C70D7F72C163B731CD175E8D1663B8CC63D2
+BLBC/Extremum.lean 5F5CD6747D3D1951E84AFCDB31612E60FAB801FD658FE74BD8EF13AC74E8C9DD
+BLBC/BoxUnion.lean 56D04E7882072F736CA77907FE85EED76F803256D3A1713266867909DE1E7822
+BLBC/Quota.lean 6112A60733C8C6541C9D895E0B20F87C532FA7316971F18A066AA34FB5AC650F
+BLBC/BoxRemainder.lean 8401A43E80C76AC845B840895BA3A2FEAB101C8D4187869733F175CDE4C48C18
+BLBC/FiniteOverlap.lean 78A4B3A558D90D6165A54246B725645DFD97264F048D02ECA1F7A4BF95DD97C3
+BLBC/Packs.lean CCCAD3BB172F6BD8CE7418588E1747447D37D80A8ED5BB31E404FC0025660719
+BLBC/CloseLine.lean 0861DF8B686927D5855551EA38A3DEAAEA5B94D9D867E1ADA66EBC44E4CCB2C1
+BLBC/MiddleLaw.lean FC60688726665A2B9EB154D75A6A110927B5BAC9A41CA04C2243B882933F0CEC
+BLBC/PackOverlap.lean EDB1B0D27C9AFF93EBB5AED13D6C401DC87BB7636F633CA0A652EA05C3C8627A
+BLBC/Diffuse.lean D89F12D84F827248E81C3DC310D4658655832F1388E5772057D46AB867B0FD42
+BLBC/Cross.lean 985A76AA808A404F42585317087F94A690B1EF48A2BBC800C78E8C891F231D05
+BLBC/EqualLevel.lean 3A7E09F881F4C91B4AE6044AE6CD387DF1C8F4FECE4E93856A9CB541F30CA228
+BLBC/Three.lean 61EF55893A0FDCD39CBC3FC78CF84F3BAEB9F7ADABC03E5A414D0179652B9A3D
+BLBC/SplitMass.lean C9E225204337DAD6E88D34AA52346E91DEF5352C8F5A9EB0DCDB6264EC8CAA0D
+BLBC/RankWindow.lean 43DAC17560A4DBBF06D3F72E99EB8224DB6011A4990E101FA2A09C3C1196124A
+BLBC/Peak.lean 55E72BE4AB89C3128DB5A91A4024A6C7FCA252CC2A336F268B89F15E71659E0C
+BLBC/CrossMass.lean DD2FA9C3F35E2D5ED30E3C02AF39BB75AB6F3CDF4C689A4B5ED7A73E38D269C2
+BLBC/Divide.lean D6ED295C51AEA7949D535D4BD2472B993E452F8A4466B77612BDFABE5CC92D45
+BLBC/Minority.lean 6401A255BE54076A2946DEE42BB0DA4A19ACE2131D846137BC1D4E629B45AD38
+BLBC/HeightShell.lean 9419BD2917634EADE4D675D0A7D7B54EE8C5EC43D1524E9414E9A0B3C42446F3
+BLBC/PairCost.lean 5BBA0712CD19F8BF501D055BAD516641B2D56229326AC0F6C1B0A165B48B0E94
+BLBC/RankGrid.lean 7F26A0A33FE6324112218CA3639A6BC7CA4C112EA12A7A28968060DD73E26C78
+BLBC/MedianHeight.lean 97FF0BBAFF21516B33BF6F23E0BDF0EAA3C9D2DF64BDD6C306D9B2E9AAE71631
+BLBC/Saturated.lean 9F6EAEE122250AAF6F5519729B02E1DC17268DDDC81B7A625269CD8F286D045F
+BLBC/TinyAtoms.lean A5D7BAC9BAF0EF4A321EC71FB13A57AB5AC1B490798DF2BC961DF6B19A4CE1CD
+BLBC/Tight.lean 71EAB1E3109DA974D211CD33489997F77B4584DCDC33C8406EE03320FCA4B654
+BLBC/ExtremeSlice.lean A9B354274180180F2C886C05120FE0315B9E4B451BDD662A8158C0CEE84C871F
+BLBC/LineCollision.lean CC036674F26341F1CF5F71A6566E8FCBCFDF5B4A11E48A7FED5886F293A5166A
+BLBC/AboveSlice.lean 1AF6AA68C568A1878B6DC7846AEEDA5F9B9038F9C5D686B21035F999BE8C4BA3
+BLBC/DiffuseLine.lean 38B3564765FC1EE6F7DC775532A27C9938680FB65F742F4E550F4C9A12E42058
+BLBC/PencilLine.lean A6166BC51FD45E620C04E8998E4ABF87AE41F8D6125FB71C08A7472B38E31B93
+BLBC/Corner.lean B1A2F6D91E540B040FEB92756DBF76BEA26DA00DAD3A031973A68B496493C684
+BLBC/NoProjectedLine.lean 6A951CAEFA6F83E6B0CAB5DF38596BF58DC7BF42105C4C71A8AA56043BCF7956
+BLBC/CornerLine.lean 8F2973E04F250368E264F2A0E433DDE316570A03FF39649099EDF336AAF2D7D2
+BLBC/Reflect.lean EDABB8C278BEFEC70E74E7E4CA546EC34C91EE9E8B393F8911A9DCD7E77F1B51
+BLBC/Reheight.lean D7E00F895B5DCF7B16B31FC2E48A24F26788998ECB7ABB8601CD18342B64CA14
+BLBC/Planar.lean FDD2D5128C5CC896D423BC55FDF1416B687ED1E3A638D5EA387F499297DB3D2F
+BLBC/TrimHeight.lean 011FF4B75AFAC799749BC3C2A9FE49D08B36C7AD66A623CC4CA056B64D73D6BE
+BLBC/Mixed.lean 3662F762AD756ABFD898799FF69EF3553305270C686B41D79400553CF44BD9BA
+BLBC/Dispersion.lean 87700F8F94065789D90A555010139B82B4630B7D6054A2B8DDCE61EE274DFB2E
+BLBC/Before.lean EC0A3A33AB7D1AC55038A36ADEC21D43D7D23191DAF3F03D02A1B734333DD6C7
+BLBC/ChooseSpread.lean F259A997D79D4382DF7DAEFF106EE0A9801C652B79233D4ABAE4225401D42830
+BLBC/CollisionSample.lean 847BAEAAC5A183C6C41FF5FC0BBD7EAE580D5335E195849D170A760A903E43FF
+BLBC/FanEdges.lean C955874F857CA07E8CCE149F993BD23B94E2D39D76CD80050193B3985849A832
+BLBC/ForestSample.lean AEA9C72B5FC8D671AA498006959A82F0A4BCF2DE223A2C8A31E8DBAE5FA05677
+BLBC/HeightCover.lean 14E95F97549538C7AAA49FF6FD906283C4D16C247629F93BE63A86709EF47DF4
+BLBC/Invert.lean 5C75EB7BB5C60CA9955D7B736445B2627CDAB49463A85C49F270D0262064772B
+BLBC/OrderedBulk.lean 27207A9D882D0A8C051756C50EE98A3E07201070A7C485A2D91B3717F48AB0C5
+BLBC/OuterConstants.lean E8667115D5023691611A07B77EDEC5270BF1450F04CAC258ED2381C99A7EBD84
+BLBC/PairSample.lean C481CB402F66D90761833E5CD11804B69660F1DD8B95C57C689CDE51F114F9F7
+BLBC/SampleLimit.lean 35FD78584E5CF9243E2A48ED1591D275AD5EF06EEDDA6DB480D524E33AD27820
+BLBC/StretchConstants.lean 401A66F04EEEC6AE64C629F5A5F8D6DF60A28FC5A2598747ED75016883628543
+BLBC/Stripes.lean 088561A8208AA0B9368DD15B354BB2B12B8454E35977BCB1E61C20E065E19EF3
+BLBC/SwapOrder.lean 783606564BE2C4F59D0D4BFC42F557C87ED22983D0C76C3439D2234575578622
+BLBC/ThinRatios.lean A14C2E07573935318E0B6A750F2AC77FC97008EC87A83692CC528D487DDBE550
+BLBC/FifthsBisect.lean 230050A76F58AF3FB1DB7B68B95CFD0900E124B8FA3000D2F16BAEA3A04080F4
+BLBC/SpreadBand.lean 8A6453B4F2FF4B0713D69464C6F7AF2FF0766AF579729888F68F3E3830E4779D
+BLBC/Stretch.lean CB498340E7565259BD5582980BD657DB9DFF116F22BC4E597D7ABE66DFD0330A
+BLBC/GapRatio.lean 15CA78FEB8F9E476A1A5C229D2CA30368A19A942FE76535456DD51925FED1784
+BLBC/InnerBlock.lean B2D1F9C776C36F998936DD640A3259A42EEF9E5197E116DF829E6E8C8D7BAF37
+BLBC/InnerEdges.lean 5F6F7306D8E9E5791184171A26F845F0EB166C1FE360ACC40D2DAE0B43D4604E
+BLBC/JumpCover.lean 9483E9F3D45DA0C813F1A8A603FD6D2E71F373599A9276732F9ECE5FAECFB665
+BLBC/OuterEdges.lean 1DCCD1295A1B40332E27C203FD24C7172E12E1E7C762AFA30526B07CE7CFE47D
+BLBC/OuterJump.lean 84E1B33C08C992FBAB44C5D5B1C1021F0A82343E30E1D156B699565C97B5056D
+BLBC/Propagate.lean 701AACB19C1FF98699BEEF74463492DE81D112BD42325C71865D2ACD79DCC3F7
+BLBC/SampleEdges.lean 4897C05B83B2F7EAFE53A30EF701136F192E5B0114603E59B53560E0F1F4A375
+BLBC/ScaleOrder.lean 2FBE6319969E89874483E9C9B57AD6BD138BC0254FCB9F9A90F7204092D672B5
+BLBC/CoverCost.lean 0E0E559BD57A2722A22174BABE033A6B16D21453D09A3EFE0753158492C4B0C4
+BLBC/LastReduction.lean 477809D7F85E79F6012AA782773DCC580B9E7D9117B4CEBFEA108F05DBFC545B
+BLBC/MakeStripes.lean D99495601AC6D1A26E52FD88F4C9204DFE7571DA5D9633C8A7705C570DAA321D
+BLBC/NoStretch.lean 0BCAD297B9C1AE612DE9F264FCFC05B6BFB9782CCE778FCF275A92AB8D095F01
+BLBC/StretchProof.lean F9E7339E27B0CC86C9CEA767A9B4A79F4254993455977FE040025E960F3B8C04
+BLBC/Main.lean E86559AD3B2BB95C2FAFB4197820409272F9A8505D1DDEC5DF6D7468DE2B6547
+BLBC.lean F5E76AA16901702CF3E39EEF793BCE9AB4FB56FBFF1DBB408F6D3B5B7556084E
+Audit.lean E7E5318D830B2748DE96B0F91BF72F706F632C89BF832EAD3A8043CEA5AE3965
+BLBC.Geometry declarations=42, kernel theorems (including generated)=24
+BLBC.Small declarations=16, kernel theorems (including generated)=13
+BLBC.Projective declarations=56, kernel theorems (including generated)=19
+BLBC.Triples declarations=31, kernel theorems (including generated)=16
+BLBC.Rank declarations=37, kernel theorems (including generated)=32
+BLBC.Forest declarations=21, kernel theorems (including generated)=12
+BLBC.Sampling declarations=50, kernel theorems (including generated)=35
+BLBC.Incidence declarations=66, kernel theorems (including generated)=45
+BLBC.Fourier declarations=40, kernel theorems (including generated)=25
+BLBC.Cone declarations=31, kernel theorems (including generated)=15
+BLBC.LocalMatch declarations=2, kernel theorems (including generated)=1
+BLBC.OrderCut declarations=8, kernel theorems (including generated)=8
+BLBC.Thin declarations=12, kernel theorems (including generated)=6
+BLBC.Merge declarations=47, kernel theorems (including generated)=23
+BLBC.Gap declarations=10, kernel theorems (including generated)=10
+BLBC.Tail declarations=7, kernel theorems (including generated)=6
+BLBC.Window declarations=15, kernel theorems (including generated)=3
+BLBC.RankBands declarations=34, kernel theorems (including generated)=34
+BLBC.GapCut declarations=12, kernel theorems (including generated)=12
+BLBC.LineCap declarations=17, kernel theorems (including generated)=17
+BLBC.Quadrant declarations=23, kernel theorems (including generated)=14
+BLBC.Rebox declarations=5, kernel theorems (including generated)=5
+BLBC.Directions declarations=10, kernel theorems (including generated)=10
+BLBC.SpanCap declarations=34, kernel theorems (including generated)=33
+BLBC.SpanFloor declarations=21, kernel theorems (including generated)=21
+BLBC.Crop declarations=4, kernel theorems (including generated)=4
+BLBC.Normal declarations=2, kernel theorems (including generated)=1
+BLBC.Square declarations=7, kernel theorems (including generated)=7
+BLBC.UniformTilt declarations=3, kernel theorems (including generated)=3
+BLBC.TiltFloor declarations=3, kernel theorems (including generated)=3
+BLBC.NoFrame declarations=6, kernel theorems (including generated)=5
+BLBC.Sequence declarations=20, kernel theorems (including generated)=4
+BLBC.SeqUpper declarations=9, kernel theorems (including generated)=9
+BLBC.SeqTails declarations=33, kernel theorems (including generated)=33
+BLBC.Extract declarations=2, kernel theorems (including generated)=2
+BLBC.LimitTails declarations=7, kernel theorems (including generated)=7
+BLBC.RankLimit declarations=22, kernel theorems (including generated)=20
+BLBC.NoSample declarations=8, kernel theorems (including generated)=8
+BLBC.CloudRank declarations=14, kernel theorems (including generated)=3
+BLBC.CloudSample declarations=16, kernel theorems (including generated)=15
+BLBC.BlockGap declarations=18, kernel theorems (including generated)=18
+BLBC.Listed declarations=19, kernel theorems (including generated)=19
+BLBC.BoxBound declarations=5, kernel theorems (including generated)=2
+BLBC.Center declarations=4, kernel theorems (including generated)=3
+BLBC.Pigeon declarations=5, kernel theorems (including generated)=5
+BLBC.BlockBound declarations=9, kernel theorems (including generated)=9
+BLBC.PairBins declarations=2, kernel theorems (including generated)=2
+BLBC.Untie declarations=2, kernel theorems (including generated)=2
+BLBC.LevelBlocks declarations=12, kernel theorems (including generated)=12
+BLBC.FanMap declarations=16, kernel theorems (including generated)=11
+BLBC.Vertical declarations=5, kernel theorems (including generated)=5
+BLBC.CentralGap declarations=15, kernel theorems (including generated)=15
+BLBC.Ranks declarations=13, kernel theorems (including generated)=12
+BLBC.NearPairs declarations=3, kernel theorems (including generated)=3
+BLBC.Normalize declarations=10, kernel theorems (including generated)=10
+BLBC.FanCount declarations=7, kernel theorems (including generated)=7
+BLBC.FanBound declarations=5, kernel theorems (including generated)=5
+BLBC.Reduction declarations=26, kernel theorems (including generated)=24
+BLBC.ListExists declarations=9, kernel theorems (including generated)=9
+BLBC.SlabSize declarations=24, kernel theorems (including generated)=24
+BLBC.Squash declarations=9, kernel theorems (including generated)=7
+BLBC.Fifths declarations=19, kernel theorems (including generated)=16
+BLBC.Endpoints declarations=8, kernel theorems (including generated)=8
+BLBC.Fit declarations=2, kernel theorems (including generated)=2
+BLBC.Bisect declarations=11, kernel theorems (including generated)=11
+BLBC.TripleBlock declarations=22, kernel theorems (including generated)=19
+BLBC.Bulk declarations=13, kernel theorems (including generated)=4
+BLBC.Diagonal declarations=3, kernel theorems (including generated)=3
+BLBC.TripleBulk declarations=6, kernel theorems (including generated)=4
+BLBC.EndSeq declarations=1, kernel theorems (including generated)=1
+BLBC.SquashLift declarations=3, kernel theorems (including generated)=3
+BLBC.TiltMass declarations=4, kernel theorems (including generated)=4
+BLBC.Degrees declarations=26, kernel theorems (including generated)=20
+BLBC.Inside declarations=3, kernel theorems (including generated)=2
+BLBC.Mass declarations=9, kernel theorems (including generated)=8
+BLBC.Horizontal declarations=18, kernel theorems (including generated)=5
+BLBC.RefineTriple declarations=11, kernel theorems (including generated)=5
+BLBC.BandExtract declarations=12, kernel theorems (including generated)=11
+BLBC.RelativeFlat declarations=7, kernel theorems (including generated)=6
+BLBC.MapTriples declarations=2, kernel theorems (including generated)=2
+BLBC.Transfer declarations=3, kernel theorems (including generated)=3
+BLBC.ChooseGaps declarations=6, kernel theorems (including generated)=6
+BLBC.FitThree declarations=5, kernel theorems (including generated)=4
+BLBC.FrameThree declarations=12, kernel theorems (including generated)=10
+BLBC.Bridge declarations=6, kernel theorems (including generated)=5
+BLBC.CoverAtoms declarations=3, kernel theorems (including generated)=3
+BLBC.TripleMass declarations=23, kernel theorems (including generated)=14
+BLBC.Extremum declarations=22, kernel theorems (including generated)=12
+BLBC.BoxUnion declarations=3, kernel theorems (including generated)=3
+BLBC.Quota declarations=9, kernel theorems (including generated)=6
+BLBC.BoxRemainder declarations=35, kernel theorems (including generated)=16
+BLBC.FiniteOverlap declarations=41, kernel theorems (including generated)=28
+BLBC.Packs declarations=29, kernel theorems (including generated)=15
+BLBC.CloseLine declarations=3, kernel theorems (including generated)=3
+BLBC.MiddleLaw declarations=4, kernel theorems (including generated)=4
+BLBC.PackOverlap declarations=2, kernel theorems (including generated)=1
+BLBC.Diffuse declarations=2, kernel theorems (including generated)=2
+BLBC.Cross declarations=5, kernel theorems (including generated)=4
+BLBC.EqualLevel declarations=9, kernel theorems (including generated)=9
+BLBC.Three declarations=3, kernel theorems (including generated)=3
+BLBC.SplitMass declarations=12, kernel theorems (including generated)=12
+BLBC.RankWindow declarations=20, kernel theorems (including generated)=19
+BLBC.Peak declarations=3, kernel theorems (including generated)=3
+BLBC.CrossMass declarations=7, kernel theorems (including generated)=7
+BLBC.Divide declarations=5, kernel theorems (including generated)=5
+BLBC.Minority declarations=16, kernel theorems (including generated)=8
+BLBC.HeightShell declarations=10, kernel theorems (including generated)=10
+BLBC.PairCost declarations=18, kernel theorems (including generated)=16
+BLBC.RankGrid declarations=35, kernel theorems (including generated)=27
+BLBC.MedianHeight declarations=8, kernel theorems (including generated)=8
+BLBC.Saturated declarations=11, kernel theorems (including generated)=7
+BLBC.TinyAtoms declarations=2, kernel theorems (including generated)=2
+BLBC.Tight declarations=3, kernel theorems (including generated)=3
+BLBC.ExtremeSlice declarations=4, kernel theorems (including generated)=3
+BLBC.LineCollision declarations=3, kernel theorems (including generated)=3
+BLBC.AboveSlice declarations=2, kernel theorems (including generated)=2
+BLBC.DiffuseLine declarations=3, kernel theorems (including generated)=3
+BLBC.PencilLine declarations=7, kernel theorems (including generated)=5
+BLBC.Corner declarations=2, kernel theorems (including generated)=2
+BLBC.NoProjectedLine declarations=3, kernel theorems (including generated)=3
+BLBC.CornerLine declarations=1, kernel theorems (including generated)=1
+BLBC.Reflect declarations=6, kernel theorems (including generated)=6
+BLBC.Reheight declarations=5, kernel theorems (including generated)=5
+BLBC.Planar declarations=2, kernel theorems (including generated)=2
+BLBC.TrimHeight declarations=4, kernel theorems (including generated)=4
+BLBC.Mixed declarations=5, kernel theorems (including generated)=5
+BLBC.Dispersion declarations=18, kernel theorems (including generated)=8
+BLBC.Before declarations=5, kernel theorems (including generated)=2
+BLBC.ChooseSpread declarations=4, kernel theorems (including generated)=4
+BLBC.CollisionSample declarations=10, kernel theorems (including generated)=10
+BLBC.FanEdges declarations=1, kernel theorems (including generated)=1
+BLBC.ForestSample declarations=1, kernel theorems (including generated)=1
+BLBC.HeightCover declarations=6, kernel theorems (including generated)=6
+BLBC.Invert declarations=11, kernel theorems (including generated)=7
+BLBC.OrderedBulk declarations=21, kernel theorems (including generated)=21
+BLBC.OuterConstants declarations=7, kernel theorems (including generated)=7
+BLBC.PairSample declarations=12, kernel theorems (including generated)=8
+BLBC.SampleLimit declarations=1, kernel theorems (including generated)=1
+BLBC.StretchConstants declarations=14, kernel theorems (including generated)=14
+BLBC.Stripes declarations=15, kernel theorems (including generated)=6
+BLBC.SwapOrder declarations=4, kernel theorems (including generated)=4
+BLBC.ThinRatios declarations=8, kernel theorems (including generated)=7
+BLBC.FifthsBisect declarations=18, kernel theorems (including generated)=18
+BLBC.SpreadBand declarations=9, kernel theorems (including generated)=9
+BLBC.Stretch declarations=9, kernel theorems (including generated)=7
+BLBC.GapRatio declarations=6, kernel theorems (including generated)=6
+BLBC.InnerBlock declarations=22, kernel theorems (including generated)=22
+BLBC.InnerEdges declarations=8, kernel theorems (including generated)=8
+BLBC.JumpCover declarations=6, kernel theorems (including generated)=6
+BLBC.OuterEdges declarations=10, kernel theorems (including generated)=10
+BLBC.OuterJump declarations=8, kernel theorems (including generated)=8
+BLBC.Propagate declarations=8, kernel theorems (including generated)=8
+BLBC.SampleEdges declarations=10, kernel theorems (including generated)=10
+BLBC.ScaleOrder declarations=7, kernel theorems (including generated)=5
+BLBC.CoverCost declarations=1, kernel theorems (including generated)=1
+BLBC.LastReduction declarations=4, kernel theorems (including generated)=4
+BLBC.MakeStripes declarations=11, kernel theorems (including generated)=11
+BLBC.NoStretch declarations=13, kernel theorems (including generated)=13
+BLBC.StretchProof declarations=4, kernel theorems (including generated)=4
+BLBC.Main declarations=3, kernel theorems (including generated)=3
+BLBC declarations=0, kernel theorems (including generated)=0
+AUDIT_PASS roots=1810, theorem declarations including generated=1483, axioms=[propext, Quot.sound, Classical.choice]
+def BLBC.Conjecture : Prop :=
+∀ (k l : ℕ), 0 < k → 0 < l → BLBC.Threshold k l
+def BLBC.Threshold : ℕ → ℕ → Prop :=
+fun k l => ∃ N, ∀ (P : BLBC.Cloud), N ≤ Finset.card P → BLBC.BigLine P l ∨ BLBC.BigClique P k
+def BLBC.BigLine : BLBC.Cloud → ℕ → Prop :=
+fun P l => ∃ a b c D, (a ≠ 0 ∨ b ≠ 0) ∧ D ⊆ P ∧ l ≤ Finset.card D ∧ ∀ x ∈ D, a * x.1 + b * x.2 = c
+def BLBC.Clique : BLBC.Cloud → BLBC.Cloud → Prop :=
+fun P S => S ⊆ P ∧ ∀ x ∈ S, ∀ y ∈ S, x ≠ y → BLBC.Sees P x y
+def BLBC.Sees : BLBC.Cloud → BLBC.Point → BLBC.Point → Prop :=
+fun P x y => ∀ z ∈ P, z ∉ openSegment ℝ x y
+BLBC.exterior_blocks {k l N : ℕ} (ih : ∀ (S : BLBC.Cloud), N ≤ Finset.card S → BLBC.BigLine S l ∨ BLBC.BigClique S k)
+  {P : BLBC.Cloud} (hb : BLBC.Bad P (k + 1) l) {x : BLBC.Point} (hx : x ∈ P) (q : ℕ) (D : BLBC.Cloud)
+  (hd : BLBC.ClosedIn D P) (hout : x ∉ D) (hq : q * N ≤ Finset.card D) :
+  ∃ F ⊆ D, Finset.card F = q ∧ ∀ y ∈ F, ¬BLBC.Sees P x y
+BLBC.threshold_three (l : ℕ) : BLBC.Threshold 3 l
+BLBC.threshold_small_line (k l : ℕ) (hl : l ≤ 3) : BLBC.Threshold k l
+BLBC.Incidence.eventually_largest_atoms_of_overlap_tendsto_one.{u_1} {ι : Type u_1} {l : Filter ι} (a b c : ι → ℝ → ℝ)
+  (ha : ∀ (n : ι) (x : ℝ), 0 ≤ a n x) (hb : ∀ (n : ι) (x : ℝ), 0 ≤ b n x) (hc : ∀ (n : ι) (x : ℝ), 0 ≤ c n x)
+  (has : ∀ (n : ι), HasSum (a n) 1) (hbs : ∀ (n : ι), HasSum (b n) 1) (hcs : ∀ (n : ι), HasSum (c n) 1)
+  (h : Filter.Tendsto (fun n => BLBC.Incidence.additiveOverlap (a n) (b n) (c n)) l (nhds 1)) {η : ℝ} (hη : 0 < η) :
+  ∀ᶠ (n : ι) in l,
+    ∃ i j k,
+      i + j = k ∧
+        (∀ (x : ℝ), x ≠ i → a n x < a n i) ∧
+          (∀ (x : ℝ), x ≠ j → b n x < b n j) ∧
+            (∀ (x : ℝ), x ≠ k → c n x < c n k) ∧ 1 - η ≤ a n i ∧ 1 - η ≤ b n j ∧ 1 - η ≤ c n k
+BLBC.no_regular_stable_family {F : Set BLBC.Sites} {m : ℕ} (hne : F.Nonempty) (hreg : ∀ X ∈ F, BLBC.Regular m X)
+  (hstab : BLBC.Stable m F) : False
+def BLBC.FrameClass : ℕ → ℝ → Set BLBC.Sites :=
+fun m K => {X | BLBC.LocFin X ∧ BLBC.Tails X ∧ BLBC.OrderedWindows m K X}
+def BLBC.OrderedWindows : ℕ → ℝ → BLBC.Sites → Prop :=
+fun m K X =>
+  ∀ (A : Finset ℕ),
+    BLBC.Window X A →
+      ∀ (f : BLBC.Point → ℝ),
+        BLBC.AffCoord f → ∃ u, BLBC.Ranked A (fun i => f (X i)) u ∧ BLBC.Rank.WindowComparison u K (↑m) 1 ↑A.card
+BLBC.no_frame {m : ℕ} {K : ℝ} (hm : 1 ≤ m) (hk : 1 ≤ K) {X : BLBC.Sites} (hx : X ∈ BLBC.FrameClass m K) : False
+'BLBC.no_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure BLBC.Sample (m : ℕ) (K : ℝ) (M : ℕ) (N : ℕ → ℕ) (X : ℕ → BLBC.Sites) : Prop
+number of parameters: 5
+fields:
+  BLBC.Sample.order : ∀ (n : ℕ), BLBC.FiniteOrders m K (N n) (X n)
+  BLBC.Sample.sorted : ∀ (n i j : ℕ), i ≤ j → j < N n → BLBC.rad (X n i) ≤ BLBC.rad (X n j)
+  BLBC.Sample.count : ∀ (n : ℕ), m + 1 ≤ (BLBC.unitIndices (N n) (X n)).card ∧ (BLBC.unitIndices (N n) (X n)).card ≤ M
+  BLBC.Sample.tails : ∀ (d : Fin 4),
+      Filter.Tendsto (fun n => (BLBC.tailIndices (N n) (X n) d).card) Filter.atTop Filter.atTop
+constructor:
+  BLBC.Sample.mk {m : ℕ} {K : ℝ} {M : ℕ} {N : ℕ → ℕ} {X : ℕ → BLBC.Sites}
+    (order : ∀ (n : ℕ), BLBC.FiniteOrders m K (N n) (X n))
+    (sorted : ∀ (n i j : ℕ), i ≤ j → j < N n → BLBC.rad (X n i) ≤ BLBC.rad (X n j))
+    (count : ∀ (n : ℕ), m + 1 ≤ (BLBC.unitIndices (N n) (X n)).card ∧ (BLBC.unitIndices (N n) (X n)).card ≤ M)
+    (tails : ∀ (d : Fin 4), Filter.Tendsto (fun n => (BLBC.tailIndices (N n) (X n) d).card) Filter.atTop Filter.atTop) :
+    BLBC.Sample m K M N X
+def BLBC.FiniteOrders : ℕ → ℝ → ℕ → BLBC.Sites → Prop :=
+fun m K N X =>
+  ∀ (W : Set BLBC.Point),
+    Convex ℝ W →
+      ∀ (A : Finset ℕ),
+        (∀ (i : ℕ), i ∈ A ↔ i < N ∧ X i ∈ W) →
+          ∀ (f : BLBC.Point → ℝ),
+            BLBC.AffCoord f → ∃ u, BLBC.Ranked A (fun i => f (X i)) u ∧ BLBC.Rank.WindowComparison u K (↑m) 1 ↑A.card
+BLBC.no_sample {m M : ℕ} {K : ℝ} {N : ℕ → ℕ} {X : ℕ → BLBC.Sites} (hm : 1 ≤ m) (hk : 1 ≤ K)
+  (h : BLBC.Sample m K M N X) : False
+'BLBC.no_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+BLBC.vertical_bound {m : ℕ} {K : ℝ} (hm : 1 ≤ m) (hk : 1 ≤ K) (B d : ℝ) (hd : 0 < d) (D : ℕ) (hD : 0 < D) :
+  ∃ H,
+    ∀ (P : BLBC.Cloud) (x y : BLBC.Point → ℝ) (S : Finset ℝ),
+      BLBC.Controlled m K P →
+        BLBC.AffCoord x →
+          BLBC.AffCoord y →
+            Set.InjOn y ↑P →
+              (∀ p ∈ P, |y p| ≤ B) →
+                Finset.card P ≤ D * S.card → (∀ t ∈ S, ∃ p ∈ P, ∃ q ∈ P, x p = t ∧ x q = t ∧ d ≤ y q - y p) → S.card ≤ H
+'BLBC.vertical_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+def BLBC.EndBound : ℕ → ℕ → Prop :=
+fun k l =>
+  ∃ N δ,
+    0 < δ ∧
+      ∀ (P : BLBC.Cloud),
+        BLBC.Bad P k l → N ≤ Finset.card P → ∀ (f : BLBC.Point → ℝ), BLBC.AffCoord f → ¬BLBC.SplitEnds P f δ
+BLBC.conjecture_of_end_bound
+  (bound : ∀ (k l : ℕ), 4 ≤ k → 4 ≤ l → BLBC.Threshold (k - 1) l → ¬BLBC.Threshold k l → BLBC.EndBound k l) :
+  BLBC.Conjecture
+'BLBC.conjecture_of_end_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+BLBC.dense_triples {k l : ℕ} {U : Ultrafilter ℕ} (hU : ↑U ≤ Filter.atTop) (ih : BLBC.Threshold k l) {P : BLBC.Clouds}
+  (hp : BLBC.Large U P) (hb : ∀ᶠ (n : ℕ) in ↑U, BLBC.Bad (P n) (k + 1) l) :
+  ∃ A B C X,
+    BLBC.DenseTriples U A B C ∧
+      ∀ᶠ (n : ℕ) in ↑U,
+        BLBC.ClosedIn (A n) (P n) ∧
+          BLBC.ClosedIn (B n) (P n) ∧
+            BLBC.ClosedIn (C n) (P n) ∧
+              BLBC.AffCoord (X n) ∧
+                Set.InjOn (X n) ↑(P n) ∧ (∀ p ∈ A n, ∀ z ∈ B n, X n p < X n z) ∧ ∀ z ∈ B n, ∀ q ∈ C n, X n z < X n q
+'BLBC.dense_triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+BLBC.mixed_squash {k l : ℕ} {U : Ultrafilter ℕ} (hU : ↑U ≤ Filter.atTop) (hm : BLBC.MixedFree k l) {P A D : BLBC.Clouds}
+  {f : BLBC.Heights} (hp : BLBC.BoundedSize U P) (hb : ∀ᶠ (n : ℕ) in ↑U, BLBC.Bad (P n) k l)
+  (hf : ∀ᶠ (n : ℕ) in ↑U, BLBC.AffCoord (f n)) (ha : BLBC.Large U A) (hs : BLBC.Subcloud U A P) (hd : BLBC.Large U D)
+  (ht : BLBC.Subcloud U D P) (hdiv : ∀ (M : ℝ), ∀ᶠ (n : ℕ) in ↑U, ∀ p ∈ A n, M ≤ f n p)
+  (hpos : ∀ᶠ (n : ℕ) in ↑U, ∀ p ∈ P n, 0 < f n p) (hbd : ∃ M, ∀ᶠ (n : ℕ) in ↑U, ∀ p ∈ D n, f n p ≤ M) :
+  BLBC.HasCluster U D f
+BLBC.tilt_mass {U : Ultrafilter ℕ} {P A D : BLBC.Clouds} {X f : BLBC.Heights} {s : ℕ → ℕ}
+  (hs : Filter.Tendsto s (↑U) Filter.atTop) (ha : BLBC.Large U A) (has : BLBC.Subcloud U A P)
+  (hds : BLBC.Subcloud U D P) (hx : ∀ᶠ (n : ℕ) in ↑U, BLBC.AffCoord (X n))
+  (ho : ∀ᶠ (n : ℕ) in ↑U, ∀ p ∈ A n, 1 / 2 ≤ X n p)
+  (hi : ∀ᶠ (n : ℕ) in ↑U, ∀ p ∈ D n, 0 < X n p ∧ X n p ≤ 1 / (↑(s n) + 2) ^ 2)
+  (hf : ∀ᶠ (n : ℕ) in ↑U, BLBC.AffCoord (f n)) (hbd : ∃ M, ∀ᶠ (n : ℕ) in ↑U, ∀ p ∈ D n, |f n p| ≤ M) :
+  ∃ Q B W,
+    (∀ᶠ (n : ℕ) in ↑U, BLBC.ClosedIn (Q n) (P n)) ∧
+      (∀ᶠ (n : ℕ) in ↑U, BLBC.AffCoord (W n)) ∧
+        BLBC.Large U B ∧
+          BLBC.Subcloud U B Q ∧
+            BLBC.Subcloud U D Q ∧
+              (∀ (M : ℝ), ∀ᶠ (n : ℕ) in ↑U, ∀ p ∈ B n, M ≤ W n p) ∧
+                (∀ᶠ (n : ℕ) in ↑U, ∀ p ∈ Q n, 0 < W n p) ∧
+                  (∃ M, ∀ᶠ (n : ℕ) in ↑U, ∀ p ∈ D n, W n p ≤ M) ∧ (BLBC.HasCluster U D W → BLBC.HasCluster U D f)
+def BLBC.NoSpread : ℕ → ℕ → Prop :=
+fun k l =>
+  ∃ N C,
+    1 ≤ C ∧
+      ∀ (P : BLBC.Cloud),
+        BLBC.Bad P k l →
+          N ≤ Finset.card P →
+            ∀ (f : BLBC.Point → ℝ),
+              BLBC.AffCoord f →
+                (∀ p ∈ P, 0 < f p) → ∃ d, 0 < d ∧ Finset.card P ≤ C * {p ∈ P | d ≤ f p ∧ f p ≤ 2 * d}.card
+def BLBC.MixedFree : ℕ → ℕ → Prop :=
+fun k l =>
+  ∀ (U : Ultrafilter ℕ),
+    ↑U ≤ Filter.atTop →
+      ∀ (P : BLBC.Clouds),
+        BLBC.BoundedSize U P →
+          (∀ᶠ (n : ℕ) in ↑U, BLBC.Bad (P n) k l) →
+            ∀ (f : BLBC.Heights),
+              (∀ᶠ (n : ℕ) in ↑U, BLBC.AffCoord (f n)) →
+                (∀ᶠ (n : ℕ) in ↑U, ∀ p ∈ P n, 0 < f n p ∧ f n p < 1) →
+                  BLBC.HasCluster U P f →
+                    ∀ (D : BLBC.Clouds), BLBC.Large U D → BLBC.Subcloud U D P → BLBC.HasCluster U D f
+def BLBC.ThreeGroups : ℕ → Prop :=
+fun l =>
+  ∀ (U : Ultrafilter ℕ) (P A B C : BLBC.Clouds),
+    ↑U ≤ Filter.atTop →
+      BLBC.BoundedSize U P →
+        (∀ᶠ (n : ℕ) in ↑U, ¬BLBC.BigLine (P n) l) →
+          BLBC.Subcloud U A P →
+            BLBC.Subcloud U B P →
+              BLBC.Subcloud U C P →
+                BLBC.AtomicOn U A →
+                  BLBC.AtomicOn U B →
+                    BLBC.AtomicOn U C →
+                      BLBC.Clusters U A (fun x p => p.1) 0 →
+                        BLBC.Clusters U B (fun x p => p.1) (1 / 2) →
+                          BLBC.Clusters U C (fun x p => p.1) 1 → ¬BLBC.DenseTriples U A B C
+BLBC.conjecture_of_three_lemmas (dispersal : ∀ (k l : ℕ), 4 ≤ k → 4 ≤ l → BLBC.Threshold (k - 1) l → BLBC.NoSpread k l)
+  (mixed : ∀ (k l : ℕ), 4 ≤ k → 4 ≤ l → BLBC.Threshold (k - 1) l → BLBC.MixedFree k l)
+  (three : ∀ (l : ℕ), 4 ≤ l → BLBC.ThreeGroups l) : BLBC.Conjecture
+'BLBC.conjecture_of_three_lemmas' depends on axioms: [propext, Classical.choice, Quot.sound]
+BLBC.three_groups (l : ℕ) (hl : 4 ≤ l) : BLBC.ThreeGroups l
+'BLBC.three_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+BLBC.conjecture_of_two_lemmas (dispersal : ∀ (k l : ℕ), 4 ≤ k → 4 ≤ l → BLBC.Threshold (k - 1) l → BLBC.NoSpread k l)
+  (mixed : ∀ (k l : ℕ), 4 ≤ k → 4 ≤ l → BLBC.Threshold (k - 1) l → BLBC.MixedFree k l) : BLBC.Conjecture
+'BLBC.conjecture_of_two_lemmas' depends on axioms: [propext, Classical.choice, Quot.sound]
+BLBC.mixed_free (k l : ℕ) (hk : 4 ≤ k) (hl : 4 ≤ l) (ih : BLBC.Threshold (k - 1) l) : BLBC.MixedFree k l
+'BLBC.mixed_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+BLBC.conjecture_of_no_spread (dispersal : ∀ (k l : ℕ), 4 ≤ k → 4 ≤ l → BLBC.Threshold (k - 1) l → BLBC.NoSpread k l) :
+  BLBC.Conjecture
+'BLBC.conjecture_of_no_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+def BLBC.BigClique : BLBC.Cloud → ℕ → Prop :=
+fun P k => ∃ S, BLBC.Clique P S ∧ k ≤ Finset.card S
+def openSegment.{u_1, u_2} : (𝕜 : Type u_1) →
+  {E : Type u_2} →
+    [inst : Semiring 𝕜] → [inst : PartialOrder 𝕜] → [inst : AddCommMonoid E] → [inst : SMul 𝕜 E] → E → E → Set E :=
+fun 𝕜 {E} [Semiring 𝕜] [PartialOrder 𝕜] [AddCommMonoid E] [SMul 𝕜 E] x y =>
+  {z | ∃ a b, 0 < a ∧ 0 < b ∧ a + b = 1 ∧ a • x + b • y = z}
+BLBC.conjecture_of_flat (hf : ∀ (k l : ℕ), 4 ≤ k + 1 → 4 ≤ l → BLBC.Threshold k l → BLBC.Flat (k + 1) l) :
+  BLBC.Conjecture
+BLBC.make_stripes {k l : ℕ} (hl : 1 ≤ l) (ih : BLBC.Threshold k l) (hf : ¬BLBC.Flat (k + 1) l) :
+  ∃ U P X Y F M, ↑U ≤ Filter.atTop ∧ BLBC.Striped U (k + 1) l P X Y F M
+BLBC.prove_stretch {U : Ultrafilter ℕ} {P : BLBC.Clouds} {X Y : BLBC.Heights} {k l F : ℕ} {M : ℝ}
+  (hU : ↑U ≤ Filter.atTop) (hl : 1 ≤ l) (ih : BLBC.Threshold k l) (h : BLBC.Striped U (k + 1) l P X Y F M) :
+  BLBC.Stretch U P X
+BLBC.no_stretch {U : Ultrafilter ℕ} {P : BLBC.Clouds} {X Y : BLBC.Heights} {k l F : ℕ} {M : ℝ} (hU : ↑U ≤ Filter.atTop)
+  (hl : 1 ≤ l) (ih : BLBC.Threshold k l) (h : BLBC.Striped U (k + 1) l P X Y F M) (hst : BLBC.Stretch U P X) : False
+theorem BLBC.big_line_big_clique : BLBC.Conjecture :=
+BLBC.conjecture_of_flat fun k l a hl ih =>
+  Classical.byContradiction fun hf =>
+    Exists.casesOn
+      (BLBC.make_stripes (Decidable.byContradiction fun a => BLBC.big_line_big_clique._proof_1 k l hl a) ih hf)
+      fun U h =>
+      Exists.casesOn h fun P h =>
+        Exists.casesOn h fun X h =>
+          Exists.casesOn h fun Y h =>
+            Exists.casesOn h fun F h =>
+              Exists.casesOn h fun M h =>
+                And.casesOn h fun hU h =>
+                  BLBC.no_stretch hU (Decidable.byContradiction fun a => BLBC.big_line_big_clique._proof_1 k l hl a) ih
+                    h
+                    (BLBC.prove_stretch hU
+                      (Decidable.byContradiction fun a => BLBC.big_line_big_clique._proof_1 k l hl a) ih h)
+'BLBC.big_line_big_clique' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem BLBC.explicit_statement : ∀ (k l : ℕ),
+  0 < k →
+    0 < l →
+      ∃ N,
+        ∀ (P : Finset (ℝ × ℝ)),
+          N ≤ P.card →
+            (∃ a b c D, (a ≠ 0 ∨ b ≠ 0) ∧ D ⊆ P ∧ l ≤ D.card ∧ ∀ x ∈ D, a * x.1 + b * x.2 = c) ∨
+              ∃ S, (S ⊆ P ∧ ∀ x ∈ S, ∀ y ∈ S, x ≠ y → ∀ z ∈ P, z ∉ openSegment ℝ x y) ∧ k ≤ S.card :=
+BLBC.big_line_big_clique
+'BLBC.explicit_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+VERIFIED from clean output directory

@@ -1,0 +1,38 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Plain.lean E0BBAF9FCF81565F5AE1E402E3A243CAE6D536D0C8FEC8759552CBB3A598700A
+Exact.lean FD1859C2345A6FC37B9ACEFD0CEA29259B179D5F1D3ABF2C831CD6BFFBEC6032
+Replay.lean 39620AB85999DC9C4FF1DD066A313CC46782C730E50E7985AD431E079930543D
+lakefile.toml 4D1A8C6A2349E5040FA52E5E94EB2CC6B33498646405032EFD9A142F4B951952
+lean-toolchain F28855F24B5253D7E8949F38027066A06CDDE238520086D421BA7AD24C27A691
+lean.exe F59B0C515F65DBF96526279D77FB43152F76BDD77F5FB94F387B75139FAFE68C
+libleanshared.dll BE79037CB5E0B477F0014D6D19D147676137E17258236B2400876F06ACBCFA88
+libleanshared_1.dll 77DB54D1D915B8EDCBFF31B05223BC138A901BA7FB16C7A2BA85576834748D67
+libInit_shared.dll EC66D1DB0D9E0B355C7FB0A2F935C11387F299C3FF24D1CD2B5E35C7CFC22D54
+aesop 5d50b08dedd7d69b3d9b3176e0d58a23af228884
+batteries f5d04a9c4973d401c8c92500711518f7c656f034
+Cli 02dbd02bc00ec4916e99b04b2245b30200e200d0
+importGraph e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b
+LeanSearchClient 25078369972d295301f5a1e53c3e5850cf6d9d4c
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+plausible 77e08eddc486491d7b9e470926b3dbe50319451a
+proofwidgets c4919189477c3221e6a204008998b0d724f49904
+Qq fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02
+def PlaneVisibilityStatement : Prop :=
+∀ (k l : ℕ),
+  1 ≤ k →
+    1 ≤ l →
+      ∃ N,
+        1 ≤ N ∧
+          ∀ (P : Finset (ℝ × ℝ)),
+            N ≤ P.card →
+              (∃ D ⊆ P, D.card = l ∧ ∃ a b c, (a ≠ 0 ∨ b ≠ 0) ∧ ∀ p ∈ D, a * p.1 + b * p.2 = c) ∨
+                ∃ S ⊆ P, S.card = k ∧ ∀ x ∈ S, ∀ y ∈ S, x ≠ y → ↑P ∩ segment ℝ x y = {x, y}
+'plane_visibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+NEGATIVE_CONTROL_PASS declTypeMismatch
+REPLAY_PASS roots=[BLBC.big_line_big_clique,
+ BLBC.explicit_statement,
+ plane_visibility], declarations=24939, theorems=18173, axioms=[propext, Quot.sound, Classical.choice]
+axiom propext : ∀ {a b : Prop}, (a ↔ b) → a = b
+axiom Classical.choice.{u} : {α : Sort u} → Nonempty α → α
+axiom Quot.sound.{u} : ∀ {α : Sort u} {r : α → α → Prop} {a b : α}, r a b → Quot.mk r a = Quot.mk r b
+VERIFIED supplementary statements and kernel replay

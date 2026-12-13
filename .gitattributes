@@ -1,0 +1,6 @@
+# Keep the exact bytes recorded in the verification logs.
+*.lean -text
+lakefile.toml -text
+lean-toolchain -text
+logs/*.txt -text
+*.md text eol=lf
