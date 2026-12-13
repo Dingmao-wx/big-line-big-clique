@@ -11,6 +11,8 @@ Two distinct points of $P$ are visible if their open segment contains no point o
 
 ## Read the proof
 
+Yincheng Li and Taole Sun, [*The big-line-big-clique conjecture for finite planar point sets*](paper/main.pdf) (PDF, 20 pages).
+
 [Main.lean](BLBC/Main.lean) proves `BLBC.big_line_big_clique` and gives the full statement with the project definitions expanded. [Plain.lean](Plain.lean) states the result using only Mathlib, with exact witness sizes and closed segments. [Exact.lean](Exact.lean) derives this formulation from the main theorem.
 
 ## Verify locally
