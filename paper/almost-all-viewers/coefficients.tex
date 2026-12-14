@@ -1,0 +1,542 @@
+\documentclass[UTF8,12pt,fontset=fandol,a4paper]{ctexart}
+\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=15pt,headsep=12pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,fancyhdr,xcolor,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{104659}
+\definecolor{copper}{HTML}{AA4C23}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={遮挡比与三维方向}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}遮挡比与三维方向}
+\fancyhead[R]{\small\color{ink}两个外点的公共目标}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=1ex,afterskip=.6ex}}
+\setlength{\parskip}{.25em}
+\linespread{1.11}
+\raggedbottom
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\hd}[1]{\par\noindent\textbf{#1}\quad}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cI}{\mathcal I}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\setlength{\emergencystretch}{2em}
+
+\DeclareMathOperator{\conv}{conv}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\hh}{\widehat}
+\newcommand{\Prj}{\mathbb{RP}^2}
+\newcommand{\rt}{R(n)}
+\newcommand{\nvis}{\nu_M}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries 遮挡比与三维方向}\\[5pt]
+{\small\color{ink}两个外点看不见的公共目标与不交岛的数量}
+\end{center}
+
+固定整数 \(b\ge4\)。设 \(P\subset\R^2\) 有 \(n\) 个点，无 \(b\) 点共线。若 \(p,q\in P\) 不同且 \(P\cap(p,q)\ne\varnothing\)，称 \(p\) 看不见 \(q\)。对每个这样的有向点对任取一个阻挡点 \(z_{pq}\in P\cap(p,q)\)。下文记
+\[
+ t_{pq}=\frac{|p-z_{pq}|}{|p-q|},\qquad
+ g_{pq}=\frac{1-t_{pq}}{t_{pq}}=\frac{|q-z_{pq}|}{|p-z_{pq}|},
+ \qquad R(n)=\left(\frac{\log\log n}{\log n}\right)^{1/1872}
+\]
+并取 \(n\ge 16\)。所有估计都对阻挡点的选择一致。
+
+\hd{定理 1（每个端点各选一个权）}
+给每个点 \(p\) 任选两个非零实数 \(u_p,v_p\)，用作它在两个端点角色中的权。则
+\begin{equation}\label{weight}
+ \#\{(p,q): p\text{ 看不见 }q,\ g_{pq}=u_p/v_q\}
+                       \ll_b n^2\rt .
+\end{equation}
+还可以对每个点分别给出长度至多 \(s\) 的两个权表。允许取表中任意两个对应角色的权，右边乘以 \(s^2\) 即可。权和表均可在看到全部遮挡后选定。
+
+\hd{几何含义}
+写 \(\hh p=(p_x,p_y,1)\)。对两个不同外点 \(p,p'\) 共同看不见的目标 \(q\)，若 \(p,p',q\) 不共线，则在实射影平面内
+\begin{equation}\label{X}
+ X(p,p';q)=pp'\cap z_{pq}z_{p'q}
+     =[g_{pq}\hh p-g_{p'q}\hh {p'}].
+\end{equation}
+因为 \((1+g_{pq})\hh z_{pq}=g_{pq}\hh p+\hh q\)，两式相减即得。交点可以在无穷远处。固定一对外点后，交点和比值 \(g_{pq}/g_{p'q}\) 互相唯一确定。
+
+\begin{center}
+\begin{tikzpicture}[x=.97cm,y=.88cm,thick]
+\coordinate (p) at (0,0); \coordinate (s) at (3.6,0);
+\coordinate (q) at (1.2,2.52); \coordinate (z) at (.8,1.68);
+\coordinate (r) at (2.8,.84); \coordinate (x) at (4.8,0);
+\draw[ink] (p)--(q)--(s) (p)--(x);
+\draw[copper] (z)--(x);
+\fill (p) circle (1.5pt) node[below] {\(p\)};
+\fill (s) circle (1.5pt) node[below] {\(p'\)};
+\fill (q) circle (1.5pt) node[above] {\(q\)};
+\fill[copper] (z) circle (1.8pt) node[left] {\(z_{pq}\)};
+\fill[copper] (r) circle (1.8pt) node[above right] {\(z_{p'q}\)};
+\fill[copper] (x) circle (1.8pt) node[below] {\(X\)};
+\begin{scope}[shift={(7.7,0)}]
+\draw[ink] (0,0)--(1.2,2.52)--(3.6,0) (0,0)--(4.8,0);
+\draw[copper] (.6,1.26)--(4.8,1.26);
+\fill (0,0) circle (1.5pt) node[below] {\(p\)};
+\fill (3.6,0) circle (1.5pt) node[below] {\(p'\)};
+\fill (1.2,2.52) circle (1.5pt) node[above] {\(q\)};
+\fill[copper] (.6,1.26) circle (1.8pt) node[left] {\(z_{pq}\)};
+\fill[copper] (2.4,1.26) circle (1.8pt) node[above right] {\(z_{p'q}\)};
+\node[ink] at (4.2,.61) {\small 平行};
+\end{scope}
+\end{tikzpicture}
+
+{\small 左图两个遮挡比不同。右图两个遮挡比相等，交点在无穷远处。}
+\end{center}
+
+\hd{定理 2（逐对选交点）}
+对每个有序外点对 \(p,p'\)，可在直线 \(pp'\) 上各指定至多 \(k\) 个射影点。式 \eqref{X} 有定义且落在相应指定集合中的有序三元组总数为
+\[
+                              O_b(k n^3 \rt).
+\]
+若各对外点的表长上界为 \(o(1/\rt)\)，则命中表内交点的三元组只占 \(o(n^3)\)。第 5 节还给出对交点所过割线数的限制。第 6 至 8 节研究不交岛和共同不可见的目标。证明不使用三次曲线结构定理。
+
+\newpage
+\section{三维方向问题}
+对非零实三维向量 \(w\)，以 \([w]\) 表示它张成的一维线性子空间。共面于同一个二维线性子空间的方向，在 \(\Prj\) 中共线。实三维空间内的一般仿射直线可以不经过原点。
+
+\hd{定理 3}
+设 \(A,B\subset\R^3,\ D\subset\Prj\)，各至多有 \(n\) 个元素。每个集合内部无 \(b\) 点共线，分别在相应的仿射或射影空间中判断。则
+\begin{equation}\label{direction}
+ \#\{(a,y)\in A\times B:y\ne a,\ [y-a]\in D\}
+                                  \ll_b n^2 \rt .
+\end{equation}
+不要求 \(A,B\) 不交，也没有平面内的点数限制。
+
+\hd{定理 3 推出定理 1}
+取 \(A=\{-u_p\hh p:p\in P\}\)、\(B=\{v_q\hh q:q\in P\}\)、\(D=\{[\hh z]:z\in P\}\)。每个向量集内的方向各不相同。仿射直线和原点张成的线性空间维数至多为二，故三组均满足共线限制。等式 \(g_{pq}=u_p/v_q\) 蕴含
+\[
+                [v_q\hh q-(-u_p\hh p)]=[\hh z_{pq}]\in D .
+\]
+对权表的两个下标取并即得权表版本。\hfill\(\square\)
+
+\hd{还有两个角色选择}
+若改给外点和阻挡点权 \(u_p,w_z\)，要求 \(1-t_{pq}=u_p/w_{z_{pq}}\)，也只有 \(O_b(n^2\rt)\) 个合格的有向点对。这时用
+\[
+                 [w_{z_{pq}}\hh z_{pq}-u_p\hh p]=[\hh q].
+\]
+固定 \(p,z\) 后 \(q\) 至多有 \(b-3\) 种。交换端点可处理 \(t_{pq}=v_q/w_{z_{pq}}\)。三种限制各自单独成立，不必同时成立。
+
+\hd{证明的安排}
+记式 \eqref{direction} 左边为 \(\delta n^2\)。先固定许多底边共享的一个方向，把同一方向上的向量长度归一化。这给出许多等式 \(y=a+\lambda_a w_d\)，其中平移项为 \(a\)，实数 \(\lambda_a\) 只依赖于 \(a\)，向量 \(w_d\) 只依赖于方向 \(d\)。再从中取出同一个 \(\lambda\)，便可计数向量和。前两步保留的密度分别至少为常数倍的 \(\delta^8\) 和 \(\delta^{104}\)。下两节先证明后两步所需的估计。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,thick]
+\coordinate (a) at (0,0); \coordinate (aa) at (3.35,0); \coordinate (y) at (1.05,2.24);
+\draw[ink,->] (a)--node[above left] {\(d\)} (y);
+\draw[ink,->] (aa)--node[above right] {\(d'\)} (y);
+\draw[copper,->] (a)--node[below] {\(\lambda_a U\)} (aa);
+\fill (a) circle (1.6pt) node[below left] {\(a\)};
+\fill (aa) circle (1.6pt) node[below right] {\(a'\)};
+\fill (y) circle (1.6pt) node[above] {\(y\)};
+\draw[->,ink] (4.3,1.06)--node[above]{\small 除以 \(\lambda_a\)}(6.8,1.06);
+\begin{scope}[shift={(7.65,0.21)},scale=.82]
+\draw[ink,->] (0,0)--node[above left] {\(w\)}(1.05,2.24);
+\draw[ink,->] (3.35,0)--node[above right] {\(w-U\)}(1.05,2.24);
+\draw[copper,->] (0,0)--(3.35,0);
+\fill (0,0) circle (1.6pt) node[below]{\(0\)};
+\fill (3.35,0) circle (1.6pt) node[below]{\(U\)};
+\fill (1.05,2.24) circle (1.6pt) node[above]{\(w\)};
+\end{scope}
+\end{tikzpicture}
+
+{\small 对每条底边，先把 \(a\) 平移到原点。缩放后由 \(d,d'\) 唯一确定顶点 \(w\)。}
+\end{center}
+
+\newpage
+\section{受限的向量和}
+\hd{引理 4}
+设 \(A,V,B\subset\R^3\) 各至多有 \(n\) 点，\(A\) 的每条仿射直线上至多有 \(b-1\) 点。若有 \(\rho n^2>0\) 对 \((a,v)\in A\times V\) 满足 \(a+v\in B\)，则
+\begin{equation}\label{sum}
+                      \log n\ll_b \rho^{-18}\log(2/\rho).
+\end{equation}
+以下给出 Thrubwell~\cite[引理 3.2]{T} 的抽样论证在仿射点集上的形式，并保留参数。这里无须 \(V,B\) 有互异的射影像。
+
+\hd{先取出小差集}
+把合格的对连边，两侧用孤立顶点补到 \(n\) 个。共同邻点数少于 \(\gamma n\) 的有序首侧点对称为低重数对，取 \(\gamma=\rho^2/200\)。随机选一个次侧顶点，记邻集为 \(S\)，其中低重数对数为 \(e(S)\)。则
+\[
+               \Exp |S|^2\ge\rho^2 n^2,\qquad
+               \Exp e(S)\le\gamma n^2 .
+\]
+选到 \(|S|^2-100e(S)\ge\rho^2n^2/2\)。删去在 \(S\) 内有超过 \(|S|/4\) 个低重数伙伴的点，余集 \(Y\) 大小 \(N\ge0.96|S|\gg\rho n\)。任意 \(a,a'\in Y\) 有至少 \(|S|/2\) 个 \(c\in S\) 同时与二者不成低重数对。选 \(a,c\) 的公共邻点 \(v\) 及 \(c,a'\) 的公共邻点 \(v'\)，便有
+\[
+             a-a'=(a+v)-(c+v)+(c+v')-(a'+v').
+\]
+给定首尾，前三个括号依次确定 \(v,c,v'\)。每个差只固定一对首尾，至少得到 \(\gg\rho^5 n^3\) 个不同四元组，且不同差的四元组不交。所以
+\[
+              D_0=Y-Y,\qquad |D_0|\ll \rho^{-5}n,\qquad
+              K=|D_0|/N\ll\rho^{-6}.
+\]
+
+\hd{抽样给出近似周期}
+令 \(k=\lceil 2(b-1)K\rceil+1,\ s=\lceil64Kk^2\rceil\)。从 \(Y\) 独立均匀选 \(a_1,\ldots,a_s\)，置
+\[
+ f(x)=N^{-1}\sum_{a\in Y}\one_Y(x+a),\qquad
+ f_{\mathbf a}(x)=s^{-1}\sum_{i=1}^s\one_Y(x+a_i).
+\]
+两者都支撑在 \(D_0\) 上。对计数测度，逐点方差至多为 \(f(x)/s\)，而 \(\sum_x f(x)=N\)。因此
+\[
+ \Exp\|f_{\mathbf a}-f\|_2^2\le N/s,\qquad
+ \Exp\|f_{\mathbf a}-f\|_1\le N\sqrt{K/s}\le N/(8k).
+\]
+
+\newpage
+至少一半样本的 \(\ell^1\) 误差不超过 \(N/(4k)\)。若 \(N>2K^{s-1}\)，则好样本数大于 \((KN)^{s-1}\)。有两个不同的好样本的差向量表 \((a_i-a_1)_{i=2}^s\) 一致。两者相差同一非零平移 \(d\)，故 \(\|f(\cdot+d)-f\|_1\le N/(2k)\)。迭代得
+\[
+                 kN/2\le \sum_{x\in D_0}\sum_{j=0}^{k-1}f(x+jd)
+                           \le (b-1)|D_0| .
+\]
+右端来自对 \(a\in Y\) 取平均前，直线上的 \(x+a+jd\) 至多有 \(b-1\) 点属于 \(Y\)。这违反 \(k\) 的选取。故 \(N\le2K^{s-1}\)。再用 \(N\gg\rho n,\ s\ll_b K^3,\ K\ll\rho^{-6}\) 即得式 \eqref{sum}。\hfill\(\square\)
+
+\section{各行允许不同的伸缩倍数}
+\hd{引理 5}
+设 \(A,W,B\subset\R^3\) 各至多有 \(n\) 点，\(A\) 无 \(b\) 点共线。给每个 \(a\in A\) 一个非零实数 \(\lambda_a\)。若
+\[
+                  \#\{(a,w)\in A\times W:a+\lambda_a w\in B\}
+                            =\eta n^2>0 ,
+\]
+则存在一个 \(\lambda\)，使 \(\lambda_a=\lambda\) 的那些行合计给出至少 \(c_b\eta^{13}n^2\) 对，\(c_b>0\) 只依赖于 \(b\)。
+
+\hd{证明}
+保留至少有 \(\eta n/2\) 对的行，仍有至少 \(\eta n^2/2\) 对。取实线性泛函 \(\ell\)，在三个有限集上分别单射。把各保留行看作平面直线
+\[
+                         y=\lambda_a x+\ell(a) .
+\]
+于是这些不同的直线与网格 \(\ell(W)\times\ell(B)\) 至少有关联 \(\eta n^2/2\) 次。
+
+把直线集记成参数点集 \(L=\{(\lambda_a,\ell(a))\}\)。可使任何非竖直直线包含至多 \(b-1\) 个参数点。事实上，对任意三个不同斜率的行 \(i,j,k\)，参数点共线恰当且仅当
+\[
+  \ell\big((\lambda_j-\lambda_k)a_i+(\lambda_k-\lambda_i)a_j
+                           +(\lambda_i-\lambda_j)a_k\big)=0 .
+\]
+对所有非零括号向量，取 \(\ell\) 避开有限个相应超平面。这样若有 \(b\) 个参数点在一条非竖直直线上，固定其中两行，余下每个 \(a_k\) 都在前两点的仿射直线上，矛盾。
+
+\newpage
+写 \(m\) 为同一竖直线上的参数点数最大值，\(1\le m\le n\)，故任意直线上至多有 \(\max(m,b-1)\) 个参数点。对斜率非零的行，记
+\[
+ E(L)=\#\{(f,g,h,j)\in L^4:f^{-1}\circ g=h^{-1}\circ j\},
+\]
+其中每个参数点代表相应的一元仿射函数。用 Petridis、Roche-Newton、Rudnev、Warren~\cite[定理 1.1 和 2.1]{PRRW} 所列的实数域关联界和仿射群能量界，得到
+\begin{align*}
+ E(L)&\ll m^{1/2}|L|^{5/2}+\max(m,b-1)|L|^2
+                          \ll_b m^{1/2}n^{5/2},\\
+ \eta n^2/2
+   &\le I(\ell(W)\times\ell(B),L)\\
+   &\ll |B|^{1/2}|W|^{2/3} E(L)^{1/6}|L|^{1/3}+|B|^{1/2}|L|\\
+   &\ll_b n^2(m/n)^{1/12}+n^{3/2}
+                          \ll_b n^2(m/n)^{1/12}.
+\end{align*}
+因此 \(m\gg_b\eta^{12}n\)，这些同斜率行每行至少有 \(\eta n/2\) 对。引理得证。\hfill\(\square\)
+
+\section{固定公共底边的方向}
+\hd{定理 3 的证明}
+把式 \eqref{direction} 中的对连边，写边数为 \(\delta n^2>0\)。若 \(\delta^2n\) 不超过只依赖于 \(b\) 的充分大常数，结论显然，以下假定超过此常数。
+
+\hd{第一步，计算三角形}
+按 \(y\in B\) 对度数平方求和，得至少 \(\delta^2 n^3\) 个有序三元组 \((a,a',y)\)，其中两条边 \(ay,a'y\) 都在图中。丢掉 \(a=a'\) 的至多 \(n^2\) 个，再丢掉 \(y\) 在 \(aa'\) 上的至多 \((b-1)n^2\) 个。最后丢掉非退化公共邻点不足 \(\delta^2 n/4\) 的有序底边，损失至多 \(\delta^2 n^3/4\) 个三角形。余下至少 \(\delta^2 n^3/2\) 个非退化三角形，且每条保留底边有至少 \(\delta^2 n/4\) 个顶点 \(y\) 可用。
+
+\hd{第二步，限制底边的方向数}
+对一条这样的底边 \(aa'\)，令 \(u=[a'-a]\)。任意合格 \(y\) 产生两个不同的方向
+\[
+                  d=[y-a]\in D,\qquad d'=[y-a']\in D.
+\]
+三点 \(d,d',u\) 互异且射影共线。每条经过 \(u\) 的割线最多给出 \(b-1\) 种 \(d\)，而每种 \(d\) 对给定 \(a\) 至多有 \(b-1\) 个 \(y\)。所以 \(u\) 位于至少 \(\delta^2 n/(4(b-1)^2)\) 条不同的 \(D\) 割线上。
+
+\newpage
+全部 \(D\) 割线共 \(N_0\le\binom n2\) 条。实平面 Szemerédi--Trotter 定理~\cite{ST} 给出，至少落在 \(r\ge2\) 条割线上的点数为
+\[
+                    O\left(N_0^2/r^3+N_0/r\right).
+\]
+确切地说，对这些点的个数 \(H\)，有关联界 \(rH\ll (N_0H)^{2/3}+N_0+H\)，在 \(r\) 足够大时吸收最后一项，小 \(r\) 时数直线对即可。有限个交点可用同一仿射图覆盖。代入上页所得的 \(r\)，保留底边只有 \(O_b(\delta^{-6}n)\) 个方向。因此至少有一个方向 \(u\) 对应 \(\gg_b\delta^8n^2\) 个三角形。
+
+\hd{第三步，分离行和方向}
+固定这个 \(u\) 及一个代表向量 \(U\)。每个 \(a\) 沿 \(u\) 至多有 \(b-2\) 个底边伙伴 \(a'\)。各自只保留使三角形数最多的一个，写 \(a'-a=\lambda_a U\)。再对每个 \((a,d)\) 只保留一个 \(y\)，损失因子至多为 \(b-1\)。现在有 \(\gg_b\delta^8 n^2\) 个不同的 \((a,d)\)。
+
+令 \(w=(y-a)/\lambda_a\)。它满足
+\[
+                          [w]=d,\qquad [w-U]=d'.
+\]
+固定 \(d\)，方向 \(d'\) 只能是直线 \(ud\) 上的 \(D\) 点。对每个这样的 \(d'\ne d\)，向量 \(w\) 最多一个，因为它在过原点方向为 \(d\) 的直线与过 \(U\) 方向为 \(d'\) 的直线的交中。每个 \(d\) 只保留出现次数最多的向量 \(w_d\)，损失因子至多为 \(b-1\)。不同 \(d\) 对应的 \(w_d\) 互异。此时
+\[
+           W=\{w_d\},\qquad |W|\le n,\qquad
+           \#\{(a,w)\in A_0\times W:a+\lambda_a w\in B\}
+                                      \gg_b\delta^8n^2 ,
+\]
+其中 \(A_0\) 是选过伙伴的首端集。
+
+\hd{第四步，消去伸缩}
+引理 5 提供一个 \(\lambda\ne0\)，令 \(V=\lambda W\)。有至少 \(c'_b\delta^{104}n^2\) 对的向量和属于 \(B\)。由引理 4 得
+\[
+                 \log n\ll_b\delta^{-1872}\log(2/\delta).
+\]
+若 \(\delta<1/\log n\)，结论已成立。其余情形用 \(\log(2/\delta)\le\log(2\log n)\)，即得式 \eqref{direction}。\hfill\(\square\)
+
+\hd{参数的意义}
+指数 \(1872=8\cdot13\cdot18\) 来自三次估计的相乘。它只用于保证误差随 \(n\) 减小，不提供适合小规模数值计算的常数。
+
+\newpage
+\section{交点的重复次数}
+\hd{定理 2 的证明}
+固定第二个外点 \(p'\)，先在每条 \(pp'\) 上只指定一个点。如果该点能写成 \([u_p\hh p-\hh {p'}]\)，其中 \(u_p\ne0\)，就把这个唯一的数作为首端权。其余情形任取非零权，并忽略永远无法命中的指定点。对 \(p'\) 看不见的 \(q\)，取 \(v_q=1/g_{p'q}\)，其余末端权任取非零值。由式 \eqref{X}，凡命中指定点都有
+\[
+                      g_{pq}=u_p g_{p'q}=u_p/v_q .
+\]
+定理 1 给出 \(O_b(n^2\rt)\) 的上界。现在对至多 \(k\) 个下标和 \(n\) 个 \(p'\) 求和。\hfill\(\square\)
+
+\hd{推论 6（四个遮挡比）}
+下式四个量均有定义且满足等式的有序四元组 \((p,p',q,q')\) 至多有 \(O_b(n^4\rt)\) 个。
+\[
+                         g_{pq}g_{p'q'}=g_{pq'}g_{p'q}.
+\]
+事实上，固定 \(p',q'\)，用 \(u_p=g_{pq'}/g_{p'q'}\)、\(v_q=1/g_{p'q}\) 即可。未定义的权补任意非零值。这里也可直接取对数，将乘积等式改写成两个差相等。
+
+\hd{推论 7（经过很多割线的交点）}
+令 \(\sigma(X)\) 为 \(P\) 的不同割线中经过 \(X\) 的条数。取 \(0<\tau\le1\)。满足式 \eqref{X} 且 \(\sigma(X)\ge\tau n\) 的有序三元组数至多为
+\begin{equation}\label{rich}
+                 O_b\left(n^3\sqrt{\rt/\tau^3}\right).
+\end{equation}
+特别地，令 \(\tau=\rt^{1/4}\)，上界为 \(O_b(n^3\rt^{1/8})\)。
+
+\hd{证明}
+若 \(\tau n<2\) 或 \(\tau^3\le\rt\)，结论平凡。否则第 4 节的关联界给出 \(O(n/\tau^3)\) 个这样的交点。给定 \(X\)，从每个 \(p\ne X\) 出发，在 \(pX\) 上至多可选 \(b-2\) 个其他点 \(p'\)，而式 \eqref{X} 的交点不同于两个外点。因此对全部有序点对，符合条件的候选交点个数之和为 \(O_b(n^2/\tau^3)\)。
+
+取 \(k=\lceil(\rt\tau^3)^{-1/2}\rceil\)。超过 \(k\) 个候选交点的外点对至多有 \(O_b(n^2/(k\tau^3))\) 对，每对给出至多 \(n\) 个目标。其余的外点对用定理 2，合计
+\[
+                  \ll_b n^3\left(\frac{1}{k\tau^3}+k\rt\right).
+\]
+代入 \(k\) 即得式 \eqref{rich}。\hfill\(\square\)
+
+\newpage
+\section{几乎所有外点与不交岛}
+岛是 \(P\) 与凸集的非空交。对 \(p\in P\)，记 \(\nvis(p;P)\) 为最多能选出的两两不交的 \(M\) 点岛数，每座岛避开 \(p\) 且每一点都被 \(p\) 看见。岛内不要求两两可见，各外点分别选岛。这里 \(M\ge1\) 为任意固定整数。
+
+\hd{推论 8（有权表覆盖时的装岛数）}
+设除了 \(\xi n^2\) 个有向不可见点对外，其余每对均可选到一个阻挡点，使 \(g_{pq}\) 等于分别从两个端点的权表选出的比值。每个点每个角色的权表大小至多为 \(s\)。那么对任意 \(h>0\)，有
+\begin{equation}\label{pack}
+ \#\{p:\nvis(p;P)<\lfloor n/M\rfloor-1-hn\}
+                      \le \frac{\xi+C_b s^2\rt}{h}\,n .
+\end{equation}
+因此当 \(\xi=o(1)\) 且 \(s=o(\rt^{-1/2})\) 时，除 \(o(n)\) 个点外，每个外点各能看见 \((1/M-o(1))n\) 座不交岛。如果每个外点只使用 \(s\) 种遮挡比，允许各点的值不同，式 \eqref{pack} 中 \(s^2\) 可换为 \(s\)，只需把末端权表取为 \(\{1\}\)。
+
+\hd{证明}
+先固定符合条件的阻挡点，其余不可见对任取阻挡点。记 \(d(p)\) 为 \(p\) 看不见的点数。定理 1 给出 \(\sum_p d(p)\le(\xi+C_b s^2\rt)n^2\)。按单射投影将全部点切成连续的 \(M\) 点整块，每块都是岛。扣除含 \(p\) 的块和含不可见点的块，得
+\[
+                       \nvis(p;P)\ge\lfloor n/M\rfloor-1-d(p).
+\]
+对 \(d(p)>hn\) 的点计数即得式 \eqref{pack}。取 \(h=\sqrt{\xi+C_b s^2\rt}\) 即得渐近式。\hfill\(\square\)
+
+\hd{推论 9（只约束成对外点）}
+给定一个岛 \(D\subseteq P\)。对每对不同的外点 \(p,p'\)，在 \(pp'\) 上任选至多 \(k\) 个射影点。设 \(E_D\) 为目标 \(q\in D\)、式 \eqref{X} 有定义且交点在相应表外的有序三元组数。若
+\[
+                 |D|\ge\beta n,\qquad k\rt+E_D/n^3=o(1)
+\]
+且 \(\beta>0\) 固定，则除 \(o(n)\) 个外点外，每个外点都能在 \(D\) 内看见至少 \(|D|/M-o(n)\) 座不交的 \(M\) 点岛。表可以随 \(D\) 改变。此处允许一个外点属于 \(D\)，所选的各座小岛仍须避开它。
+
+\newpage
+\hd{证明}
+记 \(d_q\) 为看不见 \(q\) 的外点数。由定理 2，
+\[
+           \sum_{q\in D}d_q^2\le E_D+C_b k n^3\rt+O_b(n^2).
+\]
+误差包括两个外点相同的项，以及 \(p,p',q\) 共线的项。对后一类固定 \(p,q\)，只有至多 \(b-3\) 种 \(p'\)。因此 \(\sum_{q\in D}d_q=o(n^2)\)。改按外点求和，除去 \(o(n)\) 个外点后，各自看不见的 \(D\) 中的点只有 \(o(n)\) 个。在 \(D\) 内分块即得结论。\hfill\(\square\)
+
+\hd{推论 10（正比例例外点会迫使哪些交点出现）}
+固定 \(\alpha,\beta>0\)，令 \(1\le t=o(n)\)，假定 \(A\subseteq\{p:\nvis(p;P)<t\}\) 且 \(|A|\ge\alpha n\)。取任意 \(|D|\ge\beta n\) 的岛、任意阻挡点选择，并在每条 \(pp'\) 上逐对指定至多 \(k=o(1/\rt)\) 个点。存在 \(c=c(b,M,\alpha,\beta)>0\)，使对充分大的 \(n\)，至少 \(cn^2\) 个有序对 \((p,p')\in A^2\) 各有至少 \(cn\) 个共同看不见的 \(q\in D\)，满足
+\begin{enumerate}
+\item 三点 \(p,p',q\) 不共线，交点 \(X(p,p';q)\) 在该对指定的表外；
+\item 经过此交点的 \(P\) 割线少于 \(n\rt^{1/4}\) 条。
+\end{enumerate}
+每个这样的外点对产生至少 \(c_b' c\,\rt^{-1/4}\) 个不同的表外交点。
+
+\hd{证明}
+对每个 \(p\in A\)，在 \(D\) 中分块可得至少 \(\lfloor |D|/M\rfloor-t\ge\beta n/(2M)\) 个看不见的目标。记 \(e_q\) 为 \(A\) 中看不见 \(q\) 的点数。则
+\[
+     \sum_{q\in D}e_q^2\ge |D|^{-1}\left(\sum_{q\in D}e_q\right)^2
+                                      \ge (\alpha\beta/(2M))^2 n^3 .
+\]
+扣掉重复和共线的 \(O_b(n^2)\) 项、定理 2 的表内项以及推论 7 的多割线项，仍至少有 \(c_0 n^3\) 项，取 \(c_0=(\alpha\beta/(2M))^2/2\)。每对外点至多贡献 \(n\) 项，所以至少 \(c_0 n^2/2\) 对各贡献至少 \(c_0 n/2\) 项。
+
+最后固定 \(p,p'\) 和一个合格交点。每条过交点的割线至多给出 \((b-1)(b-2)\) 种有序阻挡点对。两条不同的直线 \(pz_{pq},p'z_{p'q}\) 的交点唯一确定目标 \(q\)。因此单个交点的目标数小于 \((b-1)(b-2)n\rt^{1/4}\)，这给出最后的下界。\hfill\(\square\)
+
+\newpage
+\section{许多例外点共同看不见的目标}
+\hd{定理 11}
+沿用推论 10 的 \(A,D,\alpha,\beta,t\)。对任意阻挡点选择，充分大的 \(n\) 下可取互异的外点 \(p_1,\ldots,p_r\in A\) 和目标 \(q_1,\ldots,q_r\in D\)，使每个 \(p_i\) 都看不见每个 \(q_j\)。记 \(z_{ij}=z_{p_i q_j}\)，可同时要求以下两点。
+\begin{enumerate}
+\item 这 \(r^2+2r\) 个点互不相同。
+\item 在这批点中，全部共线三元组恰好是 \(p_i,z_{ij},q_j\)，共 \(r^2\) 组。
+\end{enumerate}
+上述要求可以达到 \(r=\lfloor\log n/(3\log(2M))\rfloor\)。如果改取
+\[
+             r=\left\lfloor\sqrt{\frac{\log\log n}{5000}}\right\rfloor ,
+\]
+则除了上述两点，还可要求 \(r^2\) 个遮挡比的所有 \(2^{r^2}\) 个子集乘积互异，空积为 1。两种规模可以分别选点。
+
+\hd{证明的第一步，比较少一行或一列的计数}
+在 \(A\times D\) 中，连边表示这个外点看不见这个目标。图的密度记为 \(d\)。每行至少有 \(\lfloor |D|/M\rfloor-t\) 条边，故 \(d\ge 1/(2M)\)。即使 \(A,D\) 有交，仍使用顶点集的两个副本。
+
+令 \(N_{a,l}\) 为选出 \(a\) 个有序外点和 \(l\) 个有序目标，使所有相应点对都有边的选法数，暂时允许同侧重复。记
+\[
+       H_{a,l}=\frac{N_{a,l}}{|A|^a|D|^l}.
+\]
+任一指标为零时取 \(H_{a,l}=1\)。从 \(D\) 中有放回均匀抽取 \(l\) 个目标，设它们在 \(A\) 中的公共邻点比例为 \(X\)。则 \(H_{a,l}=\Exp X^a\)，且 \(\Exp X\ge d^l\)，后者由各行相对度数的 \(l\) 次幂的均值不小于均值的 \(l\) 次幂得到。由同向单调函数的协方差非负，
+\[
+              H_{a,l}=\Exp(X X^{a-1})\ge d^l H_{a-1,l}.
+\]
+列也有同样估计。因此
+\begin{equation}\label{erase}
+ \frac{N_{r-1,r}}{N_{r,r}}\le\frac{d^{-r}}{|A|},\qquad
+ \frac{N_{r,r-1}}{N_{r,r}}\le\frac{d^{-r}}{|D|},\qquad
+ \frac{N_{r-1,r-1}}{N_{r,r}}\le\frac{d^{-2r+1}}{|A||D|}.
+\end{equation}
+下文在 \(N_{r,r}>0\) 种选法中等概率抽取一次。
+
+\newpage
+\hd{第二步，排除点重合和多余共线}
+把每个 \(p_i\) 或 \(q_j\) 视为一个变量，把每个 \(z_{ij}\) 视为依赖于两个变量的一项。固定一个端点及一个阻挡点，另一端点至多有 \(b-3\) 种，故任意一项在只留下其一个变量可变时，每个给定值的原像数至多为 \(b-3\)。
+
+任取两个不同的项，必有一个变量只在其中一项出现。暂时去掉这个变量，剩下的选法数为 \(N_{r-1,r}\) 或 \(N_{r,r-1}\)。要使两项重合，被去掉的变量至多有 \(b-3\) 种填法。由式 \eqref{erase} 对各项对求和，任一重合的概率为
+\[
+                         O_{b,\alpha,\beta}(r^4 d^{-r}/n).
+\]
+
+再选三个不同的项，排除规定的 \(p_i,z_{ij},q_j\)。必有一个变量只出现一次。若有三个阻挡点项，其下标对是二部图中的三条不同边，不成圈，故有度为一的顶点。若有两个阻挡点项，两条不同边有至少两个度为一的顶点，单独的一项至多占用其中一个。若只有一个阻挡点项，另两项除非恰是该边的端点，否则有只出现一次的变量。没有阻挡点项时结论显然。
+
+去掉该变量。若另外两项互异，要求三项共线，只出现一次的那一项至多可取直线上 \(b-1\) 个值，故有至多 \((b-1)(b-3)\) 种填法。若另外两项相同，已算在上一步中。由式 \eqref{erase}，全部退化事件的概率为
+\[
+                        O_{b,\alpha,\beta}(r^6 d^{-r}/n)=o(1)
+\]
+对两种 \(r\) 均成立。第一种规模下用到 \(d^{-r}\le n^{1/3}\)。这一步只用了边密度和点对的共线重数。
+
+\hd{第三步，排除乘积相等}
+两个不同子集乘积相等将给出
+\[
+            \prod_{i,j}g_{p_iq_j}^{e_{ij}}=1,\qquad
+            (e_{ij})\in\{-1,0,1\}^{r\times r}\setminus\{0\}.
+\]
+固定系数表，选一项 \(e_{ij}\ne0\)。必要时全体变号，使 \(e_{ij}=1\)。先去掉变量 \(p_i,q_j\)，固定其余各项所需的 \(r-1\) 个外点和 \(r-1\) 个目标。此时等式等价于
+\[
+                 g_{p_i q_j}=u_{p_i}/v_{q_j}.
+\]
+事实上，剩余第 \(i\) 行的因子只依赖于 \(p_i\)，剩余第 \(j\) 列的因子只依赖于 \(q_j\)，其余因子均为常数。只要某条必需的边不存在，就没有相应填法，权可任意补为非零值。
+
+由定理 1，这两个空位的填法至多为 \(O_b(n^2\rt)\) 种。因而用式 \eqref{erase} 的最后一项，出现任一乘积等式的概率至多为
+\[
+                   O_{b,\alpha,\beta}\big(3^{r^2} d^{-2r+1}\rt\big).
+\]
+取第二种 \(r\)，括号内量的对数至多为
+\[
+        \left(\frac{\log3}{5000}-\frac1{1872}+o(1)\right)\log\log n
+                      \ \longrightarrow\ -\infty .
+\]
+故存在同时满足全部要求的选法。\hfill\(\square\)
+
+\newpage
+\hd{此构型给出的限制}
+取 \(D=P\)，若一个点集不含定理 11 所述第一种规模的构型，那么任给固定 \(\eps>0\)，当 \(n\) 充分大时至少 \((1-\eps)n\) 个点各自看见至少 \(n/(3M)\) 座不交的 \(M\) 点岛。确实，若至少有 \(\eps n\) 个点不达此界，令它们组成 \(A\)，每行仍至少有 \(n/(2M)\) 个不可见目标，可直接重复证明。同样适用于排除第二种规模并带子集乘积条件的构型。这里的 \(n/(3M)\) 也可换成 \(cn\)，其中 \(0<c<1/(2M)\) 固定。
+
+这批点的共线条件仅在所选的 \(r^2+2r\) 个点中判断。原始点集还可能有其他点落在它们的线段和凸包内，尤其不能直接从这些阻挡点中按投影分组得到原点集的岛。
+
+\section{先指定每个目标所在的岛}
+\hd{定理 12}
+本节给出不需要极限的版本。固定正整数 \(M,t,r,s\)。设 \(A\) 是满足 \(\nvis(p;P)<t\) 的点所组成的任意子集。事先给定 \(r\) 座岛 \(D_1,\ldots,D_r\)，允许重叠。若
+\begin{equation}\label{prescribed}
+  \min_j |D_j|\ge 2M(t+1+16b^2r^2),\qquad
+  \frac{|A|}{(2M)^r}\ge128 b^2 s^2(r+1)^3 ,
+\end{equation}
+则可各选 \(q_j\in D_j\)，使 \(A\) 中至少 \(|A|/(2M)^r\) 个外点看不见全部 \(q_j\)。还可从中选出 \(s\) 个外点 \(p_1,\ldots,p_s\)，使
+\[
+     p_i,\quad q_j,\quad z_{ij}=z_{p_i q_j}
+           \qquad (1\le i\le s,\ 1\le j\le r)
+\]
+这 \(sr+s+r\) 个点互异，且它们之中只有规定的 \(sr\) 个三元组共线。若事先总选离外点最近的阻挡点，则每个 \(p_i\) 在原始点集内都看得见本行全部 \(z_{ij}\)。
+
+\hd{先逐个选目标}
+令 \(U_0=A\)。选完前 \(j-1\) 个目标后，保持 \(U_{j-1}\) 内的每个外点 \(p\) 都看不见已经选定的全部目标，且它自己的这一行
+\[
+                     p,\quad q_l,\quad z_{p q_l}\qquad(1\le l<j)
+\]
+中各点互异，只有规定的三元组共线。先固定一个这样的 \(p\)，写 \(h=|D_j|\)。在 \(D_j\) 中按投影分块，得到至少 \(\lfloor h/M\rfloor-t\) 个不可见目标，即使 \(p\in D_j\) 也成立。
+
+现有 \(L=2j-1\) 个旧点。对一个不可见候选 \(q\)，添入 \(q,z_{pq}\)。下列三类坏选择已包括全部可能的退化。令 \(C=b-3\)。
+\begin{enumerate}
+\item 新点与旧点相同，至多 \((1+C)L\) 种。对固定 \(p\) 和给定的 \(z_{pq}\)，最多有 \(C\) 个 \(q\)。
+\item 某个新点落在两个旧点的连线上，至多 \((1+C)(b-1)\binom{L}{2}\) 种。
+\item 两个新点和某个旧点 \(x\ne p\) 共线，则 \(q\) 落在 \(px\) 上，至多 \((b-1)(L-1)\) 种。
+\end{enumerate}
+合计至多 \(16b^2r^2\) 种。由式 \eqref{prescribed}，每个 \(p\) 有至少 \(h/(2M)\) 个可用目标。交换求和次序，有一个 \(q_j\in D_j\) 让至少 \(|U_{j-1}|/(2M)\) 个外点可用。把这些外点留作 \(U_j\)。迭代完得 \(N=|U_r|\ge |A|/(2M)^r\)。
+
+\newpage
+\hd{再排除跨行的退化}
+从 \(U_r\) 有放回地独立均匀抽取 \(2s\) 行。目标只列一次，共有 \(J=r+2s(r+1)\le 3s(r+1)\) 项。每行特有的项为 \(p_i,z_{i1},\ldots,z_{ir}\)。固定目标后，一行中任何特有项取某个给定值的概率至多为 \(C/N\)。
+
+对跨行的点重合，固定其中一行，则另一行中相应项与它重合的概率至多为 \(C/N\)。对跨行的三个项，若它们是三个不同的共线点，必有一行只提供了一个特有项。固定其余所有行，另外两点若不同，就确定一条直线。这条直线上至多有 \(b-1\) 个原始点，所以事件概率至多为 \(C(b-1)/N\)。若另外两点相同，则该事件不发生。一行内及只涉及一行和公共目标的情形已在上一步排除。
+
+因此，跨行重合及额外共线事件的发生次数期望至多为
+\[
+                 (J^2+J^3)b^2/N
+             \le 54 b^2 s^3(r+1)^3/N<s.
+\]
+取一次发生次数少于 \(s\) 的抽样。每个发生的事件删去涉及它的一行，保留其余行，再任取 \(s\) 行即可。若阻挡点选为最近的一个，开线段 \((p_i,z_{ij})\) 内自然没有原始点。\hfill\(\square\)
+
+\hd{尺度}
+若 \(|A|\ge\alpha n\)，取 \(r=\lfloor\log n/(3\log(2M))\rfloor\)。只要各岛大小满足式 \eqref{prescribed} 的第一项，就可取
+\[
+              s=\left\lfloor
+                   \frac{\sqrt{\alpha}\,n^{1/3}}{12 b(r+1)^{3/2}}
+                 \right\rfloor .
+\]
+对固定 \(t\) 和充分大的 \(n\)，各岛只要有 \(O_{b,M,t}((\log n)^2)\) 个点的规模就够了，常数见式 \eqref{prescribed}。指定的岛可以是沿某个投影相隔很远的连续块。
+
+\hd{反过来数例外点}
+设已经找到 \(r\) 座满足式 \eqref{prescribed} 第一项的岛，使无论怎样分别选取目标，都不能出现结论中由 \(s\) 行与这些目标构成的点集。取 \(A\) 为全部例外点，立刻有
+\[
+                   |A|<128 b^2s^2(r+1)^3(2M)^r .
+\]
+特别地，若 \(r,s\) 固定，此界与 \(n\) 和 \(t\) 无关。这里只须在某一组指定岛上排除这种构型。
+
+\newpage
+\section{一个适用界限}
+\hd{例 13（遮挡比可以很分散）}
+取平面曲线 \(y=x^3\) 上的点集
+\[
+                         P_m=\{(i,i^3):-m\le i\le m,\ i\in\Z\}.
+\]
+它没有四点共线。三个不同参数 \(i,j,k\) 给出共线点恰当且仅当 \(i+j+k=0\)，这是把一条非竖直直线代入三次方程后比较二次项系数的结果。任取
+\[
+                    -m\le i\le-3m/4,\qquad 3m/4\le j\le m.
+\]
+则 \(k=-i-j\) 满足 \(|k|\le m/4\)，恰在 \(i,j\) 之间。因此这些外点和目标之间有二次量级的遮挡。对固定 \(i\)，
+\[
+                         g_{ij}=\frac{i+2j}{-2i-j}
+\]
+随 \(j\) 严格递增。定理 1 还表明即使两个角色各自配权，有界长的权表仍只能覆盖这批遮挡的渐近零比例。
+
+另一方面，正参数点所在的曲线段严格凸，负参数段严格凹。每段内部任意两点都可见，因为开弦中的点与两端同号，而三个同号参数之和不为零。在与外点同号的参数段上按横坐标分块并略去含外点的块，每个非零参数的外点都看见至少 \(\lfloor m/M\rfloor-1\) 座不交的 \(M\) 点岛。参数为零的点也看见整个正参数段。
+
+\hd{与一般情形的距离}
+推论 8、9 的假设足以给出接近可用点数上限的装岛数。例 13 说明，单凭禁共线条件不能期待这种权表覆盖。事实上，将上述两个参数区间作为外点集和目标集，连边密度为 1。定理 11 的证明只用到了这两组的大小以及密度下界，所以两种规模的构型在这个例子中都存在。
+
+定理 12 允许指定每个目标所在的岛，这一点可以区分上述例子。若外点全在负参数段，只须把一座岛放进同一参数段，连第一列的共同遮挡都无法实现。一般情形尚需说明怎样找到一组足够大的岛，排除定理 12 的同时遮挡，或用这些遮挡直接构造可见岛。
+
+\small
+\begin{thebibliography}{9}
+\bibitem{T} N. Thrubwell, \emph{Collinear triples, cubic curves and visibility Ramsey},
+\href{https://hexagonmath.org/pdf/2612.01655v1\#page=8}{Hexagon 2612.01655v1} (2026), p.~8.
+\bibitem{PRRW} G. Petridis, O. Roche-Newton, M. Rudnev, A. Warren, \emph{An energy bound in the affine group}, \href{https://arxiv.org/abs/1911.03401}{arXiv:1911.03401v2}, Theorems 1.1 and 2.1.
+\bibitem{ST} E. Szemerédi, W. T. Trotter, Jr., \emph{Extremal problems in discrete geometry}, Combinatorica 3 (1983), 381--392. 亦见 \href{https://ocw.mit.edu/courses/18-s997-the-polynomial-method-fall-2012/a97e1d93e47a971e0c65113109cde508_MIT18_S997F12_lec7.pdf}{MIT 18.S997 第 7 讲}。
+\end{thebibliography}
+\end{document}

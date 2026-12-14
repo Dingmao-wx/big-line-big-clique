@@ -1,0 +1,317 @@
+\documentclass[UTF8,12pt,fontset=fandol,a4paper]{ctexart}
+\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=15pt,headsep=12pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,fancyhdr,xcolor,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{104659}
+\definecolor{copper}{HTML}{AA4C23}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={避开禁用点的不交岛}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}避开禁用点的不交岛}
+\fancyhead[R]{\small\color{ink}凸包支撑线与外点比例}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=1ex,afterskip=.6ex}}
+\setlength{\parskip}{.25em}
+\linespread{1.11}
+\raggedbottom
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\hd}[1]{\par\noindent\textbf{#1}\quad}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cI}{\mathcal I}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries 避开禁用点的不交岛}\\[5pt]
+{\small\color{ink}从凸包的一条边到可见外点的计数}
+\end{center}
+
+设 \(P\) 是平面上的 \(n\) 点集，无 \(b\) 点共线，\(b\ge4\)。称 \(P\) 与凸集的非空交为岛。固定 \(M\ge2\)，记 \(m=M-1\)。给定禁用点集 \(B\subseteq P\)，写 \(d=|B|\)。记 \(\pi_M(P,B)\) 为两两不交、均不含禁用点的 \(M\) 点岛的最大数目。每座岛均须是 \(P\) 的岛。定义
+\[
+ \begin{split}
+ a_b&=\begin{cases}1/2,& b=4,5,\\
+                1-1/(2(b-1)),& b\ge6,\end{cases}\\
+ s_{b,M}&=\min\left\{\frac{2m}{3},
+                \frac{m+\lfloor(b-3)/3\rfloor}{2}\right\}.
+ \end{split}
+\]
+
+\hd{定理 1（任意禁用点）}
+对上述每个有限点集，
+\begin{equation}\label{all}
+         M\pi_M(P,B)\ge n-(1+a_bm)d-bm .
+\end{equation}
+特别地，无四点或无五点共线时，\(d\) 的系数是 \((M+1)/2\)。沿一个投影把全部点分块并舍弃碰到禁用点的块，只能直接给出系数 \(M\)。
+
+\hd{定理 2（禁用点处于严格凸位置）}
+若 \(B\) 中每个点都是其凸包的顶点，则
+\begin{equation}\label{convex}
+         M\pi_M(P,B)\ge n-(1+s_{b,M})d-3m .
+\end{equation}
+特别地，\(d\) 的系数对任意 \(b\) 至多为 \((2M+1)/3\)。
+
+\hd{对外点的两个应用}
+在原点集内判断可见性。对 \(p\in P\)，记 \(\nu_M(p;P)\) 为避开 \(p\) 且每一点都被它看见的两两不交的 \(M\) 点岛的最大座数。不同外点各自选岛，岛内不要求两两可见。
+
+在无四点共线的情形下，第 4 节由式 \eqref{all} 推出，超过 \(96.71\%\) 的点各看见线性数量的四点岛，超过 \(54.53\%\) 的点各看见线性数量的十点岛。这里不使用三次曲线结构定理。
+
+第 5 节引用 Thrubwell 的指定共线三元组定理 H 后，对任意
+\[
+             c<\frac1{M(2+s_{b,M})}
+\]
+得到除 \(o(n)\) 个点外每点各看见至少 \(cn\) 座岛。这里 H 的作用只在于把大部分遮挡归到有限多条曲线上。两个有限点集定理均不以 H 为前提。
+
+\section{沿一条支撑线切割}
+在当前岛 \(Q\) 内仍把 \(B\cap Q\) 视为禁用点，其他点称为可用点。岛的岛仍是原点集的岛。只要某个不含禁用点的开半平面有至少 \(M\) 个当前点，就可从该侧切出恰好 \(M\) 个点。确实，可在这 \(M\) 点与其余需要保留的禁用点之间预留正间隔，略微转动法向使投影单射，取最靠外的 \(M\) 点即可。切出的点构成一座合格的岛，余下点仍是岛或空集。重复至每个这样的开半平面至多含 \(m\) 点，称当前状态满足半平面上界。
+
+\hd{一条边上的计数}
+若当前禁用点不全共线，取其凸包任意一边，支撑线为 \(H\)，外侧开半平面内共有 \(e\) 点。按线序记 \(H\) 上的全部禁用点为
+\[
+                     q_1,\ldots,q_s,\qquad 2\le s\le b-1 .
+\]
+它们把 \(H\) 分为 \(s+1\) 个开区间，包括两端的开射线。记左、右开射线上的可用点数为 \(l,r\)，内部各开区间的可用点数为 \(w_1,\ldots,w_{s-1}\)。将 \(H\) 绕 \(q_1\) 略微转动，使 \(q_2,\ldots,q_s\) 进入内侧，左开射线进入外侧，所有不在 \(H\) 上的点保持原侧。对 \(q_s\) 作对称操作。半平面上界给出
+\begin{equation}\label{tilt}
+                 e+l\le m,\qquad e+r\le m .
+\end{equation}
+
+\begin{center}
+\begin{tikzpicture}[x=.97cm,y=.87cm,>=Stealth,font=\small]
+ \fill[ink!6] (.1,.1) rectangle (13,2.5);
+ \draw[ink,thick] (.1,.1)--(13,.1);
+ \draw[ink,thick] (4,2.2)--(3,.1)--(10,.1)--(9,2.2);
+ \draw[densely dashed,copper,thick] (.25,.32)--(12.5,-.66);
+ \foreach \x in {3,6,10}{\fill[copper] (\x,.1) circle(2.6pt);}
+ \foreach \x in {1,2,4,5,7.5,8,11,12}{\fill[ink] (\x,.1) circle(1.8pt);}
+ \foreach \x/\y in {4.6/-1.13,8.1/-1.23,7.0/-.90}{\fill[ink] (\x,\y) circle(1.8pt);}
+ \node[above left] at (3,.1){\(q_1\)};
+ \node[above] at (6,.1){\(q_2\)};
+ \node[above right] at (10,.1){\(q_3\)};
+ \node[below] at (1.5,.06){\(l\)};
+ \node[below] at (4.5,-.12){\(w_1\)};
+ \node[below] at (8,-.37){\(w_2\)};
+ \node[below] at (11.5,-.63){\(r\)};
+ \node[below] at (5.9,-.81){外侧 \(e\)};
+ \node[ink] at (6.4,2.02){内侧};
+\end{tikzpicture}
+
+{\small 图 1\quad 棕色为禁用点。虚线表示绕左端转动后的支撑线，实际转角取充分小。}
+\end{center}
+
+\hd{保留一个开区间}
+选择线上一个开区间，保留它与整个内侧开半平面的并。这个并集是凸集，因为只要有一端在开半平面内，开线段就全在其中。其余各开区间分别按线序切成 \(M\) 点块，舍去不足 \(M\) 的余数。这些块都是原始点集的岛，每块取自身的闭线段即可。舍去外侧的 \(e\) 点，同时去掉线上 \(s\) 个禁用点。后续只在保留的凸截取上继续，已选的岛和被舍去的点都不影响后续岛的有效性。
+
+当保留一个内部开区间时，本步在 \(s\) 个禁用点之外舍去的可用点数至多为
+\begin{equation}\label{cost}
+                       e+l+r+(s-2)m .
+\end{equation}
+
+\section{任意禁用点的证明}
+\hd{无四点或无五点共线}
+每条支撑线上至多有四个点。若 \(s\ge3\)，除禁用点外线上至多还有一个点，保留其所在开区间即可，额外舍去至多 \(e\le m\) 个可用点。若 \(s=2\)，三个开区间中至少一个为空。当 \(l\) 或 \(r\) 为零时，保留内部开区间，用式 \eqref{tilt}。否则内部区间必空，保留一端的开射线，再用式 \eqref{tilt}。每步额外舍去至多 \(m\le sm/2\) 个可用点。
+
+\hd{一般情形}
+设当前禁用点凸包有 \(h\) 条边。对各边给上文的量加下标 \(i\)，记 \(E=\sum_i e_i\)。每条边左端以外的延长线都在相邻一条边的外侧开半平面中，右端也一样。每条边恰与另外两条边相邻。因此
+\[
+        \sum_i(l_i+r_i)\le2E,\qquad
+        \sum_i(l_i+r_i)\le 2hm-2E ,
+\]
+后一式来自式 \eqref{tilt}。从而
+\[
+         \sum_i(e_i+l_i+r_i)\le\min(3E,2hm-E)\le3hm/2.
+\]
+取 \(e_i+l_i+r_i\le 3m/2\) 的一条边。由式 \eqref{cost}，额外舍去至多
+\[
+        (s_i-1/2)m\le \left(1-\frac1{2(b-1)}\right)s_i m
+\]
+个可用点。这里只在当前凸包上平均以选出一条边，切割后再对新凸包重新计数。
+
+\hd{结束}
+每次切割后先恢复半平面上界，这个过程只选出合格岛，不舍去任何可用点。切割每步至少移走两个禁用点。最后禁用点全在一条线上或已空，剩余禁用点数 \(d'\le b-1\)。沿单射投影切开，分别在相邻禁用点之间和首尾取整块，至多再舍去 \((d'+1)m\le bm\) 个可用点。将各步相加即得式 \eqref{all}。\hfill\(\square\)
+
+\section{严格凸位置时同时处理多条边}
+证明定理 2。若 \(d\le2\)，按投影取整块的终止步骤已经足够。设 \(d\ge3\)。先恢复半平面上界，此时全部 \(d\) 个禁用点仍然保留，凸包有 \(d\) 条边，且每条边只含两个禁用点。
+
+将顶点依次记为 \(q_1,\ldots,q_d\)。先只看路径上的 \(d-1\) 条边 \(q_iq_{i+1}\)，根据 \(i\) 的奇偶性给出两个匹配。选其中一个，对匹配中每条边，截取内侧开半平面与支撑线上一个开区间的并，最后对这些凸集取交。匹配没有覆盖的顶点只可能在路径两端。对每个遗漏顶点，用一条通过它且其余顶点全在同一开侧的支撑线切去它。可转动该支撑线使线上无其他原始点，故每个遗漏顶点额外舍去不超过 \(m\) 个可用点。
+
+\hd{第一种选择}
+对匹配的每条边，在两端开射线与内部开线段中，保留含可用点最多的一段，内部段的可用点数记为 \(w_i\)。这一刀舍去的可用点数至多
+\[
+ \begin{aligned}
+  e_i+l_i+r_i+w_i-\max(l_i,r_i,w_i)
+     &\le e_i+\max(l_i,r_i)+\min(l_i,r_i,w_i)\\
+     &\le m+\lfloor(b-3)/3\rfloor .
+ \end{aligned}
+\]
+第一行使用三数中较小的两数之和，第二行使用 \(l_i+r_i+w_i\le b-3\)。匹配含至多 \(d/2\) 条边。
+
+\hd{第二种选择}
+每条匹配边都保留内部开线段。记 \(E\) 为全部 \(d\) 条边外侧计数之和，包括闭合边。暂不计遗漏顶点。对任一匹配，本次舍去的可用点都属于某条边的外侧开半平面。确实，被舍去的延长线上的点属于相邻边的外侧。因此舍去数至多为 \(E\)。另一方面，两种匹配的舍去数之和至多为
+\[
+              \sum_{i=1}^d(e_i+l_i+r_i)\le 2dm-E .
+\]
+这里只按并集的大小计数，某点即使被多刀同时舍去，也只需舍去一次。选舍去较少的匹配，其损失至多
+\[
+                       \min(E,dm-E/2)\le 2dm/3 .
+\]
+选择两种方法中较好的一种，合计遗漏顶点，舍去至多 \(s_{b,M}d+2m\) 个可用点。所得凸截取不含禁用点。按单射投影分块，余数不超过 \(m\)，即得式 \eqref{convex}。\hfill\(\square\)
+
+\hd{奇数大小时的例子}
+当 \(M\) 为奇数时，式 \eqref{all} 在 \(b=4,5\) 下的 \(d\) 系数不可减小，即使允许任意仅依赖 \(b,M\) 的加性误差。取
+\(q_i=(i,i^2)\)，\(1\le i\le d\)，它们为禁用点。在 \(q_i-(0,1/4)\) 附近取 \(m/2\) 个可用点组成 \(G_i\)。对 \(i<j<k\)，三个移位中心所成三角形严格包含 \(q_j\)。这是因为中间点向上移动 \(1/4\) 后仍在两端的开弦下方，原弦与中间中心的纵向差为 \((j-i)(k-j)\)。有限多个严格条件允许同时作小扰动，每次避开所有由已有点对确定的直线。于是无四点共线，且从三个不同组各取一点，其凸包总含一个禁用点。两组总共只有 \(m\) 点，所以不存在合格的 \(M\) 点岛，而 \(n=(1+m/2)d\)。这里声称的是禁用点问题的最优性，未要求这些禁用点恰好来自某一外点的不可见点。
+
+\section{无四点共线时的外点比例}
+\hd{定理 3}
+设无四点共线，\(M\ge4\)，整数门槛 \(t\ge1\) 满足 \(t=o(n)\)。令
+\[
+   \theta=\limsup_{n\to\infty}\frac{\#\{p\in P:\nu_M(p;P)<t\}}n,
+   \qquad \frac29\le y\le\frac12,\qquad
+   z=\left((1-y)^{1/3}-y^{1/3}\right)^3 .
+\]
+则
+\begin{equation}\label{new}
+     \frac{4\theta}{M+1}\le\frac29\theta^2+
+                        2y\theta(1-\theta)+z(1-\theta)^2 .
+\end{equation}
+下表给出达到门槛的点所占比例的下极限的严格下界。对每个表中 \(M\)，还能取某个仅依赖于 \(M\) 的 \(c_M>0\)，使充分大的点集上达到门槛 \(\lceil c_M n\rceil\) 的点所占比例严格大于表中数值。
+\[
+\begin{array}{c|rrrrrrr}
+ M   &4&5&6&7&8&9&10\\ \hline
+ \text{比例}&.9671&.9134&.8581&.8010&.7282&.6408&.5453\\[2pt]
+ M&11&12&13&14&15&16&\\ \hline
+ \text{比例}&.4490&.3570&.2716&.1935&.1226&.0583&
+\end{array}
+\]
+
+\hd{对每个岛的估计}
+取 \(p\) 满足 \(\nu_M(p;P)<t\)。对任一不含 \(p\) 的岛 \(D\)，以其中不被 \(p\) 看见的点为禁用点。由定理 1 和岛的传递性，
+\begin{equation}\label{each}
+        \#\{q\in D:p\text{ 看不见 }q\}
+                   \ \ge\ \frac{2}{M+1}\big(|D|-Mt-4m\big).
+\end{equation}
+这里没有要求 \(D\) 保留 \(p\) 到各点的阻挡点。测试是否为禁用点时直接用 \(P\)。该式的主项系数比只数射线所得的 \(1/(M-1)\) 大。
+
+\hd{极大序列与双排名}
+在所有允许 \(t=o(n)\) 的序列中取最大的极限例外比例 \(\alpha\)，若它为零则结论成立。否则由~\cite{R} 定理 1(iii)，可在达到该比例的某列点集上指定标记 \(A\subseteq\{p:\nu_M(p;P)<t\}\)，并选取两个单射仿射坐标，令两项归一化排名为 \(s_p,r_p\)。则全体点和标记点在排名正方形上的计数测度分别除以 \(n\)，趋于均匀面积测度与其 \(\alpha\) 倍。这里用到的是该文允许任意次线性门槛的版本。
+
+以下沿用~\cite{V} 第 10 节的点对权重，给出使用式 \eqref{each} 后的计算。对不同点 \(p,q\) 写
+\[
+ K_\delta(p,q)=\frac1{(|s_p-s_q|+\delta)(|r_p-r_q|+\delta)},\qquad
+ J(\delta)=2\int_0^1\frac{1-x}{x+\delta}\,\dd x .
+\]
+用 \(\mathcal D_\delta\) 表示从 \(A\) 出发的有向不可见点对的 \(K_\delta\) 总权。在 \(p\) 的每个排名象限内取两项排名差至多 \(u,v\) 的点，排除 \(p\)。它是两个原仿射坐标区间的交在点集上的截取。将式 \eqref{each} 对 \(u,v>0\) 以密度
+\((u+\delta)^{-2}(v+\delta)^{-2}\) 积分，再对四个象限和标记点求和，得
+\[
+       \mathcal D_\delta\ge
+       \frac{2}{M+1}
+       \left(\sum_{p\in A}\sum_{q\ne p}K_\delta(p,q)
+                           -\frac{4(Mt+4m)|A|}{\delta^2}\right).
+\]
+固定 \(\delta>0\)，除以 \(n^2\) 后误差消失，因而
+\begin{equation}\label{lower}
+          \liminf\frac{\mathcal D_\delta}{n^2}\ge
+                              \frac{2\alpha}{M+1}J(\delta)^2.
+\end{equation}
+
+\hd{每对目标点的使用次数}
+给每个无序点对的 \(K_\delta\) 乘一个系数。两端有两个、一个、零个标记时依次取 \(2/9,y,z\)。一对点只确定一条直线，且无四点共线。若三点依次共线，在第一、二条短边上分别把两项排名差都加上 \(\delta\)，得到 \((u_i,v_i)\)，\(i=1,2\)。因两项排名分别沿线单调，长边的 \(K_{2\delta}\) 正好为 \(1/[(u_1+u_2)(v_1+v_2)]\)。若短边系数为 \(c_i\)，由 Hölder 不等式，
+\[
+       \left(\frac{c_1}{u_1v_1}+\frac{c_2}{u_2v_2}\right)
+         (u_1+u_2)(v_1+v_2)
+              \ge (c_1^{1/3}+c_2^{1/3})^3 .
+\]
+若长边两端都标记，短边系数都至少为 \(2/9\)，三边总权至少为长边 \(K_{2\delta}\) 的 \(9\cdot 2/9=2\) 倍。若长边恰一端标记，一条短边系数为 \(y\)，另一条至少为 \(z\)，因为 \(0\le z\le 2/9\)。三边总权至少为长边 \(K_{2\delta}\) 的
+\(y+(y^{1/3}+z^{1/3})^3=1\) 倍。长边的自身费用使用了 \(K_\delta\ge K_{2\delta}\)。
+
+所以所有无序点对的总费用控制 \(\mathcal D_{2\delta}\)。用双排名极限，得
+\[
+ \limsup\frac{\mathcal D_{2\delta}}{n^2}
+      \le \tfrac12\left(\tfrac29\alpha^2+
+                  2y\alpha(1-\alpha)+z(1-\alpha)^2\right)J(\delta)^2 .
+\]
+与式 \eqref{lower} 比较。因 \(J(\delta)=2((1+\delta)\log(1+1/\delta)-1)\)，令 \(\delta\downarrow0\) 后 \(J(2\delta)/J(\delta)\to1\)，得式 \eqref{new} 对 \(\alpha\) 成立。右端减左端是凹二次式，在 0 处非负，故对 \(0\le\theta\le\alpha\) 也成立。
+
+\hd{表中数值的检验}
+对 \(M=4,5,6\) 依次取 \(y=0.36651,0.28911,0.23719\)，其余取 \(y=2/9\)。设表中比例为 \(g\)。以 \(N=10^8\)，\(Q(x)=\lfloor N x^{1/3}\rfloor\)，在式 \eqref{new} 右端把 \(z\) 放大为
+\[
+       z^+=\left(\frac{Q(1-y)+1-Q(y)}{N}\right)^3 .
+\]
+代入 \(\theta=1-g\)，十三列均满足
+\[
+      \frac{4(1-g)}{M+1}-\tfrac29(1-g)^2-2y(1-g)g-z^+g^2
+                                                > 10^{-6} .
+\]
+附带的 \texttt{check\_edge\_peeling.py} 通过整数立方比较和分数运算验证这组不等式。由凹性得 \(\theta<1-g\)。若不存在所述线性门槛，对每个 \(j\) 取 \(n\ge j^2\)、\(t=\lceil n/j\rceil\) 的违例，就违反了刚证明的次线性结论。\hfill\(\square\)
+
+\hd{四点岛的剩余差距}
+取 \(M=4\) 时，式 \eqref{new} 右端减左端为
+\[
+         z+(2y-2z-4/5)\theta-(2y-2/9-z)\theta^2.
+\]
+只要 \(y<1/2\)，常数项就为正。取 \(y=1/2\) 时常数项为零，但一次项为正。在 \(y=1/2\) 附近一次项一致为正，远离它时常数项有正下界。因此整族不等式仍允许小的正例外比例。若能对任意不含外点的岛把式 \eqref{each} 中的 \(2/5\) 提高到 \(1/2\)，误差为 \(o(n)\) 且对岛一致，取 \(y=1/2\) 就得到 \(\alpha\le\alpha-7\alpha^2/9\)，即 \(\alpha=0\)。这里实际只需要证明排名矩形上的该估计。
+
+\section{采用指定三元组定理时的几乎所有外点}
+\hd{外部输入 H}
+使用 Thrubwell~\cite{T} 首页主定理。对固定 \(b\ge4\) 及 \(\eta>0\)，在充分大的无 \(b\) 点共线的 \(n\) 点集中，给定至少 \(\eta n^2\) 个不同无序共线三元组，存在一条几何不可约实三次曲线完整承载其中至少 \(c(b,\eta)n^2\) 个。以下结论以 H 为前提。这里不证明 H。
+
+\hd{定理 4}
+采用 H，对任意固定 \(b\ge4,\ M\ge2\) 和 \(0<c<1/[M(2+s_{b,M})]\)，有
+\begin{equation}\label{conditional}
+               \#\{p:\nu_M(p;P)<cn\}=o_{b,M,c}(n).
+\end{equation}
+因此当 \(b=4,5\) 时可取任意 \(c<2/[M(M+3)]\)。对一般 \(b\)，也可取任意 \(c<3/[2M(M+2)]\)。
+
+\hd{先将不可见点归到曲线上}
+对每个有向不可见点对 \((p,q)\)，以开线段上离 \(p\) 最近的点 \(r\) 作阻挡点。对无序三元组 \(\{p,r,q\}\) 去重，每个至多对应两个方向。反复用 H 并移去已承载的三元组，得到 \(J=O_{b,\eta}(1)\) 条不同曲线，使未承载的三元组不足 \(\eta n^2\) 个。令 \(u(p)\) 为首端是 \(p\) 的未承载有向点对数。给定 \(\tau>0\)，排除所列曲线的两两交点及 \(u(p)>\tau n\) 的点。由 Bézout 定理及 \(\sum_p u(p)<2\eta n^2\)，排除数至多
+\begin{equation}\label{exceptions}
+                         9\binom J2+2\eta n/\tau .
+\end{equation}
+
+固定其余一点 \(p\)，记 \(d\) 为它看不见的其他点数，\(u=u(p)\)，\(s=s_{b,M}\)，\(\nu=\nu_M(p;P)\)。若 \(d>u\)，则这些已承载的 \(d-u\) 个有向点对都由经过 \(p\) 的同一条曲线 \(E\) 承载。相应的最近阻挡点被 \(p\) 看见，且两两不同。否则同一条直线会含四个不同的曲线点。由~\cite{V} 第 5 节凸包分离引理及其有限推论，在曲线上用这些可见点得到
+\begin{equation}\label{visible}
+                    M\nu\ge d-(M+1)u-63-66M .
+\end{equation}
+当 \(d=u\) 时这条不等式自动成立。
+
+\hd{同时利用曲线外的点}
+现在只把 \(d-u\) 个已承载的不可见目标当作禁用点。按~\cite{V} 第 5 节的分解，至多 \(63\) 个目标暂时不作禁用，其余目标可分为至多 \(66\) 个严格凸位置集，且各组的凸包两两不交。若 \(d=u\)，直接取零组。
+
+可以把整个 \(P\) 切为常数个不交的凸截取，使每个截取只遇到至多一组禁用点。具体地，对每一对非空组用一条直线严格分离其紧凸包，略移使直线不经过原始点。所有这些直线构成的区域均为凸集，不同组不可能同时落在同一区域。即使一组被其他分割线切开，各片仍处于严格凸位置。写
+\[
+                  H_0=\binom{66}2,\qquad J_0=1+H_0(H_0+1)/2 .
+\]
+区域总数至多 \(J_0\)。在各个非空截取内用定理 2 并合并所得岛族。此时所有岛在 \(P\) 中两两不交，且均避开仍在禁用的点。最后舍弃含 \(p\)、含未承载的不可见点或含被暂时搁置的目标的岛，至多损失 \(u+64\) 座。因而
+\begin{equation}\label{allcurve}
+          M\nu\ge n-(1+s)d-3mJ_0-M(u+64) .
+\end{equation}
+没有从点集中删除这些未作禁用的点。
+
+\hd{相加消去 \(d\)}
+将式 \eqref{visible} 乘 \(1+s\)，再加式 \eqref{allcurve}，得
+\[
+       M(2+s)\nu\ge n-\big(M+(1+s)(M+1)\big)u
+                        -3mJ_0-64M-(1+s)(63+66M).
+\]
+先取 \(\tau\) 足够小，使
+\(1-\big(M+(1+s)(M+1)\big)\tau>M(2+s)c\)。
+固定 \(\eta,\tau\) 后令 \(n\to\infty\)，由式 \eqref{exceptions}，例外比例的上极限至多 \(2\eta/\tau\)。再令 \(\eta\downarrow0\)，得到式 \eqref{conditional}。\hfill\(\square\)
+
+\hd{与构造的比较}
+由~\cite{V} 第 7 节的无四点共线构造，不能把统一常数提高到严格大于 \(1/\lfloor(M+2)^2/4\rfloor\)。例如 \(M=10\)，本节在 H 下对 \(b=4,5\) 保证任意小于 \(1/65\) 的正常数，对一般 \(b\) 保证任意小于 \(1/80\) 的正常数，构造排除严格大于 \(1/36\) 的常数。第 4 节无条件的 \(54.53\%\) 比例使用另一种量词，其线性门槛的系数没有指定。
+
+\small
+\begin{thebibliography}{9}
+\bibitem{R} \emph{A product limit for two projection ranks}, 配套证明 \texttt{rank-product.pdf}，定理 1。
+\bibitem{V} 《几乎每个点能看见多少座岛》，配套稿件 \texttt{almost-all-viewers.pdf}，第 5、7、10 节。
+\bibitem{T} N. Thrubwell, \emph{Collinear triples, cubic curves and visibility Ramsey},
+\href{https://hexagonmath.org/pdf/2612.01655v1}{Hexagon 2612.01655v1}, 2026.
+\end{thebibliography}
+\end{document}

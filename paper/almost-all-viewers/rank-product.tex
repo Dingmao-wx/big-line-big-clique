@@ -1,0 +1,1241 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=14pt,headsep=15pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{174765}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={A product limit for two projection ranks}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Projection ranks and marked observers}
+\fancyhead[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{auxlemma}{Lemma}[theorem]
+\providecommand{\theHauxlemma}{\theHtheorem.\arabic{auxlemma}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\vis}{\mathcal V}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\supp}{supp}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries A product limit for two projection ranks}\\[5pt]
+{\small Supplement to the estimates for packing islands in visibility neighborhoods}
+\end{center}
+\noindent
+This supplement adapts Sections 2--7 of the project manuscript by
+Yincheng Li and Taole Sun~\cite{base}. We include the argument because the
+quantifiers for a positive density of marked observers differ from those
+for all observers. In particular the height covering argument in
+Lemma~\ref{logspans} must control unmarked blockers as well.
+No theorem concerning cubic curves is used.
+
+\section{Maximizing the density of marked observers}
+Fix integers $\ell\ge4$ and $M\ge1$. Let $P$ be a finite planar set
+of $n$ points with no $\ell$ collinear. Two points see each other if
+their open segment contains no point of $P$. An island of $P$ is a
+nonempty intersection of $P$ with a convex set. Let $\nu_M(p;P)$
+be the maximum number of disjoint $M$-point islands, all avoiding
+$p$ and entirely visible from $p$. Consider sequences with
+\[
+ n\to\infty,\qquad T\ge1\text{ integral},\quad T=o(n),\qquad
+ A\subseteq\{p\in P:\nu_M(p;P)<T\}.
+\]
+Call the elements of $A$ marked. One may also fix an integer $T_0\ge1$
+and impose $T=T_0$ throughout. In that version all suprema, including
+the one below, are taken within the fixed-threshold class. Restrictions
+keep the original threshold and so do all the diagonal selections.
+Let $\alpha$ be the supremum of the
+attainable limits of $|A|/n$. If $\alpha>0$, take a sequence attaining
+it by choosing one term from each of a sequence of approximations with
+$n\ge j$, $T/n\le1/j$ and density within $2/j$ of $\alpha$.
+We call any sequence attaining it extremal. A subsequence remains
+extremal. All statements about limits below allow passage to
+subsequences. Put $C=\ell-3$ and $\tau=\alpha/(2M)$.
+
+For a restriction $D=P\cap K$ with $K$ convex, all blockers of pairs in
+$D$ remain in $D$. An island of $D$ is an island of $P$. Thus the marked
+points in $D$ satisfy the same bound with the same $T$. The relations
+are also preserved under invertible projective changes with denominators
+positive on the set. On each extremal sequence we have uniformly over
+all convex restrictions
+\[
+                       |A\cap D|\le\alpha|D|+o(n).
+\]
+Indeed, an excess of at least $\delta n$ for a fixed $\delta>0$ gives
+$|D|\ge\delta n$, so $T=o(|D|)$ and a subsequence contradicts the
+definition of $\alpha$. For restrictions defined by a bounded number
+of half-planes we have equality up to $o(n)$, by applying the upper
+bound to the disjoint pieces of the complement classified by the
+first failed inequality. In particular, any such restrictions with
+$|D|=\Omega(n)$ form an extremal sequence. We can also take a slow
+diagonal through a sequence of fixed positive proportions: at its
+$j$th step require size at least $j$, marked density within $1/j$ of
+$\alpha$ and $T/|D|\le 1/j$. All later uses of shrinking positive
+proportions impose these three conditions.
+
+For any disjoint restrictions $S,D$ cut out by bounded numbers of
+half-planes, the number $e(S,D)$ of invisible pairs across them satisfies
+\begin{equation}\label{cross}
+              e(S,D)\ge 2\tau |S||D|-o(n^2).
+\end{equation}
+Indeed, for each $p\in A\cap S$, split $D$ into consecutive blocks of
+$M$ along an injective projection. These are islands. At most $T-1$
+full blocks are seen in their entirety, leaving at least $|D|/M-T$
+invisible points. Sum over $A\cap S$. The estimate also holds for
+unions of a bounded number of disjoint such pieces. In particular
+for linear-sized sets one may use $\tau|S||D|$ eventually. By splitting
+the entire set in half we obtain $\Omega(n^2)$ invisible pairs.
+The rank of a point will mean its position in a given order divided by
+the current number of points.
+
+\begin{theorem}\label{uniform}
+If $\alpha>0$, the following assertions hold.
+\begin{enumerate}
+\item On every extremal sequence, each weak limit on $\R$ of the
+empirical laws of a nonconstant affine coordinate is atomless or a
+point mass.
+\item Some extremal sequence has injective affine coordinates $X,Y$,
+with $Y$ uniformly bounded, such that the joint law of the $X$-rank
+and $Y$ tends to $ds\,\beta(dy)$ where $\beta$ is atomless.
+\item On that sequence the two normalized ranks converge jointly to
+uniform area measure on the unit square. The marked counting measures
+in the two ranks, divided by $n$, converge to $\alpha$ times area.
+\end{enumerate}
+\end{theorem}
+\noindent In this statement all coordinates may vary with the set.
+All scalar projections are affine unless otherwise specified.
+Whenever a restriction is used to obtain another extremal sequence,
+it is a finite intersection of half-planes of bounded complexity
+on the current point set, with the size convention above. Arbitrary
+subsets in the incidence estimates are used only for counting.
+
+For each nonedge choose one blocker in the open segment in the current
+configuration. Fixing two roles of the resulting ordered triple leaves
+at most $C$ choices for the third. Thus $o(n)$ exceptional points affect
+only $o(n^2)$ triples, where $n$ is the current set size. Unless otherwise
+specified, each triple has mass $1/n^2$. Each pair marginal is dominated
+by $C$ times the corresponding product of empirical measures. This
+domination persists under weak limits and restriction.
+\section{Separated positive coordinates}
+
+Call a sequence with positive affine coordinates $X$ \emph{dispersed} if
+\begin{equation}\label{spread}
+ \sup_{d>0} n^{-1}\#\{d\le X\le 2d\}\longrightarrow0 .
+\end{equation}
+The same holds with any fixed factor greater than one in place of two.
+For points a fixed positive rank distance apart, the ratio of the
+larger coordinate to the smaller then tends uniformly to infinity.
+We may make $X$ injective by a perturbation of relative size at most
+$1/n$ on each finite set. Every subset of size at least a fixed
+positive fraction of the set inherits dispersion.
+
+\begin{lemma}\label{flat}
+In a dispersed extremal sequence, every subsequential weak limit
+of bounded affine heights $Y$ is a point mass.
+\end{lemma}
+
+A nonconstant limit would give two height labels and a separation
+of logarithmic spans. We use these to count how many types of
+nonedges one can witness by choosing one point per rank group.
+Sampling gives more types than groups, whereas the span estimate
+forces the witnessing edges to form a forest.
+
+Order by decreasing $X$, with rank $s=i/n$ at position $i$.
+For a nonedge write $p$ for the inner endpoint (smaller $X$),
+$q$ for the outer endpoint and $z$ for the chosen blocker.
+Thus $s_q<s_z<s_p$.
+
+\begin{auxlemma}[Two height labels]\label{labels}
+Suppose a dispersed extremal sequence has uniformly bounded
+affine heights with a nonconstant limiting law. After passing to a
+subsequence, taking convex restrictions of size $\Omega(n)$ and
+rescaling heights affinely, we can label all but $o(n)$ points by
+$0,1$. With $n$ now the restricted size, the following hold.
+\begin{enumerate}
+\item Each label is given by a height interval shrinking to its value.
+For every fixed $\lambda>0$ and all sufficiently large $n$, each label
+occupies at least a fraction $\gamma=\tau/(2C)$ of every rank
+interval of length at least $\lambda$.
+\item Of the triples with oppositely labeled endpoints, all but
+$o(n^2)$ have a blocker with the label of $p$ and satisfy
+$\tfrac12 X_z/X_q\le |Y_z-Y_p|\le 2X_z/X_q$.
+\end{enumerate}
+\end{auxlemma}
+\begin{proof}
+\emph{The limiting triples.}
+Pass to a joint limit $\Lambda$ of $(s,Y)$, with uniform first
+marginal, and a weak limit of the triples, each of mass $1/n^2$.
+All pair marginals are dominated by $C\Lambda^2$, where
+$\Lambda^2=\Lambda\otimes\Lambda$. The $(p,q)$ marginal dominates
+$\tau\Lambda^2$ on $s_p>s_q$. Indeed, on products of rectangles with
+separated rank intervals, use \eqref{cross} for the two restrictions. Refine grids with null boundaries to cover
+the open ordered region.
+
+For any fixed factor, \eqref{spread} and the pair bounds leave only
+$o(n^2)$ triples in which either adjacent pair of $X$-values is within
+that factor. Letting the factor grow sufficiently slowly gives
+$X_p/X_z,X_z/X_q\to0$ uniformly outside $o(n^2)$ triples. Since the
+heights have a common bound,
+\begin{equation}\label{aff}
+ Y_z=(1-t)Y_p+tY_q,\qquad
+ t=\frac{X_z-X_p}{X_q-X_p}\le X_z/X_q
+\end{equation}
+gives $Y_z=Y_p$ in the limit.
+
+For $\Lambda$-almost every $(s,y)$ and all $0\le a<s$,
+\begin{equation}\label{density}
+             \Lambda([a,s]\times\{y\})\ge(\tau/C)(s-a).
+\end{equation}
+Indeed, count triples with $s_q>a$ and $(s_p,Y_p)$ in any Borel
+subset of $s_p>a$. The endpoint bound integrates $\tau(s_p-a)$
+over this set against $\Lambda$. The $(p,z)$ bound integrates $C$
+times the left side, since $s_q\le s_z\le s_p$ and $Y_z=Y_p$.
+First take rational $a$, then use continuity in $a$.
+
+\smallskip\noindent\emph{The height atoms.}
+Taking $a=0$ in \eqref{density} shows that almost every height
+has positive mass. For an atom $y$ write
+$\Lambda(ds,\{y\})=f(s)\,ds$. By \eqref{density}, at almost every
+$s$ with $f(s)>0$ the function
+\[
+ G(s)=\int_0^s f(u)\,du-(\tau/C)s
+\]
+equals its running maximum. On any open component below that maximum,
+$f$ vanishes almost everywhere. Hence $G$ decreases there at rate
+$\tau/C$ and cannot recover. Such a component extends to the right
+endpoint. On the initial interval where $G$ equals its running
+maximum it is nondecreasing, so $f\ge\tau/C$ almost everywhere
+there. Each such interval has positive length. Any finite collection
+of atoms shares an initial interval, where the densities sum to at
+most one. There are therefore at most $C/\tau$ atoms.
+
+\smallskip\noindent\emph{Selecting two labels.}
+There are at least two atoms by hypothesis.
+Restrict to a closed rank interval of positive length inside the common
+initial interval and a bounded height interval with null boundary
+isolating two consecutive atoms. Rescale their heights to $0,1$.
+On each rank subinterval the density of each atom is at least
+$\tau/C$ and the total retained density is at most one. Recomputing
+ranks by the normalized cumulative integral of this total density
+therefore gives each atom at least a fraction $\tau/C$ of the mass
+in every fixed new rank interval of positive length.
+
+Choose disjoint height intervals shrinking sufficiently slowly to
+capture both atoms in full. Use them only to assign labels, keeping
+all points. The first assertion follows by passing to convergent
+subsequences of interval endpoints if the bound with $\gamma$ fails.
+Points of a given label in a rank interval form a convex restriction.
+
+Dispersion persists. Repeat the ratio estimate before \eqref{aff}
+and exclude triples involving unlabeled points, losing $o(n^2)$
+triples in all. For opposite labels, $Y_z-Y_p\to0$ forces $z$ to
+have the label of $p$. Since $|Y_q-Y_p|\to1$ and
+$t/(X_z/X_q)=(1-X_p/X_z)/(1-X_p/X_q)\to1$ uniformly, we obtain
+\begin{equation}\label{gap}
+        \tfrac12 X_z/X_q\le |Y_z-Y_p|\le 2X_z/X_q .
+\end{equation}
+\end{proof}
+
+\begin{auxlemma}[Fixed spans and moving ranks]\label{logspans}
+In the dispersed, labeled sequence of Lemma~\ref{labels}, let $L(s)$
+be $\log X$ at position $\lceil ns\rceil$ in decreasing order.
+For every fixed $0<a<b<c<d<1$,
+\begin{equation}\label{span}
+             L(a)-L(b)=o\big(L(c)-L(d)\big).
+\end{equation}
+Moreover, fix $0<\lambda<1/2$ and $e>0$. For any two triples
+$(p,z,q),(p',z',q')$ with ranks in $[\lambda,1-\lambda]$ and
+$s_{z'}\ge\max(s_z,s_{q'})+e$, we have uniformly
+\[
+ \log(X_{q'}/X_{z'})-\log(X_q/X_z)\longrightarrow+\infty .
+\]
+\end{auxlemma}
+\begin{proof}
+Suppose \eqref{span} fails. Pass to a subsequence on which
+$D=L(a)-L(b)\to\infty$ and $L(c)-L(d)\le KD$ for fixed $K$.
+Fix $0<\theta<\tau\gamma^2/(32C)$. We choose a sufficiently large
+integer $J$ after $\theta$ and keep both fixed as $n\to\infty$.
+
+\smallskip\noindent\emph{Covering the late heights.}
+Of the $J$ equal parts of $[a,b]$, one, say $[u,v]$, has span at least
+$D/J$. Let $Q$ consist of the points of label 1 in the rank interval
+of length $\min(a/2,1/J)$ immediately before $u$. By
+Lemma~\ref{labels}, $|Q|=\Omega_J(n)$.
+We do not have a separate lower bound for every late point.
+For a point $p$ of label 0 in $[c,d]$, call it covered at the first
+stage if at least $\tau |Q|/2$ of its nonedges to $Q$ have blockers
+with $s_z>v$. Each such point has at least $\tau|Q|/(2C)$ distinct
+blockers. These blockers satisfy
+\[
+                    |Y_z-Y_p|\le 2e^{-D/J}
+\]
+by \eqref{aff}. Take a maximal family of first-stage points with
+heights more than $4e^{-D/J}$ apart. Their blocker sets are disjoint,
+so the family has bounded size for fixed $J$. Cover the corresponding
+heights by intervals of radius $4e^{-D/J}$ about these centers.
+Call \emph{all} late label 0 points in these intervals good,
+regardless of their marked status or their own nonedges.
+
+Let $E$ be the remaining late label 0 points. It is a union of
+$O_J(1)$ disjoint restrictions, since the label and the rank range are
+intervals and only boundedly many height intervals have been removed.
+Every point of $E$ has fewer than $\tau|Q|/2$ nonedges to $Q$ with
+$s_z>v$. For $s_z\le v$, counting $(q,z)$ costs at most
+$2C|Q|n/J+O(|Q|)$ triples because the ranks of $z$ belong to an
+interval of length at most $2/J$. On the other hand \eqref{cross}
+applies to $E,Q$. Hence
+\[
+  2\tau |E||Q|-o_J(n^2)\le
+       \tau |E||Q|/2+2C|Q|n/J+O(|Q|).
+\]
+Since $|Q|=\Omega_J(n)$, this gives $|E|=O(Cn/(\tau J))$ with
+absolute implied constant, for each fixed $J$ and sufficiently large
+$n$. Fixing $J$ before taking the limit is essential here.
+
+\smallskip\noindent\emph{Finding a short span.}
+Bin $L$ on $[c,d]$ into at most $\lceil2KJ\rceil+1$ consecutive
+blocks of span at most $D/(2J)$. Blocks in which exceptional points
+of label 0 exceed a fraction $\theta$ of the entire block contain
+in total $O(Cn/(\tau J\theta))$ points. Choose $J$ so large that
+this is less than half the number of points in $[c,d]$. Some
+remaining block has size $m=\Omega_{K,J}(n)$, with constants also
+depending on the fixed intervals.
+
+Take label 0 in its inner half and label 1 in its outer half.
+Lemma~\ref{labels} and the cross estimate \eqref{cross} give at least
+$\tau\gamma^2m^2/8$ nonedges for large $n$. The blocker lies in
+the same block. Excluding exceptional label 0 points at $p$ or $z$
+costs at most $2C\theta m^2$ triples. The exceptions in
+Lemma~\ref{labels}(2) cost $o(n^2)$. Thus $\Omega(n^2)$ triples
+satisfy \eqref{gap} with both $p,z$ in the height cover.
+
+For each such triple $|Y_z-Y_p|\ge e^{-D/(2J)}/2$. Assign each good
+point one covering interval. Averaging over $q$ and the two interval
+indices leaves $\Omega(n)$ triples for one choice, hence $\Omega(n)$
+distinct blockers by the $(q,z)$ bound. The absolute height differences
+vary by at most $16e^{-D/J}=o(e^{-D/(2J)})$. By \eqref{gap} these
+$X_z$ lie in a single fixed-factor interval, contradicting
+\eqref{spread}. This proves \eqref{span}.
+
+\smallskip\noindent\emph{Moving ranks.}
+Suppose the asserted difference remains bounded above
+along a sequence of pairs of triples. Pass to a subsequence on which
+$r_n=\max(s_z,s_{q'})\to r$ and $s_{z'}\to r'\ge r+e$. Fix
+\[
+  0<a<\lambda,\qquad r<b<c<d<r'.
+\]
+Eventually $L(s_q)-L(s_z)\le L(a)-L(b)$, while
+$L(s_{q'})-L(s_{z'})\ge L(c)-L(d)$. By \eqref{span} the first bound
+is $o(L(c)-L(d))$, and $L(c)-L(d)\to\infty$ by dispersion.
+This contradicts the assumed upper bound. The four comparison
+ranks are fixed only after taking this subsequence.
+\end{proof}
+
+\begin{auxlemma}[Sampling across groups]\label{groupsampling}
+Partition a finite vertex set into groups of sizes between $m_-$
+and $m_+$, where $m_-\ge1$. Sample one vertex independently and
+uniformly from each group. For a simple graph with $E>0$ edges,
+all between different groups, and maximum degree $\Delta$, let $W$
+count the edges whose endpoints are sampled. Then
+\[
+ \mathbb E W\ge E/m_+^2,\qquad
+ \operatorname{Var} W\le (1+2\Delta/m_-)\mathbb E W,\qquad
+ \Pr(W=0)\le (1+2\Delta/m_-)m_+^2/E .
+\]
+For any finite family of such graphs on the same groups, one sample
+misses at most the sum of their individual miss bounds.
+\end{auxlemma}
+\begin{proof}
+Write $I_f$ for the indicator of sampling edge $f$. Its expectation
+is the reciprocal of the product of its two group sizes. The diagonal
+variance terms sum to at most $\mathbb E W$. For distinct edges
+$f,g$, disjoint sets of groups give zero covariance. Conflicting
+requirements on a shared group give nonpositive covariance. In the
+remaining case the edges share a sampled vertex. They cannot use both
+of the same groups, since compatibility would then give $f=g$.
+Conditional on $I_f=1$, the other endpoint of $g$ is therefore sampled
+with probability at most $1/m_-$. For each $f$ there are at most
+$2\Delta$ such $g$. Summing over ordered pairs gives the off-diagonal
+upper bound $(2\Delta/m_-)\sum_f\mathbb E I_f$. Chebyshev's inequality
+gives the miss bound. Apply linearity of expectation to the number
+of missed graphs, with no independence assumption between graphs.
+\end{proof}
+
+\begin{auxlemma}[Separated differences]\label{forestlemma}
+Let a finite simple graph have real vertex heights. For an edge
+$f=uv$ put $d_f=|Y_u-Y_v|$. Suppose that any two distinct edges
+$f,g$ in the same connected component satisfy
+$d_f>4d_g$ or $d_g>4d_f$. Then the graph is a forest.
+\end{auxlemma}
+\begin{proof}
+On a cycle the largest absolute difference would be positive. The
+sum of all the others is at most $\sum_{j\ge1}4^{-j}=1/3$ times this
+largest difference. This contradicts telescoping of the signed
+differences around the cycle.
+\end{proof}
+
+\medskip\noindent\textbf{Counting witnessed types.}
+For the next two lemmas take the labeled sequence of
+Lemma~\ref{labels}. Keep the middle half in rank, with the chosen
+blockers of retained pairs. Write $n$ for the new size and renumber
+the ranks. The two conclusions of Lemma~\ref{labels}
+persist. Indeed, $o(n^2)$ exceptional triples remain negligible,
+and old rank differences are $1/2+o(1)$ times the new ones.
+We use Lemma~\ref{logspans} in the old ranks.
+
+Fix a multiple $H$ of four. Group $j$ consists of the new ranks
+in $((j-1)/H,j/H]$. A \emph{type} specifies a group among the
+first $3H/4$ and a label for $q$. There are $3H/2$ types.
+A triple $(p,z,q)$ of the specified type is \emph{eligible} if
+\begin{itemize}
+\item $p$ is in the last quarter of the groups, $p,z$ have the
+label opposite to that of $q$, and \eqref{gap} holds,
+\item the three groups are distinct and all three ranks are more
+than $H^{-3}$ from every group boundary.
+\end{itemize}
+A \emph{transversal} chooses one point from each entire group.
+It witnesses a type if it contains $p,z$ of some eligible triple
+of that type. It need not contain $q$. Let $T_H$ be the maximum
+number of types witnessed by a single transversal.
+
+\begin{auxlemma}[Many witnessed types]\label{flatmany}
+There is a constant $A$ independent of $H$ such that, for each
+sufficiently large fixed $H$ and all sufficiently large $n$ depending
+on $H$, we have $T_H\ge 3H/2-A$.
+\end{auxlemma}
+\begin{proof}
+For each type, take all $q$ of that type and all oppositely labeled
+$p$ in the last quarter. These sets have sizes at least
+$\gamma n/(2H)$ and $\gamma n/8$, respectively. Both sets are convex restrictions. The cross estimate \eqref{cross} gives at least
+$c_0n^2/H$ nonedges between them, with $c_0=\tau\gamma^2/32$.
+
+Across all types the boundary strips cost $O(n^2/H^2+Hn)$ triples
+by the pair bounds. Pairs in a common group cost $O(n^2/H)$
+triples, and the exceptions in Lemma~\ref{labels}(2) cost $o(n^2)$.
+For fixed $H$ and sufficiently large $n$ the total loss is thus at
+most $B n^2/H$ with $B$ independent of $H$. Each triple belongs
+to at most one type. All but at most $2B/c_0$ types retain at least
+$c_0 n^2/(2H)$ eligible triples each.
+
+For each such type form the simple graph of pairs $pz$ from its
+eligible triples. The smaller $X$ identifies $p$, so a pair has
+at most $C$ witnesses $q$. The graph has at least $c_0n^2/(2CH)$
+edges and maximum degree at most $2C\lceil n/H\rceil$, by fixing
+a vertex and $q$ and allowing the vertex either role.
+
+Sample a common transversal as in Lemma~\ref{groupsampling}, with
+$m_-=\lfloor n/H\rfloor$ and $m_+=\lceil n/H\rceil$. For $n\ge2H$
+we have $m_+/m_-\le2$ and $m_+\le2n/H$. Thus each graph has miss
+probability at most $8C(1+8C)/(c_0H)$. Summing over at most $3H/2$
+graphs gives a constant bound on the expected number missed.
+Adding $2B/c_0$ proves the claim.
+\end{proof}
+
+\begin{auxlemma}[A forest on every transversal]\label{flatfew}
+For each fixed $H$ and all sufficiently large $n$ depending on $H$,
+we have $T_H\le H-1$.
+\end{auxlemma}
+\begin{proof}
+Fix a transversal and choose one eligible triple for each type it
+witnesses. Draw the edge $pz$ on the transversal. Points of these
+triples in different groups are separated by at least $H^{-3}/3$
+in the old ranks. Thus the larger of their $X$-values exceeds the
+smaller by a factor tending uniformly to infinity.
+
+Distinct types give distinct edges. Indeed, the smaller $X$ identifies
+$p$ and its label determines the label of $q$. With $p,z$ fixed,
+\eqref{gap} allows at most a factor of four between possible $X_q$
+values, so all such $q$ lie in the same group.
+
+Both ends of each edge have the same label. Within a connected
+component the outer labels therefore agree, so the outer groups are
+distinct. Consider two edges of this component. If their blockers
+are in the same group, the transversal forces $z=z'$, and dispersion
+separates $X_z/X_q$ and $X_{z'}/X_{q'}$ by a factor greater than 16.
+Otherwise order the blockers with $z'$ later. Both $z$ and $q'$
+precede $z'$ by at least $H^{-3}/3$ in the old ranks. All old ranks
+lie in $[1/5,4/5]$, so Lemma~\ref{logspans} with $\lambda=1/5$ and
+$e=H^{-3}/3$ gives the same separation.
+
+By \eqref{gap} the larger absolute edge difference is more than
+four times the smaller. Lemma~\ref{forestlemma} now gives a forest
+on $H$ vertices, hence at most $H-1$ witnessed types.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{flat}]
+A nonconstant subsequential limit would give the labeled sequence
+of Lemma~\ref{labels}. Fix a sufficiently large multiple $H$ of
+four with $3H/2-A>H-1$, where $A$ is from Lemma~\ref{flatmany}.
+For all sufficiently large $n$, Lemmas~\ref{flatmany}
+and~\ref{flatfew} would then give
+\[
+             H-1 < 3H/2-A \le T_H \le H-1 .
+\]
+This contradiction proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{nospread}
+No extremal sequence is dispersed. Consequently there exists
+$\eta>0$ such that on each extremal sequence, eventually for every
+positive affine coordinate some interval $[d,2d]$ contains at least
+$\eta n$ values.
+\end{lemma}
+\begin{proof}
+Suppose \eqref{spread} holds. Now order by increasing $X$.
+By the ham sandwich theorem, a line bisects the first and last
+fifths simultaneously up to $O(1)$ points (replace points by small
+disks and take a limit). At most $\ell-1$ points lie on the line.
+It cannot be vertical. Let $Y$ be a signed affine height vanishing
+on it.
+
+Identify each rank interval with its set of points. For fixed
+intervals $I,J$ in $(1/5,4/5)$, with $I$ strictly before $J$, only
+$o(n^2)$ pairs $p\in I,q\in J$ satisfy $|Y_p|\ge |Y_q|/3$.
+Otherwise, for some $d>0$ depending on the set, linearly many points of
+$I$ have $|Y_p|\ge d/3$ and linearly many of $J$ have $|Y_q|\le d$.
+Indeed, if there are $\delta n^2$ such pairs, take the $\lceil\delta n/2\rceil$-th
+smallest absolute height in $J$ as the threshold. It is positive for
+large $n$ since at most $\ell-1$ heights vanish. Fewer than
+$\delta n^2/2$ pairs have $|Y_q|<d$, so at least $\delta n/2$ inner
+points have $|Y_p|\ge d/3$. Reflecting if necessary, we have
+$Y_p\ge d/3$ on a linear subset. The two restrictions give
+$\Omega(n^2)$ nonedges. As in \eqref{aff}, outside $o(n^2)$ triples
+$t\to0$ uniformly. Since $|Y_q/Y_p|\le3$, we have $Y_z/Y_p\to1$.
+By the pair multiplicity bound, one blocker occurs with linearly many
+distinct $p$. Their heights have ratio $1+o(1)$ to the height of
+this fixed blocker. Taking their minimum as $h$ puts them in
+$[h,2h]$ for large $n$, with $h\ge d/3$.
+
+On the restriction $|Y|\le3h$, every subsequential limit of $Y/h$
+is a point mass in $[1,2]$ by Lemma~\ref{flat}. By bisection, linearly
+many points of the first fifth have negative height, and only a
+vanishing fraction of these can remain in the strip. Thus linearly
+many have $Y<-3h$. Use these as inner points and the band $[h,2h]$
+in $I$ as outer points. Repeating
+the blocker argument gives linearly many heights in $[-2H,-H]$ for
+some $H\ge3h$. Now $|Y|\le3H$ with height $Y/H$ has both a negative
+band and a nonnegative part of positive limiting mass, a contradiction.
+
+Passing to $(1/X,Y/X)$ preserves dispersion and interchanges the
+bisected sets. Applying the same comparison in these coordinates,
+we obtain, for $p\in I,q\in J$,
+$|Y_q|/X_q<|Y_p|/(3X_p)$ outside $o(n^2)$ pairs.
+
+Take $\Omega(n^2)$ nonedges between ranks in $[1/4,1/3]$ and
+$[2/3,3/4]$. Discard triples where $z$ is within rank distance
+$\delta$ of either endpoint, at cost at most $2C\delta n^2+O(n)$
+by counting $(p,z),(q,z)$. Fix $\delta$ small and partition the middle
+region into intervals shorter than $\delta/3$. Applying the two
+comparisons on this finite grid to $p,z$ and $z,q$ leaves triples with
+\[
+ |Y_p|<|Y_z|/3,\qquad |Y_q|/X_q<|Y_z|/(3X_z).
+\]
+This contradicts $|Y_z|\le |Y_p|+(X_z/X_q)|Y_q|$ from \eqref{aff}.
+If the uniform assertion failed, then for every $j$ an extremal
+sequence would have arbitrarily late terms with a positive coordinate
+for which each doubling interval has less than a $1/j$ fraction.
+Select one such term with $n\ge j$, $T/n\le1/j$ and marked density
+within $1/j$ of the supremum. This gives a dispersed extremal sequence.
+\end{proof}
+
+\section{Consequences for quantiles}
+
+We need two consequences of Lemma~\ref{nospread}, one for affine
+rescaling and one for comparing positive coordinates.
+
+\begin{lemma}\label{scales}
+For extremal sequences the following hold.
+\begin{enumerate}
+\item For any injective coordinate $U$, one can pass to a subsequence,
+restrict to a fixed rank interval of positive length and rescale
+affinely into $[0,1]$ so that the limiting distribution is nonconstant.
+\item For a positive injective coordinate, one can pass to a subsequence
+and cover almost every rank by countably many fixed closed intervals
+with rational endpoints. On each interval the ratio of the largest
+to the smallest value stays bounded.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Write $u_t$ for the increasing quantile at position $\lceil tn\rceil$.
+Use these rounded positions also for the ends of quantile restrictions.
+If the first assertion fails,
+for every fixed $0<a<b<c<d<1$ we have
+$(u_c-u_b)/(u_d-u_a)\to0$, by rescaling $[a,d]$ to unit span.
+Put $D=u_{5/8}-u_{3/8}$. If some fixed $s\in(1/8,3/8)$ has
+$u_{3/8}-u_s=O(D)$ on a subsequence, apply the ratio bound at
+$s,3/8,v,w$ for $5/8<v<w<7/8$. It gives
+$(u_v-u_s)/(u_w-u_s)\to0$. Hence $U-u_s$ is dispersed on
+$[5/8,7/8]$, contrary to Lemma~\ref{nospread}. Otherwise
+$D=o(u_{3/8}-u_s)$ for every such $s$. Applying the bound at
+$s,t,3/8,5/8$ for $1/8<s<t<3/8$ gives
+$(u_{5/8}-u_t)/(u_{5/8}-u_s)\to0$, the same contradiction on
+$[1/8,3/8]$ using $u_{5/8}-U$. In either case a moving interval of
+factor two containing a positive fraction would contain two fixed
+interior ranks on a subsequence.
+
+For the second assertion pass to a subsequence on which all ratios at
+rational interior ranks converge in the extended half-line. Rationals
+with finite positive limiting ratio form equivalence classes convex
+in the rational order. If the union of their interiors (taken as real
+intervals between class members) misses positive measure, choose an
+interval with rational endpoints where this union occupies less than
+an $\eta/2$ fraction, by Lebesgue differentiation. Restrict to that
+interval and use Lemma~\ref{nospread}. A consecutive segment of at
+least an $\eta$ fraction up to rounding has ratio at most two. Take a
+subsequence with convergent segment endpoints. All rationals strictly
+between the limiting endpoints belong to a single class, a contradiction.
+Cover the interiors by closed rational subintervals.
+\end{proof}
+
+\section{Separating diffuse and atomic mass}
+
+We need a measure version of the cross estimate \eqref{cross}.
+Record any fixed number of affine coordinates and projection ranks,
+breaking ties consistently by a second coordinate. Assume tightness
+and pass to a weak limit $\mu$ of the empirical laws. Count each
+nonedge in both orientations with one chosen blocker and take a
+joint limit of the triples.
+
+The endpoint marginal dominates $\tau\mu\otimes\mu$ off the diagonal.
+Indeed, two separated boxes with null boundaries pull back to convex
+restrictions up to $O_\ell(1)$ points per rank boundary. Apply \eqref{cross} and refine the grid. This proves domination
+on all Borel subsets off the diagonal without requiring an estimate
+for arbitrary nonconvex sets at finite stages. We may also record
+the segment parameter in $[0,1]$. The limiting blocker lies on the
+closed segment, and its rank in each order lies between the endpoint
+ranks up to vanishing errors. More explicitly, for any recorded
+height with limiting distribution function $F$, its limiting rank
+$s$ satisfies $F(y-)\le s\le F(y)$ at height $y$, almost surely.
+Indeed, compare the rank with the fractions below and above fixed
+continuity levels on either side of $y$, then approach $y$ through
+a countable dense set of such levels. A height atom therefore fills
+its entire rank interval up to null sets, since the rank marginal
+is uniform.
+
+\begin{lemma}\label{line}
+If a planar probability limit on extremal sequences has a nonzero
+nonatomic part and gives positive mass to a line, it is supported
+on one line.
+\end{lemma}
+\begin{proof}
+Suppose first that a line $L$ carries nonatomic mass $a>0$ after
+the point atoms are removed. If there is mass off $L$, choose a signed
+height vanishing on $L$ with positive mass above it. Include the
+increasing height rank in the limit. Let $b$ be the mass on and below
+$L$. By monotonicity and the uniform rank marginal, positive heights
+have ranks above $b$ up to null sets.
+
+Take the first endpoint in the nonatomic part on $L$ and the second
+at ranks in $(b,b+\rho)$ for small $\rho>0$. The triples have mass at
+least $\tau a\rho$. A blocker on $L$ must coincide spatially with the
+first endpoint, a null event by pair domination. Otherwise the blocker
+and the second endpoint both have ranks in the chosen interval up to
+null sets. This gives mass at most $C\rho^2$, a contradiction.
+
+Suppose now that there is a point atom $p$. We claim that almost all
+mass outside $p$ lies on countably many lines through $p$ that carry
+positive mass away from $p$. Let $S$ consist of the points away from
+$p$ on the remaining lines. If $S$ has positive mass, choose a linear
+height exceeding its value at $p$ on a subset $S'$ of positive mass,
+with no mass on the level through $p$ apart from $p$ itself.
+Only countably many lines through $p$ carry additional mass.
+
+Include the height rank and write $b$ for the mass at or below this
+level. Take the first endpoint in the top $\rho$ of the atom, at ranks
+$(b-\rho,b)$, and the second in $S'$. By Fubini and domination of the
+joint marginal of the second endpoint and the blocker, blockers away
+from $p$ contribute zero mass. Indeed, each corresponding line has
+zero mass away from $p$. A blocker at $p$ lies in the same rank interval
+as the first endpoint, giving at most $C\rho^2$ against the required
+$\tau\rho\mu(S')$. This proves the claim. Some line must now carry positive
+nonatomic mass, as in the first case. If there are no point atoms,
+the first case applies directly.
+\end{proof}
+
+\begin{lemma}\label{mixed}
+No one-dimensional probability limit of affine coordinates on
+extremal sequences has both an atom and a nonzero nonatomic part.
+\end{lemma}
+\begin{proof}
+\noindent\emph{Small atomic mass.}
+First suppose that the total atomic mass $A$ is positive and small.
+Let $U$ denote the coordinate and $\lambda$ its limiting law. Write $m>0$
+for the largest atom mass and set $a=1/4$ and $b=1-m/2$. Assume
+$A<a\tau/(128C)$. Complete $U$ to coordinates $(U,V)$. For $h=V-sU-t$
+let $q_p(h)$ denote the $\lceil pn\rceil$-th smallest value of $|h|$.
+We claim that $q_b(h)/q_a(h)$ stays bounded uniformly in $s,t$ along
+this sequence.
+
+Otherwise divide $[a,b]$ into $\lceil 8(b-a)/m\rceil$ equal steps
+of length $\delta\in[m/16,m/8]$. The product of the consecutive
+quantile ratios is unbounded, so for a fixed adjacent pair
+$\alpha,\beta$ we have $q_\alpha/q_\beta\to0$ on a subsequence. Put
+$\gamma=\beta+\delta<1$. Take the restriction $|h|\le q_\alpha$
+and the more populous of the two sides of $q_\beta<|h|\le q_\gamma$. The first has asymptotic
+mass $\alpha$ and the second has asymptotic mass at least $\delta/2$,
+since each absolute level contains at most $2(\ell-1)$ points.
+
+Consider a nonedge between the two restrictions. If the blocker
+lies outside the first restriction, both it and the outer endpoint
+belong to $q_\alpha<|h|\le q_\gamma$. Their contribution in the limit is at most
+$4C\delta^2$. Otherwise the segment parameter measured from the inner
+endpoint is at most $2q_\alpha/(q_\beta-q_\alpha)$. By tightness of $U$ and pair
+domination, the inner endpoint and blocker have the same limiting
+$U$. This contributes at most $C\sum_u\lambda\{u\}^2\le CmA$. Thus the limiting
+fraction of nonedges between the restrictions is at most
+\[
+         \frac{2C}{a}(4\delta+mA/\delta)
+         \le 33CA/a<\tau ,
+\]
+contrary to the cross estimate \eqref{cross}. Here $4\delta\le m/2\le A/2$
+and $mA/\delta\le16A$.
+
+Minimize $q_{1/2}(V-sU-t)$ over $s,t$. Subtract the minimizing line and
+divide the residual by this minimum. For large $n$ the minimum is
+attained and positive. Indeed, minimize the maximum absolute residual
+on each subset of $\lceil n/2\rceil$ points. Each such subset has at least two
+distinct $U$ values and is noncollinear.
+
+By the claim, the normalized $b$-quantile is bounded. Restrict to
+the corresponding closed strip and take a planar limit, keeping the
+original normalization by $n$. Its mass is $b$. Its $U$ marginal
+is dominated by $\lambda$, with a loss of only $m/2$ in total.
+Thus at least $m/2$ remains at a largest atom and at least
+$1-A-m/2>0$ remains in the nonatomic part.
+After normalization, Lemma~\ref{line} puts the
+limit on a line. The line cannot be vertical. The open strip of
+vertical half-width $1/2$ about this line eventually contains more
+than half the original points, contradicting minimality.
+
+\noindent\emph{Reduction to small atomic mass.}
+Every mixed $\lambda$ admits a restriction with arbitrarily small positive
+atomic fraction. Let $F$ be the closure of its atoms. If the nonatomic
+part charges $F$, choose a compact set of positive mass in $F$ avoiding
+the atoms. Cover it by a finite union of open intervals with null
+boundary and arbitrarily small total atomic mass. By averaging, some
+component meets the compact set in positive mass and has small atomic
+fraction. It contains an atom because it meets $F$.
+
+Otherwise some component of $\R\setminus F$ carries nonatomic mass.
+Reflect if necessary so that it has a finite right endpoint $d$.
+Take $c$ inside with $\lambda((c,d))>0$. If $d$ is not an atom,
+extend $(c,d)$ just past $d$ to a continuity point to include an
+arbitrarily small positive atomic mass. If $d$ is an atom, among
+$U>c$ keep the first $(\lambda((c,d))+\rho)n$ points up to rounding,
+where $0<\rho<\lambda\{d\}$ is small. Include all ties at the cutoff
+to keep a convex restriction, adding at most $\ell-1$ points.
+Continuity levels immediately below and above $d$ bracket the target
+mass. The cutoff therefore tends to $d$ and the limit before
+renormalization is $\lambda|_{(c,d)}+\rho\delta_d$.
+Each case contradicts the first part.
+\end{proof}
+
+\begin{lemma}\label{inside}
+Suppose $U$ has a limiting atom at $u$ and positive mass elsewhere.
+Let $S_n$ contain a positive fraction of all points, with $U=u+o(1)$
+uniformly on this set. On any subsets of $S_n$ of size $\Omega(n)$,
+every weak limit on $[-\infty,\infty]$ of an affine height has purely
+atomic finite part.
+\end{lemma}
+\begin{proof}
+Suppose that on some $D_n\subseteq S_n$ of size $\Omega(n)$ the
+height $H$ has an extended-real limit with a nonzero nonatomic finite
+part. Choose $L_n\to\infty$ so slowly that $L_n(U-u)=o(1)$ uniformly
+on $S_n$. There exist constants $c,\alpha>0$ such that
+$A_n=\{p:|U_p-u|\ge c\}$ has size at least $\alpha n$ for large $n$.
+For each $p\in A_n$,
+\[
+ \max_{\sigma=\pm1}|H_p+\sigma L_n(U_p-u)|
+ \ \ge\ L_n|U_p-u|\ \ge\ cL_n .
+\]
+One sign $\sigma_n$ works for at least $|A_n|/2$ points. On at
+least half of these, a common sign $\eta_n$ makes the resulting
+quantity positive. Pass to a subsequence fixing both signs
+$\sigma,\eta$. Thus for some $B_n\subseteq A_n$ of size at least
+$\alpha n/4$ we have
+\[
+ W=\eta\bigl(H+\sigma L_n(U-u)\bigr)\ge cL_n
+ \quad\text{on }B_n .
+\]
+On $D_n$ we still have $W=\eta H+o(1)$ uniformly, so the limiting
+law there retains a nonzero nonatomic finite part, possibly reflected.
+In particular $W$ is eventually nonconstant. Choose finite continuity
+points $a<b$ retaining some of that component in $(a,b)$. The sets
+$B_n$ are used only for counting. Restrict the entire configuration
+to the half-plane $W\ge a$ and use the
+projective coordinate
+\[
+                        \frac{W-a}{1+W-a}.
+\]
+Complete the map by dividing an independent coordinate by the same
+denominator. Take a subsequential probability limit on $[0,1]$.
+The points of $B_n$ give an atom at 1. The limit also dominates a
+positive multiple of the strictly monotone image of the selected
+finite component, by counting $D_n$ in $(a,b)$ and using the
+continuity of its endpoints. This contradicts Lemma~\ref{mixed}.
+\end{proof}
+
+\section{Three groups and a normalized incidence count}
+
+We now count collinear triples in arbitrary subsets. Apart from
+bounded collinearity, the geometric input is that the three groups
+approach distinct horizontal positions after a change of coordinates.
+The limiting collinearity equation reduces to an additive relation.
+
+The qualitative conclusion of Lemma~\ref{young} follows from
+Charalambides and Christ~\cite[Theorem~1.1]{cc}, who also give a
+quantitative estimate in Theorem~1.2. Indeed, the subgroup generated
+by the atom locations is countable and torsion-free. With counting
+measure on this group, $a^{2/3},b^{2/3},c^{2/3}$ have $\ell^{3/2}$
+norm one and $\langle a^{2/3}*b^{2/3},c^{2/3}\rangle=H$.
+We give a direct proof with a linear bound using two cuts of the
+real line. In Lemma~\ref{three} we will first locate the atoms by
+this bound and then estimate the mass outside them, including any
+mass at infinity.
+
+\begin{lemma}\label{young}
+Let $a,b,c$ be countably supported probability measures on $\R$.
+Subscripts denote atom locations. Put
+\[
+ H=\sum_{i+j=k}(a_i b_j c_k)^{2/3}.
+\]
+Then $H\le1$ and
+\[
+ \max\{1-\max_i a_i,\,1-\max_j b_j,\,1-\max_k c_k\}
+       \le 840(1-H).
+\]
+Along any sequence with $H\to1$, the largest atoms are eventually
+unique and their locations satisfy $i+j=k$.
+\end{lemma}
+\begin{proof}
+Reflect the third law and write $\rho_1,\rho_2,\rho_3$ for the
+resulting laws. On $x_1+x_2+x_3=0$ in the group above, set
+\[
+ P_i(x)=\prod_{j\ne i}\rho_j(\{x_j\}),\qquad
+ \mu(x)=(P_1(x)P_2(x)P_3(x))^{1/3}.
+\]
+Under $P_i$ the other two coordinates are independent and determine
+$x_i$. Thus each $P_i$ has mass one, and $\mu$ has mass $H\le1$
+by the arithmetic--geometric mean inequality. Applying the same
+inequality to the square roots gives, with $e_i\ge0$,
+\[
+ e_i^2=\sum_x(\sqrt{P_i(x)}-\sqrt{\mu(x)})^2,\qquad
+ E=\sum_i e_i^2
+ =3(1+H)-2\sum_x\sqrt{\mu(x)}\sum_i\sqrt{P_i(x)}
+ \le3(1-H).
+\]
+For any event $F$, the reverse triangle inequality on $F$ gives
+$|\sqrt{P_i(F)}-\sqrt{\mu(F)}|\le e_i$.
+
+Take a median $s$ of $\rho_1$ and a lower quartile $q$ of $\rho_2$,
+so $\rho_2((-\infty,q))\le1/4\le\rho_2((-\infty,q])$.
+Set $A=\{x_1<s\}$ and $B=\{x_3>-s-q\}$, with respective marginal
+probabilities $p\le1/2$ and $r$ under $\rho_1$ and $\rho_3$.
+On the relation we have
+\[
+ A^c\cap B\subset\{x_2<q\}\cap B,\qquad
+ A\cap\{x_2\le q\}\subset A\cap B.
+\]
+In the first inclusion compare $P_2$ on the left with $P_1$ on the
+right, using $\mu$ in between. In the second compare $P_3$ with $P_2$.
+Independence gives
+\[
+ \sqrt{r/2}\le\sqrt{(1-p)r}\le\sqrt{r/4}+e_1+e_2,\qquad
+ \sqrt p/2\le\sqrt{pr}+e_2+e_3.
+\]
+Hence $\sqrt r\le5(e_1+e_2)$ and
+\[
+ \sqrt p/2\le (5/\sqrt2)e_1+(1+5/\sqrt2)e_2+e_3
+            \le\sqrt{35E}.
+\]
+Thus $p\le140E$. Reflecting all coordinates gives the same bound
+above $s$. Permuting coordinates now bounds the mass outside each
+median by $280E\le840(1-H)$.
+
+As $H\to1$ these medians become unique largest atoms. For each
+coordinate $j$, apply the event estimate with $i\ne j$ to see that
+$\mu$ has mass $o(1)$ off its median in that coordinate. The tuple
+of medians therefore has positive $\mu$-mass eventually. Reflecting
+back proves compatibility.
+\end{proof}
+
+The next estimate uses only a bound on boxes and the fact that two
+principal coordinates force the third. This formulation lets us
+keep the infinite coordinates in the second step of Lemma~\ref{three}.
+
+\begin{auxlemma}[Mass outside the principal atoms]\label{boxstability}
+Let $\lambda_i$ be probability measures on $X=[-\infty,\infty]$,
+and let $\nu$ be a finite positive measure of mass $L$ on $X^3$ with
+\[
+ \nu(E_1\times E_2\times E_3)\le
+      \prod_{i=1}^3\lambda_i(E_i)^{2/3}
+\]
+for all Borel boxes. Suppose that $\nu$ gives zero mass to triples
+differing from $w\in X^3$ in exactly one coordinate. Put
+$\delta_i=1-\lambda_i(\{w_i\})$ and $\delta=\max_i\delta_i$.
+Uniformly as $\delta\to0$,
+\[
+ L\le 1-\tfrac23\delta+\tfrac59\delta^2+O(\delta^{8/3}).
+\]
+If also $L\ge1-\eta$ with $\eta\to0$, then
+\[
+ \delta\le\tfrac32\eta+\tfrac{15}{8}\eta^2+O(\eta^{8/3}).
+\]
+\end{auxlemma}
+\begin{proof}
+Relabel the three defects as $\delta,y,z$ and put $\alpha=2/3$.
+The singleton $\{w\}$ and the three boxes in which a specified
+pair of coordinates both miss their principal values give
+\[
+ L\le [(1-\delta)(1-y)(1-z)]^\alpha
+         +\delta^\alpha(y^\alpha+z^\alpha)+(yz)^\alpha.
+\]
+We may assume $L\ge(1-\delta)^\alpha$, since otherwise the first
+bound follows by expansion. Write $s=y+z$. The first term is
+$(1-\delta)^\alpha-\alpha s+O(\delta s)$ and
+$(yz)^\alpha=O(\delta^{1/3}s)$. For small $\delta$ we obtain
+\[
+ \tfrac{\alpha}{2}s\le\delta^\alpha(y^\alpha+z^\alpha)
+       \le 2^{1-\alpha}\delta^\alpha s^\alpha,
+\]
+so $s=O(\delta^2)$. Now $(yz)^\alpha=O(\delta^{8/3})$.
+The maximum of $\delta^\alpha v^\alpha-\alpha v$ for $v\ge0$
+is $\delta^2/3$, attained at $v=\delta^2$. Applying this twice gives
+\[
+ L\le(1-\delta)^\alpha+\tfrac23\delta^2+O(\delta^{8/3}),
+\]
+as claimed. When $L\ge1-\eta$, this first gives $\delta=O(\eta)$,
+then $\delta\le3\eta/2+O(\eta^2)$. Substitution in the quadratic
+term gives the stated inverse bound.
+\end{proof}
+
+The two coefficients in the bound for $L$ are sharp under the box
+hypotheses. Give the first law mass $d$ at $1$ and each of the other two mass $d^2$ at $-1$,
+putting the remaining masses at zero. On $x_1+x_2+x_3=0$ assign
+each triple weight $\prod_i\lambda_i(\{x_i\})^{2/3}$.
+H\"older's inequality applied to the three pair products on a box
+gives the required bound, since each pair determines its completion.
+For $w=(0,0,0)$ we have $\delta=d$ for small $d$, and the origin
+and the two nonzero triples give
+\[
+ L=[(1-d)(1-d^2)^2]^{2/3}+2[d^3(1-d^2)]^{2/3}
+   =1-\tfrac23d+\tfrac59d^2+O(d^3).
+\]
+
+\begin{lemma}\label{three}
+Let $A_1,A_2,A_3$ be groups of size $\Theta(n)$ whose horizontal coordinates
+converge uniformly within each group to the respective limits
+$\xi_1<\xi_2<\xi_3$. Assume no $\ell$ points are collinear. On each group and
+every subset of size $\Omega(n)$, suppose that every extended-real weak
+limit of a sequence of affine heights has purely atomic finite part,
+including along subsequences. Then only $o(n^2)$ collinear triples
+meet all three groups.
+\end{lemma}
+\begin{proof}
+\emph{Choosing a near maximizer.}
+For $D_i\subseteq A_i$ let $T(D_1,D_2,D_3)$ count the collinear
+triples with one point in each $D_i$. Each pair from distinct groups admits at most $C=\ell-3$
+completions. Multiplying the three pair bounds gives
+\[
+ T(D_1,D_2,D_3)^3\le C^3(|D_1||D_2||D_3|)^2 .
+\]
+For nonempty subsets put
+\[
+ R(D_1,D_2,D_3)=\frac{T(D_1,D_2,D_3)}{(|D_1||D_2||D_3|)^{2/3}}.
+\]
+Let $M$ be the supremum of all limits of $R$ along subsequences
+with $|D_i|=\Omega(n)$ for each $i$. If the conclusion fails, taking
+$D_i=A_i$ along a subsequence gives $0<M\le C$.
+
+Fix $\varepsilon>0$ small. Choose a sequence with
+$R\to L M$, where $1-\varepsilon^2\le L\le1$.
+The lower bounds on $|D_i|/n$ may depend on this choice.
+The supremum $M$ is fixed independently of $\varepsilon$. We first
+pass to limits in $n$ with $\varepsilon$ fixed.
+
+Minimize the vertical half-width $h$ of a strip about a line $Y=sX+t$
+containing at least a fraction $1-\varepsilon$ of \emph{each} $D_i$.
+For large $n$ the minimum is attained and positive. Indeed, for any
+fixed choice of points to cover, two separated horizontal positions
+bound $s,t$ on each sublevel set, and bounded collinearity rules out
+zero width. There are finitely many choices. Put $W=(Y-sX-t)/h$,
+so the minimum half-width in the new coordinates is one.
+
+On $\overline{\R}=[-\infty,\infty]$ take simultaneous weak limits
+$\lambda_i$ of the empirical laws of $W$ on $D_i$.
+Each has purely atomic finite part and $\lambda_i([-1,1])\ge1-\varepsilon$.
+Give each collinear height triple, counted with multiplicity, mass
+$(|D_1||D_2||D_3|)^{-2/3}$ and call the resulting measure $\Pi_n$.
+Pass to a further weak limit $\Pi$ on $\overline{\R}^{\,3}$.
+Its mass is $LM$ by testing against the constant function one.
+
+\medskip\noindent\emph{Why the same supremum controls every box.}
+For Borel sets $E_i\subseteq\overline{\R}$ we claim
+\begin{equation}\label{box}
+ \Pi(E_1\times E_2\times E_3)
+ \le M\prod_{i=1}^3\lambda_i(E_i)^{2/3}.
+\end{equation}
+For arbitrary subsets $D'_i\subseteq D_i$ write
+$p_i=|D'_i|/|D_i|$. We first show that, uniformly over these choices,
+\[
+ Q_n:=\frac{T(D'_1,D'_2,D'_3)}{(|D_1||D_2||D_3|)^{2/3}}
+ \le M\prod_i p_i^{2/3}+o(1).
+\]
+Suppose the excess over $M\prod_i p_i^{2/3}$ is at least
+$\rho>0$ along a subsequence. The pair bounds give
+$Q_n\le C\prod_i p_i^{2/3}$ without division by any $|D'_i|$.
+Since $Q_n\ge\rho$, each $p_i\ge(\rho/C)^{3/2}$, so we can factor
+\[
+ Q_n=R(D'_1,D'_2,D'_3)\prod_i p_i^{2/3}.
+\]
+Since $\prod_i p_i^{2/3}\le1$, this forces
+$R(D'_1,D'_2,D'_3)\ge M+\rho$. But each $|D'_i|=\Omega(n)$,
+so a convergent subsequence of these bounded ratios would contradict
+the definition of $M$.
+
+For open $U_i$ take $D'_i=\{p\in D_i:W_p\in U_i\}$. Then
+$Q_n=\Pi_n(\prod_i U_i)$ and $\limsup_n p_i\le\lambda_i(\overline{U_i})$
+by the closed-set inequality. The open-set inequality gives
+\[
+ \Pi\Bigl(\prod_i U_i\Bigr)\le\liminf_n Q_n
+ \le M\prod_i\lambda_i(\overline{U_i})^{2/3}.
+\]
+For compact $E_i$, take open neighborhoods $U_i$ whose closures
+decrease to $E_i$ in the extended line. This proves \eqref{box}
+for compact boxes. Every compact subset of a Borel box lies in the
+product of its compact projections, still inside that box. Inner
+regularity of $\Pi$ now gives \eqref{box} in full.
+
+\medskip\noindent\emph{Locating the principal atoms.}
+Every collinear triple satisfies
+\[
+ (X_3-X_2)W_1+(X_2-X_1)W_3=(X_3-X_1)W_2.
+\]
+The coefficients converge uniformly to positive constants.
+By the open-set inequality, every point of $\supp\Pi$ is a limit
+of triples along a subsequence. Thus finite support points satisfy
+the limiting equation, and no support point has exactly one infinite
+coordinate, since two bounded heights force the third to stay bounded.
+By \eqref{box}, the mass with any specified pair of coordinates infinite is at most
+$M\varepsilon^{4/3}$.
+
+Put $m_r=\lambda_r(\R)\ge1-\varepsilon$. Normalize the finite
+parts to probability measures and take their images in the order
+$1,3,2$ under the respective scalings
+\[
+ i=(\xi_3-\xi_2)W_1,\qquad j=(\xi_2-\xi_1)W_3,\qquad
+ k=(\xi_3-\xi_1)W_2.
+\]
+Write $a,b,c$ for the resulting laws. By \eqref{box}, a $\lambda_r$-null set in any
+coordinate gives a $\Pi$-null cylinder. Thus the finite part of $\Pi$
+is concentrated on the countable set of atomic triples with $i+j=k$. Each such triple has mass at most
+$M(m_1m_2m_3)^{2/3}(a_i b_j c_k)^{2/3}$. Summing and accounting for
+the three possible pairs of infinite coordinates gives
+\[
+ 1-\varepsilon^2\le L
+ \le (m_1m_2m_3)^{2/3}H+3\varepsilon^{4/3}
+ \le H+3\varepsilon^{4/3},
+\]
+where $H$ is as in Lemma~\ref{young}.
+
+Put $d=\varepsilon^2+3\varepsilon^{4/3}$. For each $r$ we have
+\[
+ 1-d\le(m_1m_2m_3)^{2/3}H\le\min\{H,m_r^{2/3}\}.
+\]
+Thus $1-H\le d$ and $1-m_r\le 3d/2$ by concavity.
+As $\varepsilon\downarrow0$, Lemma~\ref{young} gives compatible
+largest atoms at heights $w_r$ in the $W$ coordinates, with
+\[
+ \delta_r:=1-\lambda_r(\{w_r\})=(1-m_r)+m_r\left(1-\frac{\lambda_r(\{w_r\})}{m_r}\right)
+ \le (3/2+840)d=o(\varepsilon).
+\]
+
+\medskip\noindent\emph{The full mass estimate.}
+Although $\delta=\max_r\delta_r<\varepsilon$ already suffices,
+Lemma~\ref{boxstability} gives a sharper bound. On $\supp\Pi$ two
+principal heights force the third by the limiting equation, since
+exactly one infinite coordinate is impossible. Hence $\nu=\Pi/M$
+gives no mass to triples differing from $w$ in just one coordinate.
+By \eqref{box} it satisfies the box bound on the entire extended cube.
+Using its full mass $L\ge1-\varepsilon^2$ and taking $\eta=\varepsilon^2$
+gives
+\[
+ \delta\le\tfrac32\varepsilon^2+\tfrac{15}{8}\varepsilon^4
+                 +O(\varepsilon^{16/3}).
+\]
+
+Fix such an $\varepsilon$. Compatibility puts the three points
+$(\xi_r,w_r)$ on a nonvertical line $W=g(X)$. Each open interval
+$(w_r-1/4,w_r+1/4)$ has $\lambda_r$-mass at least
+$1-\delta_r>1-\varepsilon$. By weak convergence it eventually
+contains the heights of more than a fraction $1-\varepsilon$ of $D_r$.
+Since $X\to\xi_r$ uniformly on $D_r$, we also have
+$|g(X)-w_r|<1/4$ there for large $n$. Thus the strip
+$|W-g(X)|\le1/2$ meets all three coverage requirements, contradicting
+the minimum half-width one.
+\end{proof}
+
+\section{Excluding a nontrivial atom}
+
+\begin{proof}[Proof of Theorem~\ref{uniform}(1)]
+Suppose the limiting law of $U$ has an atom at $u$ and positive
+mass elsewhere. By a diagonal choice of continuity widths, take
+shrinking strips about $u$ capturing the full mass of this atom.
+The resulting restrictions $S_n$ have size $\Omega(n)$ and satisfy
+Lemma~\ref{inside}. Write $n$ for the new size and order by an
+injective affine coordinate $X$.
+
+By \eqref{cross} on its two halves the restriction has $\Omega(n^2)$ nonedges. Choose a blocker
+for each and list the triple in increasing order as $p,z,q$.
+Discarding triples with either adjacent rank gap below a small fixed
+$\rho$ costs at most $2C\rho n^2+O(n)$. A fixed sufficiently fine rank grid
+therefore yields, on a subsequence, three ordered intervals separated
+by positive gaps containing the respective roles of $\Omega(n^2)$ triples.
+
+Select thresholds $s_n,t_n$ in the two gaps in actual $X$ coordinates.
+For the four positive distances
+\[
+               s_n-X_p,\quad X_z-s_n,\quad t_n-X_z,\quad X_q-t_n
+\]
+apply Lemma~\ref{scales}(2) on the respective rank restrictions.
+The first distance is positive on the entire first group, the next
+two on the middle group and the last on the third group. Each
+restriction is convex before we select any subgroups.
+For a positive density of triples each distance lies within a fixed
+factor of a corresponding scale depending on $n$. Indeed, pass to a
+common subsequence and cover all but an arbitrarily small fixed
+fraction of each group by finitely many rank intervals from the
+lemma. Use the pair bound to discard the uncovered points. For $z$
+record the indices of both covering intervals. Some choice of indices
+retains positive density on a subsequence.
+
+Take each scale to be the minimum distance on its chosen interval.
+Let $a_n$ be the larger of the first two scales and $b_n$ the larger
+of the last two. Then $X_z-X_p$ and $X_q-X_z$ are comparable to $a_n,b_n$,
+respectively. We can further restrict the three groups, retaining
+$\Omega(n^2)$ triples, so that the four distances divided respectively by
+$a_n,a_n,b_n,b_n$ converge uniformly to constants within their groups.
+
+To see this, take a joint limit of these normalized coordinates
+on the triples. The marginals are dominated by constant multiples
+of the empirical laws on the groups. Each normalized coordinate
+is bounded there and has purely atomic limits by Lemma~\ref{inside}.
+Thus the joint law is concentrated on a countable set. Isolate a positive atom by slowly shrinking neighborhoods
+of its coordinates. By the pair bounds the retained groups have
+size $\Omega(n)$.
+
+Choose one representative horizontal position from each group,
+denoted by $P_n,Z_n,Q_n$, respectively. Put $a=Z_n-P_n$ and $b=Q_n-Z_n$.
+The horizontal errors are $o(a)$ in the first group, $o(\min(a,b))$ in the
+second and $o(b)$ in the third. If $a/b$ has a finite positive limit
+along a subsequence, affine normalization gives three distinct
+limiting horizontal positions. Otherwise pass to a subsequence,
+reflecting and reversing the groups if necessary, so that $a/b\to0$.
+Apply the projective map
+\[
+                (X,Y)\longmapsto
+       \left(\frac{X-P_n}{a+X-P_n},\frac{Y}{a+X-P_n}\right),
+\]
+where $Y$ completes the coordinates. The denominator is positive and
+uniformly asymptotic to $a,2a,b$ on the respective groups. The new
+horizontal positions tend to $0,1/2,1$. Every new affine height is an
+old affine function divided by this denominator. Within each group,
+replacing the denominator by its constant asymptotic equivalent
+preserves extended-real limits, since the ratio tends uniformly to
+one. Indeed,
+\[
+ \sup_{t\in\R}|\arctan(rt)-\arctan(t)|\le|\log r|/2
+\]
+for $r>0$, by differentiation with respect to $\log r$.
+Thus Lemma~\ref{inside} supplies the height hypothesis of
+Lemma~\ref{three}. Collinearity and its bounded multiplicity are
+preserved, so Lemma~\ref{three} contradicts the positive density
+of retained triples.
+\end{proof}
+
+\section{A projection from an actual point}
+
+\begin{proof}[Proof of Theorem~\ref{uniform}(2)]
+Start with an extremal sequence of increasing size and
+a generic injective affine coordinate on each set. After restriction
+and rescaling, Lemma~\ref{scales}(1) and Theorem~\ref{uniform}(1)
+give an injective coordinate $U$ in $[0,1]$ with atomless limiting law.
+By compactness and the absence of atoms, any fixed positive rank gap
+forces a uniform positive lower bound on the $U$-gap.
+
+As in the preceding proof, choose $\Omega(n^2)$ triples $p,z,q$ ordered by $U$,
+each consisting of a nonedge and its blocker, with both adjacent
+rank gaps bounded below. Both coordinate gaps are then at least some
+$d>0$. One $p$ occurs in $\Omega(n)$ such triples. Restrict to $X=U-U_p\ge d/2$.
+Choose an independent coordinate $V$ vanishing at $p$ and apply the
+projective transformation
+\[
+                          (V/X,1/X).
+\]
+On each selected ray the retained points $z,q$ agree in the first
+coordinate. Each ray contains at most $\ell-2$ retained points, so
+one pair per ray gives $\Omega(n)$ disjoint pairs. A small linear
+perturbation of the first coordinate by a multiple of $1/X$ breaks ties
+while preserving all strict comparisons. Denote the resulting rank by $s$.
+Each pair has $s$-gap $O_\ell(1/n)$ and, in the bounded height
+$Y=1/X$, a gap of at least $d$ since $X\le1$. The height is injective because
+$U$ is injective. The perturbed first coordinate and $Y$ still
+form an affine coordinate system.
+
+Take a weak limit $ds\,\nu_s(dy)$ of $(s,Y)$. Simultaneously pass to a limit of
+the measure assigning each selected pair mass equal to the reciprocal
+of the retained set size. This pair measure has positive limiting
+mass, and both limiting marginals are dominated by the joint law
+above. Let $g$ be the Lebesgue density of its first rank marginal.
+Since the two ranks coincide in the limit, both have this density.
+
+Choose $s_0\in(0,1)$ with $g(s_0)>0$ that is a common Lebesgue point for $g$ and
+the conditional expectations of a countable dense family of continuous
+height tests. Restrict to symmetric rank intervals shrinking to $s_0$
+and recompute ranks. The joint laws converge to $ds\,\nu_{s_0}(dy)$ when we
+first take the sequence limit for each fixed interval and then shrink
+the interval. Indeed, the mean absolute deviation of each conditional
+expectation from its value at $s_0$ tends to zero, even when weighted
+by a bounded test of the rescaled rank. Choose the diagonal so that the resulting restrictions have size at least $j$, marked density within $1/j$ of $\alpha$, and $T$ divided by the new size at most $1/j$ at step $j$. These convex restrictions still give the product limit.
+
+For each fixed interval the number of retained pairs per retained
+point tends to the average of $g$ on that interval, since the two
+limiting ranks agree and the boundaries are null. On the diagonal
+sequence this ratio tends to $g(s_0)>0$. Position differences do not
+increase. The law $\nu_{s_0}$ cannot be a point mass, since a positive
+proportion of disjoint pairs retain a height gap of at least $d$.
+Theorem~\ref{uniform}(1) now implies that $\nu_{s_0}$ is atomless.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{uniform}(3)]
+Let $F_n,F$ be the distribution functions for the empirical $Y$-law
+and $\beta$. Since $\beta$ is atomless, $F$ is continuous. Monotonicity,
+convergence on a finite quantile grid and uniform continuity give
+$\|F_n-F\|_\infty\to0$. Thus the normalized $Y$-rank $F_n(Y)$ has
+the same joint limit with the $X$-rank as $F(Y)$ does. The probability
+integral transform gives two independent uniform coordinates.
+In a rectangle of rank coordinates the points form an intersection of
+at most four half-planes, so the marked count equals $\alpha$ times the
+full count up to $o(n)$. Rectangles with null boundaries determine the
+limit of the marked measures.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{base} Y. Li and T. Sun, \emph{The big-line--big-clique conjecture
+for finite planar point sets}, project manuscript, Sections 2--7.
+\bibitem{cc}
+M. Charalambides and M. Christ,
+\emph{Near-extremizers of Young's inequality for discrete groups},
+\arx{1112.3716} (2011).
+\end{thebibliography}
+\end{document}

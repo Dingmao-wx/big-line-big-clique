@@ -1,0 +1,52 @@
+\documentclass[UTF8,12pt,fontset=fandol,a4paper]{ctexart}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor,tabularx,booktabs,array}
+\definecolor{ink}{HTML}{104659}
+\definecolor{rust}{HTML}{A04726}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\linespread{1.17}
+\begin{document}
+{\small\color{ink}大直线或大可见团猜想\quad / \quad 外点与可见岛\hfill 证明合订本}\par
+{\color{ink}\rule{\textwidth}{.8pt}}\par
+\vspace{7pt}
+{\LARGE\bfseries 从一个外点到几乎每个外点}\par
+\vspace{12pt}
+固定 \(b\ge4\) 和 \(M\ge1\)。在无 \(b\) 点共线的 \(n\) 点集中，每个外点 \(p\) 各自选取它完整看见的两两不交的 \(M\) 点岛，最多可选 \(\nu_M(p;P)\) 座。对任意整数门槛 \(1\le t=o(n)\)，有
+\[
+       \color{ink}\#\{p\in P:\nu_M(p;P)<t\}=o(n).
+\]
+等价地，给定例外比例 \(\varepsilon>0\)，至少 \((1-\varepsilon)n\) 个点各能看见 \(c(b,M,\varepsilon)n\) 座这样的岛，其中 \(c>0\)，点集充分大。不同外点可以选不同的岛。可见性始终在原点集中判定。\par
+\vspace{10pt}
+{\large\bfseries\color{ink}阅读顺序}\par
+\vspace{3pt}
+先读第一篇。点击下表篇名可跳转到各篇首页，侧栏书签可直达各节。页脚和文内引用沿用各篇原页码。表中最后一列给出对应的重点位置。\par
+\vspace{4pt}
+{\small
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}>{\color{rust}}l>{\color{ink}}ll@{}}
+\toprule
+编号 & 篇名 & 建议先读\\
+\midrule
+01 & 几乎每个外点都能看见任意固定大小的岛 & 定理及第 6、13 节\\
+02 & 几乎每个点能看见多少座岛 & 第 1 至 7、16 节\\
+03 & 避开稀疏点对的可见岛 & 定理 7、推论 8\\
+04 & A product limit for two projection ranks & 定理 1、引理 4\\
+05 & 两个外点的斜率排序 & 定理 1、2\\
+06 & 几乎每个外点都能看见四点岛 & 第 3 至 6 节\\
+07 & 例外点与平稳直线族的变形 & 第 2、3、5、6、8、12 节\\
+08 & 遮挡比与三维方向 & 引理 4、5\\
+09 & 两段凸链之间的不交岛 & 第 8、9 节\\
+10 & 避开禁用点的不交岛 & 第 1、4、5 节\\
+11 & 相邻射线在多层截取下的次序 & 第 4、7、8 节\\
+12 & 正比例例外点与投影的原子 & 第 6 至 8 节\\
+\bottomrule
+\end{tabular*}}
+\vspace{13pt}
+
+{\large\bfseries\color{ink}两种数量界}\par
+\vspace{3pt}
+第一篇给出上面的结论，沿用 Thrubwell 的有序三元组与刚性方法。第二篇第 4 节给出经过凸位置子集的另一条归约。该篇第 5 至 7 节与第九篇讨论与例外比例无关的常数，其下界另用 Thrubwell 的指定共线三元组定理 H。\par
+\vspace{7pt}
+第三至十二篇保留各自的证明范围。文中提到的未决步骤指该篇单独能达到的位置。第一篇第 19 页集中列出所用的前置结果。
+\end{document}

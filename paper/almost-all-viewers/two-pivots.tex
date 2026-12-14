@@ -1,0 +1,593 @@
+\documentclass[UTF8,12pt,fontset=fandol,a4paper]{ctexart}
+\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=15pt,headsep=12pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,fancyhdr,xcolor,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{104659}
+\definecolor{copper}{HTML}{AA4C23}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={两个外点的斜率排序}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}两个外点的斜率排序}
+\fancyhead[R]{\small\color{ink}极大例外比例下的局部分布}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=1ex,afterskip=.6ex}}
+\setlength{\parskip}{.25em}
+\linespread{1.11}
+\raggedbottom
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\hd}[1]{\par\noindent\textbf{#1}\quad}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cI}{\mathcal I}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries 两个外点的斜率排序}\\[6pt]
+{\small\color{ink}极大例外比例下的实际坐标与局部角分布}
+\end{center}
+
+固定整数 \(b\ge4,M\ge2\)。平面 \(n\) 点集 \(P\) 无 \(b\) 点共线。开线段内没有原始点的两点互相可见。岛是 \(P\) 与凸集的非空交。记 \(\nu_M(p;P)\) 为避开 \(p\)、每一点都被 \(p\) 看见的两两不交的 \(M\) 点岛的最大座数。各点分别选岛。
+
+取正整数门槛 \(k\)。可将它固定，也可允许 \(k=o(n)\)。选定其中一种约定后，全文均在这一类序列中取极限。标记若干满足 \(\nu_M(p;P)<k\) 的点，组成 \(A\)。记 \(\alpha\) 为 \(n\to\infty\) 时 \(|A|/n\) 所有可能极限的上确界。取逼近列的对角线即可达到上确界。称达到它的序列为极大序列。本文假定 \(\alpha>0\)，推导这种序列必须具有的性质。
+
+\hd{定理 1（实际坐标）}
+存在极大序列及仿射坐标 \((X,Y)\in[0,1]^2\)，其中 \(X\) 单射，使得对某个无原子的概率测度 \(\beta\)，有
+\[
+ \frac1n\sum_{r\in P}\delta_{(X_r,Y_r)}\ \longrightarrow\ \beta(dx)\,dy,\qquad
+ \frac1n\sum_{r\in A}\delta_{(X_r,Y_r)}\ \longrightarrow\ \alpha\beta(dx)\,dy .
+\]
+这里是弱收敛，\(dy\) 是单位区间上的长度测度。两个坐标都保留了直线几何。
+
+\hd{定理 2（局部与整体的相容性）}
+取定理 1 分布形式的任一极大序列。均匀抽取不同的有序两点 \((p,q)\)，记过它们的直线为 \(y=tx+h\)。以 \(p\) 为中心，把所有其他点按斜率递增排列，并列时按第 2 节拆分。从 \(q\) 开始向前读 \(L\) 项，记为 \(r_0,\ldots,r_{L-1}\)，末尾可循环。令
+\[
+ D(t,h)=\{x\in[0,1]:0\le tx+h\le1\},\qquad
+ \Lambda_{a,t,h}(dx)=
+ \frac{\one_{D(t,h)}(x)|x-a|\,\beta(dx)}
+      {\int_{D(t,h)}|u-a|\,\beta(du)} .
+\]
+分母为零时任取概率测度。若 \(L=L(n)\to\infty,\ L=o(n)\)，则对每个连续函数 \(f:[0,1]\to\R\)，依概率有
+\begin{equation}\label{local}
+ \frac1L\sum_{i=0}^{L-1}f(X_{r_i})-\int f\,d\Lambda_{X_p,t,h}\longrightarrow0.
+\end{equation}
+若和式中加上因子 \(\one_A(r_i)\)，则积分相应乘 \(\alpha\)。两式对向后读也成立。也可在 \(p\in A\) 下取条件概率。
+
+\hd{应用范围}
+定理 2 不要求 \(L\) 大于 \(k\)。第 9 节估计短行段中的遮挡次数。第 10、11 节说明怎样在典型直线两侧截出窄带并保留极大例外比例。本文将正密度反例缩小到满足以上两条结论的序列，尚未排除这种序列。
+
+\section{两个已证输入}
+经过凸截取，岛仍是原点集的岛，开线段上的阻挡点也都留下。分母在当前点集上为正的可逆射影变换保留这些性质。因而标记可以继承。对任意 \(\eps>0\)，存在 \(C_\eps\)，使任意合格点集的任意岛 \(S\) 在固定门槛下满足
+\begin{equation}\label{ext}
+             |A\cap S|\le(\alpha+\eps)|S|+C_\eps .
+\end{equation}
+对于次线性门槛，同一上界在 \(|S|\ge C_\eps k\) 时成立。否则可在点数趋于无穷的岛上违反上确界的定义。在极大序列中，若 \(S\) 由有界个半平面截出，按首次不满足的半平面划分其补集，并对各块用上式，得到一致的
+\[
+                     |A\cap S|=\alpha|S|+o(n).
+\]
+
+\hd{投影的极限}
+由~\cite{R} 定理 1(i)，极大序列上任意非恒定仿射坐标的概率弱极限要么无原子，要么为单点质量。再由该文关于分位数的引理 4(i)，可在固定正比例的排名区间上仿射缩放一个单射坐标，得到 \(0\le X\le1\)，其极限律无原子。下文先只假定这一点，补上独立坐标 \(Y\)，不要求 \(Y\) 有界。字母 \(X_i\) 视上下文表示实际值或其极限。
+
+\hd{路径的交叉}
+我们还使用~\cite{S} 第 2 至 6 节的局部排列结论。第 2 节说明如何在其记录中加入坐标，并列出下文所用的全部性质。两个输入都不使用共线三元组的三次曲线结构定理。这里的路径方法源于 Thrubwell~\cite{T}，相邻排名跨度的射影比较取自~\cite{LS}。
+
+\section{把一次交换作为观察起点}
+按 \(X\) 递增编号。用直线 \(y=X_i t-Y_i\) 表示点 \(i\)，记
+\[
+                  t_{ij}=(Y_j-Y_i)/(X_j-X_i).
+\]
+按 \(t\) 递增观察直线从下到上的次序。在每个多重交点处，把连续块的反转拆成交换相邻逆序对的步骤，预先固定拆法。每对标号恰交换一次。沿一条线，同一时刻的交换连续，至多 \(b-2\) 次。称沿标号 \(i\) 依次读出的搭档表为 \(i\) 行。
+
+在均匀有序根 \((p,q)\) 上，令 \(T\) 沿 \(p\) 行前进一步，末尾循环，\(J\) 交换两标号。取由 \(T,T^{-1},J\) 组成的所有有限操作串。按~\cite{S} 第 3 节，记录所见标号的相等、次序、共线关系、排名、端点信息，加上标记、实际 \(X\)、各交点时刻的大小与相等关系。还记录任意两个非零时刻差的绝对值之比，放在紧空间 \([0,\infty]\) 中，分子或分母为零时另加离散记号。若 \(Y\) 有界，再记录 \(Y\)。
+
+对这些可数项取联合分布的子列弱极限。各固定操作保测，沿行不再遇到端点。每份典型记录均有一列有限实现，即固定有限范围内的离散关系最终相同，紧空间内的记录值收敛。这来自极限分布的支撑性质。下文取有限范围逐步增大的实现时，可以要求每个范围内的有限项达到任何给定正精度。
+
+称在记录中出现的交换或标号为可达的。以下事实由~\cite{S} 第 3 节的位置一致性、引理 4、5 及第 6 节得到，添加上述记录不改变其证明。
+\begin{enumerate}
+\item 在同一标号上的任意两次可达交换，相距有限步。每条可达行有非零向量 \(w_i\)。两条不同可达行的相互交换可达，当且仅当 \(w_i,w_j\) 不平行。此时若 \(i<j\)，则 \(\det(w_i,w_j)>0\)。
+\item 在每次可达交换处，两端的极限 \(X\) 不同。事实上，每个固定操作串的两端在有限集上均匀无放回，极限为无原子律的两个独立样本。
+\item 在 \(p\) 行先取一段有限区间，只留 \(i>p\) 的搭档，并补全首尾两条射线。加上 \(p\) 后是岛，称为窗口。在 \(X\) 次序下将方向平行者分组，各组连续，另有单点组 \(\{p\}\)。分属至少两组的共线三点必分属三组。对 \(i<p\) 的一侧结论相同。
+\end{enumerate}
+第 3 项的岛和共线断言在充分靠后的有限实现中成立。直观上，在右侧，从 \(w_p\) 逆时针到 \(w_i\) 的角在 \((0,\pi)\) 中，且随标号不减。在左侧改用 \((-\pi,0)\)。若共线三点已有两条路径交换可达，第三条就在同一个多重交点内，另外两次交换也可达。
+
+\section{每行的标记和横坐标}
+记 \(\mu_p\) 为给定 \(T\) 不变信息时 \(X_q\) 的条件律，\(\mu_p^A\) 为加权 \(\one_A(q)\) 后的条件测度。由 Birkhoff 逐点遍历定理，它们分别等于沿 \(p\) 行正、反两个方向的经验极限。对任意有理端点区间可同时取极限，也可同时考虑 \(X_q<X_p\) 和 \(X_q>X_p\)。下文所有几乎处处的结论均对可数个固定操作串同时使用。
+
+\hd{引理 3}
+几乎处处，每条可达行都有
+\begin{equation}\label{marks}
+                   \mu_p^A=\alpha\mu_p,\qquad \mu_p\{X_p\}=0 .
+\end{equation}
+且 \(\mu_p\) 无原子。若两条可达行的极限横坐标不同，则它们的相互交换可达。
+
+\hd{有限组中的标记数}
+为同时处理 \(k>1\)，在有限点集中给每个标记点 \(x\) 选取一族极大的互不相交的可见 \(M\) 点岛。把从 \(x\) 指向这些岛内各点的有向对列为禁配，并在第 2 节加入禁配记录。禁配总数至多 \(nM(k-1)=o(n^2)\)，每次可达交换几乎处处都避开两个方向的禁配。因此在任一固定窗口，标记点看不见完全位于自己组外的整座 \(M\) 点岛，否则这座岛会避开该极大族。
+
+若窗口顶点带标记，则在点数超过 \(B=3M+M^2(b-3)\) 的窗口中每组至多含
+\[
+                        H=(b-3)\binom M2
+\]
+个标记点。简述~\cite{S} 定理 7 的计数。若该组某一侧至少有 \(M\) 点，取最靠近它的连续 \(M\) 点为岛。组内每一标记点都被岛内一对点所确定的直线穿过，因为阻挡点不能在本组，只能在岛内。若两侧都不足 \(M\) 点，从顶点看该组，按投影每 \(M\) 点就需要一次遮挡。阻挡点只能在严格中间的组中，每个阻挡点至多挡住 \(b-3\) 个目标。故该组大小至多 \(M-1+M(b-3)(M-1)\)，整个窗口就不超过 \(B\) 点。
+
+\hd{小岛上重新设置门槛}
+设 \(S\) 是有限窗口内的一座岛，\(m=|S|\)，各组在 \(S\) 中至多含 \(D\) 个标记，其中 \(D\) 固定。原标记在有限实现中的比例满足
+\begin{equation}\label{reset}
+               |A\cap S|\le(\alpha+o(1))m\qquad(m\to\infty).
+\end{equation}
+固定门槛时直接用式 \eqref{ext}。在次线性情形，原来的 \(k\) 可能比 \(m\) 还大。对组 \(C\) 内的标记 \(x\in S\)，每座在 \(S\) 中被它看见的岛（大小为 \(M\) 且不含 \(x\)）必遇到自己的组，故
+\[
+                        \nu_M(x;S)\le |C\cap S|-1 .
+\]
+取 \(k'=\lceil\sqrt m\rceil\)，取消 \(|C\cap S|>k'\) 的组内所有标记，不删除点。至多取消 \(Dm/k'\) 个标记，余下的标记满足门槛 \(k'=o(m)\)。应用极大比例的定义即得式 \eqref{reset}。特别地，当原比例趋向 \(\alpha\) 时，更改标记和门槛后得到一列极大序列，下文在小岛上使用第 1 节的投影结论时均作此处理。
+
+\hd{先处理带标记的顶点}
+在任意有限行段内只留 \(X\) 落在指定有理区间且位于 \(p\) 指定一侧的搭档。转到有限实现时，区间端点几乎处处不会碰到任何可达标号。所选点经首尾补齐射线再按横坐标截取，是原窗口内的岛，误差至多 \(2b\) 点。若 \(p\in A\)，在上述计数中可用 \(D=\max(B,H)\)。令段长趋于无穷，由式 \eqref{reset} 得两侧各有 \(\mu_p^A\le\alpha\mu_p\)，其中质量为零的区间自动成立。因 \(X_p\) 是不变信息且根两端的横坐标不同，\(\mu_p\{X_p\}=0\)。又根两端的标记独立，故
+\[
+        \Exp[\one_A(p)\mu_p^A([0,1])]=\alpha^2
+                  =\Exp[\one_A(p)\alpha\mu_p([0,1])] .
+\]
+因此在 \(p\in A\) 时式 \eqref{marks} 成立。
+
+\hd{所有平行类的标记数都有界}
+取任一含标记行 \(q\) 的平行类。由式 \eqref{marks}，在 \(q\) 行有标记搭档 \(r\)。它与 \(q\) 不平行，故与该类每一条行的交换都可达，所有这些标号都在 \(r\) 行上。在 \(r\) 的每一侧，取包含任意指定有限批该类标号的窗口，用前述带标记顶点的上界。因此整个平行类至多有 \(2\max(B,H)\) 个标记。
+
+现在即便顶点 \(p\) 不带标记，也可在式 \eqref{reset} 中用 \(D=2\max(B,H)\)。重复刚才的行段论证得 \(\mu_p^A\le\alpha\mu_p\) 对所有行几乎处处成立。结合 \(\Exp\mu_p^A([0,1])=\alpha\) 可知等号几乎处处成立。
+
+\hd{排除原子}
+若 \(\mu_p\) 在 \(x\) 有原子，式 \eqref{marks} 给出正比例标记搭档恰在 \(x\)。这里允许 \(x\) 依赖于不变信息。具体地，取 \(\mu_p\) 的所有有理概率分位数，每个原子都是其中之一。对与各分位数相等的标记事件用逐点遍历定理即可。这些标号因横坐标相等而平行，违反上一段。
+
+\hd{不同横坐标的交换}
+条件律为 \(\mu_p\) 的搭档几乎必落在其支撑中，且不是任何补区间的端点，也不是支撑的最左或最右点。因为支撑闭且补区间可数，这些性质对整行每个实际搭档同时成立。每个具有正质量的开区间，都有无穷多个标记搭档。
+
+若同侧两搭档横坐标不同而方向平行，其间的开区间具有正质量。由角度单调性，中间的标记搭档全在同一平行类，矛盾。若 \(X_i<X_p<X_j\) 而 \(w_i,w_j\) 平行，则两个角相差 \(\pi\)。取 \(p\) 行的另一个搭档 \(i'\)，使 \(X_{i'}<X_i\)。它的角严格更小，故 \(\det(w_{i'},w_j)<0\)，违反第 2 节第 1 项。最后，任意两条平行的可达行都有一个共同的可达搭档，取与其中之一交换的任一行即可。因此以上论证适用于任意两条横坐标不同的可达行。\hfill\(\square\)
+
+\hd{共同的支撑}
+若 \((p,q)\) 是根，则 \(\mu_p,\mu_q\) 有相同的支撑。事实上，任一不含 \(X_p,X_q\) 且有正 \(\mu_p\) 质量的有理开区间，必出现 \(p\) 行搭档。该搭档也出现在 \(q\) 行。条件概率为零的有理区间几乎必不会出现于行上，故此区间有正 \(\mu_q\) 质量。用无原子性及对称性即可。
+
+\section{同一批点的两个时间尺度}
+取根 \((p,q)\)，写 \(a=X_p,\ d=X_q\)。固定正质量的有理开区间 \(I\subset(0,1)\)，其闭包避开 \(a,d\)。对 \(X_r\in I\) 的点，直接相减得
+\begin{equation}\label{identity}
+ t_{qr}-t_{pq}=\frac{X_r-X_p}{X_r-X_q}(t_{pr}-t_{pq}),\qquad
+ c(x)=\left|\frac{x-a}{x-d}\right|.
+\end{equation}
+\(c\) 在 \(\overline I\) 上严格单调，有正的下界和有限上界。在有限实现中，式中的系数绝对值一致趋近 \(c(X_r)\)，这对集合中所有 \(X_r\in I\) 的点成立。
+
+任选 \(\eta\in\{+1,-1\}\)。在 \(p\) 行取
+\(v_r=\eta(t_{pr}-t_{pq})>0\)，在 \(q\) 行取
+\(u_r=\eta'(t_{qr}-t_{pq})>0\)，其中 \(\eta'\) 等于 \(\eta\) 乘式 \eqref{identity} 中系数的符号。两边都限于 \(X_r\in I\)。两张有限表的点集完全相同，差值为零的整束点不计。记第 \(j\) 小的 \(v,u\) 分别为 \(V_j,U_j\)，均按重数计。于是
+\begin{equation}\label{two}
+       (\min_{\overline I}c-o(1))V_j\le U_j
+       \le(\max_{\overline I}c+o(1))V_j .
+\end{equation}
+记 \(\lambda_p=\mu_p|_I/\mu_p(I)\)，同样定义 \(\lambda_q\)。
+
+\hd{引理 4（幂函数）}
+几乎处处，对每个上述 \(I\) 有唯一的 \(\gamma>0\)，使
+\begin{equation}\label{tilt}
+             \lambda_q(dx)=
+             \frac{c(x)^{-\gamma}\lambda_p(dx)}
+                  {\int_I c^{-\gamma}\,d\lambda_p}.
+\end{equation}
+在极限记录的时刻差比值意义下，对每个 \(s>0\) 有
+\begin{equation}\label{power}
+   V_{\lceil sN\rceil}/V_N\longrightarrow s^{1/\gamma},
+   \qquad U_{\lceil sN\rceil}/U_N\longrightarrow s^{1/\gamma}.
+\end{equation}
+同样的结论对两个方向同时成立。
+
+\hd{先说明取极限的次序}
+固定典型记录。对每个 \(N\) 先找出两行两个方向上各自前 \(N^2\) 个落在 \(I\) 的非零项。由正质量，这只涉及有限步。把这段记录连同首尾同刻的项转回充分靠后的有限实现，要求所有这些位置的 \(X\) 误差和时刻差比值在紧度量下的误差小于 \(1/N\)。还要求记录范围内各标号对区间 \(I\) 的归属不变，且相应的完整单侧窗口保持第 3 节的分组与禁配性质。可任取更靠后的实现。以下先在这些有限表上证明极限。由于上述精度，凡有有限正极限的比值，在原记录中也有同一极限。
+
+沿这列有限表，两个方向上任意长度 \(j=j(N)\to\infty,\ j\le N^2\) 的前缀，其横坐标经验律分别趋于 \(\lambda_p,\lambda_q\)，标记的经验测度分别趋于 \(\alpha\lambda_p,\alpha\lambda_q\)。这是在同一份无限记录上用逐点遍历定理，再转回有限表。没有要求对随 \(N\) 变化的一族随机起点作一致的遍历估计。
+
+\hd{相邻跨度}
+对任一 \(j\to\infty,\ 3j\le N^2\)，写 \(A=V_j,\ B=V_{2j}-V_j\)。存在与 \(N,j\) 无关的有限 \(K>1\)，使充分大的 \(j\) 满足
+\begin{equation}\label{compare}
+                     K^{-1}\le B/A\le K .
+\end{equation}
+为证此式，只需排除沿某个这样的子列 \(B/A\to0\) 或 \(\infty\)。
+
+在 \(I\) 内限制 \(v_r\) 位于任一闭区间是凸截取，因为 \(X_r-X_p\) 符号固定。又
+\[
+      \left(\frac1{X_r-X_p},\ \eta\left(\frac{Y_r-Y_p}{X_r-X_p}-t_{pq}\right)\right)
+\]
+是可逆射影坐标，必要时将所有齐次分量同乘 \(-1\)。故 \(v_r\) 可当作仿射坐标。若 \(B/A\to\infty\)，取 \(0\le v_r\le V_{3j}\)。在这个 \(3j+O(b)\) 点的极大序列上，再将坐标 \(Z=v_r\) 变为
+\[
+                            \frac Z{Z+\sqrt{AB}} .
+\]
+这通过把另一个坐标也除以相同的正分母实现。最初 \(j\) 点一致趋向 0，最后 \(j\) 点一致趋向 1，违反第 1 节的投影结论。若 \(B/A\to0\)，取反方向第 \(j\) 个值到正方向 \(V_{2j}\) 之间的区间，改用 \(Z=V_{2j}-v_r\)，两端各有至少 \(j\) 个点，同样矛盾。并列至多 \(b-2\) 项，补齐端点不改变极大性。\(U_j\) 的证明相同。
+
+\hd{归一化的计数测度}
+取共同的分母 \(V_N\)，每项给质量 \(1/N\)。在任一子列上再取子列，有
+\begin{equation}\label{product}
+ \begin{aligned}
+  \frac1N\sum_{r}\delta_{(X_r,v_r/V_N)}&\longrightarrow
+                                      \lambda_p(dx)\,\rho_p(dz),\\
+  \frac1N\sum_{r}\delta_{(X_r,u_r/V_N)}&\longrightarrow
+                                      \lambda_q(dx)\,\rho_q(dz).
+ \end{aligned}
+\end{equation}
+两和式均取有限点集中全部符合条件的项。收敛对 \(\overline I\times[0,\infty)\) 上的连续紧支撑函数成立。两侧的 \(\rho\) 均无原子，其累积函数 \(F(t)=\rho([0,t])\) 在 \(t>0\) 时有限且为正，\(F(0)=0\)。
+
+给出细节。由式 \eqref{compare}，倍增排名时 \(V_{2j}/V_j\) 在 \(1+1/K\) 与 \(1+K\) 之间。因此对固定 \(R\)，\(v_r/V_N\le R\) 的项至多 \(2^lN\) 个，其中 \(l\) 取充分大的固定值。反过来，对固定 \(R>0\)，从 \(\lceil 2^{-l}N\rceil\) 起倍增至不小于 \(N\)，可知该排名的归一化值至多 \((1+K)/(1+1/K)^l\)。故每个正长度前缀区间都有正的极限质量。用式 \eqref{two} 可对第二行作相同处理。
+
+对每个固定 \(l\ge1\)，前 \(2^l N\) 项补齐端点形成极大序列，归一化值一致有界。其弱极限不可能是单点质量。取 \(j=\lfloor 2^l N/3\rfloor\)，则 \(V_{2j}-V_j\ge V_j/K\)，且 \(V_j/V_N\) 由固定次倍增有正下界。两端各有正比例的点。故这些有限前缀的极限均无原子。取可数对角子列即得局部无原子性，包括零点。最后，在任一时间前缀，其点数若趋于无穷，横坐标经验律即由前缀遍历收敛给出。对时间区间相减，证明式 \eqref{product} 的乘积形式。尤其 \(F_p(1)=1\)。
+
+\hd{两个乘积之间的关系}
+式 \eqref{identity} 说明映射 \((x,z)\mapsto(x,c(x)z)\) 把第一行的极限送到第二行。系数在全区间上一致有界且远离零，故可以在紧支撑测试函数上直接取极限。对每个 \(t>0\) 有测度恒等式
+\begin{equation}\label{time}
+               F_p(t/c(x))\,\lambda_p(dx)=F_q(t)\,\lambda_q(dx).
+\end{equation}
+以 \(t=1\) 为基准，从可数个正有理数及连续性得到，对同一个 \(\lambda_p\) 满测集中的每个 \(x\)，
+\[
+             F_p(t/c(x))/F_p(1/c(x))=F_q(t)/F_q(1)
+                        \qquad(t>0).
+\]
+因此对其中任意两点，\(r=c(x)/c(x')\) 满足 \(F_p(rt)=F_p(r)F_p(t)\)。这样的 \(r\) 组成的生成群在正实数中稠密，因为 \(c\) 严格单调，\(\lambda_p\) 无原子，取对数后有任意小的非零差。由连续性该恒等式对所有 \(r>0\) 成立，故
+\[
+             F_p(t)=t^\gamma,\qquad
+             F_q(t)=t^\gamma\int c^{-\gamma}\,d\lambda_p
+\]
+且 \(\gamma>0\)。式 \eqref{time} 给出式 \eqref{tilt}。因 \(c\) 非几乎处处常数，指数唯一，与子列和方向均无关。分布函数严格递增且连续，取分位数得式 \eqref{power}。\hfill\(\square\)
+
+\section{平移起点迫使指数为一}
+\hd{引理 5}
+引理 4 中 \(\gamma=1\) 几乎处处成立。
+
+\hd{证明}
+固定有理区间 \(I\) 和另一个与其闭包分离的有理开区间 \(J_0\)。考虑事件
+\[
+  E=\{X_p\notin\overline I,\ X_q\in J_0,\ \mu_p(I)>0\}.
+\]
+只处理正概率的事件。对这些区间取可数并，即覆盖所需情形。在 \(E\) 上取条件概率，\(\mu_p(J_0)>0\) 几乎处处成立。令 \(S\) 为沿 \(T\) 前进至下一次回到 \(E\) 的映射。它保条件概率，因为各首次返回时间的分块在对应的 \(T\) 幂下，恰给出按上次返回时间划分的各块，零测集由回返定理排除。这里 \(X_p,\mu_p\) 沿行不变，故 \(S^N\) 的新起点就是第 \(N\) 个后继 \(J_0\) 搭档。
+
+取正方向。写 \(e=1/\gamma\)，由引理 4，对于每个固定正整数 \(m\)，
+\[
+                    V_{mN}/V_N\longrightarrow m^e .
+\]
+从原起点至新起点间经过 \(I\) 搭档的个数 \(l_N\) 满足
+\[
+                    l_N/N\longrightarrow z=\mu_p(I)/\mu_p(J_0)>0.
+\]
+新起点的时刻差夹在 \(V_{l_N}\) 和 \(V_{l_N+1}\) 之间，计入同刻项至多使下标变动 \(b\)。用单调性在固定的相邻实数比例间夹逼，得对几乎每份记录
+\begin{equation}\label{shift}
+ \left(\frac{V_{mN}}{V_N}\right)\circ S^N
+     \longrightarrow\frac{(z+m)^e-z^e}{(z+1)^e-z^e}
+                   =\frac{g(m)}{g(1)} .
+\end{equation}
+所有相减均可在有限实现中先除以原 \(V_N\) 再进行。分母的极限严格为正，故不会出现两项无穷大相减的问题。
+
+另一方面，对每个固定 \(j\ge1\)，原起点处
+\[
+           V_{2^j N}/V_N-(V_{2N}/V_N)^j\longrightarrow0 .
+\]
+有限下标下如有无穷比值，可先把各比值经同一有界连续单射压缩，在比较两项时对整个幂值应用该单射。由 \(S\) 保测，换成 \(S^N\) 后差仍依概率趋于零。与式 \eqref{shift} 对照，几乎处处同时有
+\[
+               g(2^j)/g(1)=(g(2)/g(1))^j \qquad(j\ge1).
+\]
+取 \(j\) 次根并令 \(j\to\infty\)，得 \(g(2)/g(1)=2^e\)。再除以 \(2^{je}\) 取极限，得 \(g(1)=1\)。因 \(z>0\)，\((z+1)^e-z^e=1\) 只可能在 \(e=1\) 成立。\hfill\(\square\)
+
+\hd{定理 1 的证明}
+取一份满足引理 3 至 5 的记录及正质量区间 \(I\)。这样的区间存在，因为具有共同支撑的两测度都无原子。选取第 4 节的有限实现，在 \(p\) 行取 \(X_r\in I,\ 0<v_r\le V_N\) 的点，补齐同刻并列。它是一个含 \(N+O(b)\) 点的岛，标记比例趋于 \(\alpha\)。在第 4 节的射影坐标中，令
+\[
+                      X'_r=\frac1{X_r-X_p},\qquad Y'_r=v_r/V_N .
+\]
+横坐标再以固定仿射缩放放入 \([0,1]\)，因为 \(\overline I\) 与 \(a\) 分离。由式 \eqref{product} 和引理 5，极限为一个无原子横坐标律与 \(dy\) 的乘积。沿前缀对标记应用式 \eqref{marks}，得第二个极限。门槛可变时用式 \eqref{reset} 的构造，仅取消 \(o(N)\) 个标记，两个极限不变。射影变换后的点集即为新的极大序列。\hfill\(\square\)
+
+\section{两行共享的测度}
+\hd{引理 6}
+几乎处处存在同一个无原子概率测度 \(\sigma\)，在 \(T,J\) 下不变，使对每条可达行 \(p\)，
+\begin{equation}\label{common}
+       \mu_p(dx)=\frac{|x-X_p|\,\sigma(dx)}
+                            {Z_\sigma(X_p)},\qquad
+       Z_\sigma(a)=\int|x-a|\,\sigma(dx).
+\end{equation}
+
+\hd{证明}
+先在一对根行 \(p,q\) 上工作。沿第 4 节的两方向取同一批有限实现。对任一合格区间 \(I\)，由式 \eqref{time} 和 \(\gamma=1\) 得
+\begin{equation}\label{ratio}
+           \frac{U_N(I)}{V_N(I)}
+             \longrightarrow
+               \left(\int_I c(x)^{-1}\lambda_p(dx)\right)^{-1} .
+\end{equation}
+括号中的行方向按式 \eqref{identity} 配对。现在把下标 \(N\) 改成各行全表从根起第 \(N\) 项，即不再限于 \(I\)，仍取指定方向的严格正差，记所得尺度为 \(D_{p,N}^{\eta},D_{q,N}^{\eta'}\)。由前缀频率与式 \eqref{power}，
+\[
+                D_{p,N}^{\eta}/V_N(I)\longrightarrow\mu_p(I),
+     \qquad     D_{q,N}^{\eta'}/U_N(I)\longrightarrow\mu_q(I).
+\]
+这里用的是夹逼，因为全表第 \(N\) 项两侧的 \(I\) 内排名均为 \((\mu_p(I)+o(1))N\) 或 \((\mu_q(I)+o(1))N\)。
+
+故对每个 \(I\)，
+\[
+ \lim_N\frac{D_{q,N}^{\eta'}}{D_{p,N}^{\eta}}
+       =\frac{\mu_q(I)}{\int_I c(x)^{-1}\mu_p(dx)} .
+\]
+这个常数与 \(I\) 无关。事实上，对 \(\eta=+1,-1\) 分别写出等式，再相乘。左侧总是两条行各自正反尺度乘积之比的极限，不受符号配对影响。右侧是同一正数的平方。记此正数为 \(C_{pq}\)。由共同支撑、无原子性和有理区间决定测度，得到
+\begin{equation}\label{transfer}
+      \frac{\mu_q(dx)}{|x-d|}=C_{pq}\frac{\mu_p(dx)}{|x-a|}
+                             \quad(x\ne a,d).
+\end{equation}
+这两个测度有限，因为在 \(a\) 附近可用左端估计，在 \(d\) 附近可用右端估计，在其余部分分母远离零。归一化即得 \(\sigma\)。它沿 \(T\) 不变，由式 \eqref{transfer} 在 \(J\) 下也不变。再对所有有限操作串使用此结论即得式 \eqref{common}。\hfill\(\square\)
+
+\section{由整条直线确定行测度}
+以下证明定理 2。设原序列的实际坐标律趋于 \(\beta(dx)\,dy\)。在第 2 节的记录中保留有界的 \(Y\)。由于根的两个横坐标不同，过两端的直线参数 \((t,h)\) 在极限中有定义。它们在 \(J\) 下不变，在 \(T\) 下也几乎处处不变。确实，沿每行 \(\arctan t\) 单调，算上首尾循环，总变差不超过 \(2\pi\)，故
+\begin{equation}\label{variation}
+        \Exp\big|(\arctan t)\circ T^i-\arctan t\big|
+                         \le2\pi |i|/(n-1).
+\end{equation}
+再用 \(h=Y_p-tX_p\) 即可。
+
+\hd{给定直线与 \(\sigma\)}
+写 \(\xi\) 为给定 \((t,h,\sigma)\) 后 \(a=X_p\) 的条件律，\(d=X_q\)。由这些变量和 \(a\) 都是 \(T\) 不变信息，式 \eqref{common} 给出两端的条件联合律
+\begin{equation}\label{edge}
+                 \xi(da)\,\frac{|a-d|\,\sigma(dd)}{Z_\sigma(a)} .
+\end{equation}
+由 \(J\) 保测，这个测度对称，故第一边缘与第二边缘一样绝对连续于 \(\sigma\)。记 \(f=d\xi/d\sigma\)。在 \(\sigma\otimes\sigma\) 几乎所有 \((a,d)\) 上，有 \(a\ne d\)，且
+\(f(a)/Z_\sigma(a)=f(d)/Z_\sigma(d)\)。因此式 \eqref{edge} 等于
+\begin{equation}\label{weighted}
+       \frac{|a-d|\,\sigma(da)\sigma(dd)}{W(\sigma)},\qquad
+       W(\sigma)=\iint |x-y|\,\sigma(dx)\sigma(dy)>0.
+\end{equation}
+
+\hd{只给定直线}
+另一方面，在原始抽样中，两端是极限律的独立样本。固定横坐标 \(a,d\)，由 \(Y_p=ta+h,\ Y_q=td+h\)，从 \((t,h)\) 到两纵坐标的雅可比绝对值为 \(|a-d|\)。写
+\[
+                       \beta_D=\beta|_{D(t,h)}/\beta(D(t,h)).
+\]
+几乎所有抽到的直线都满足 \(\beta(D(t,h))>0\)，由换元可知给定 \((t,h)\) 的两端条件联合律为
+\[
+                      \frac{|a-d|\,\beta_D(da)\beta_D(dd)}{W(\beta_D)} .
+\]
+这里无需假定横坐标律有密度。
+
+\hd{消去额外的随机性}
+把式 \eqref{weighted} 在给定 \((t,h)\) 下平均，与上式比较。除去对角线上的零测集后，乘 \(1/|a-d|\)，得到
+\begin{equation}\label{variance}
+   \Exp\left[\left.\frac{\sigma\otimes\sigma}{W(\sigma)}
+                     \right|t,h\right]
+           =\frac{\beta_D\otimes\beta_D}{W(\beta_D)} .
+\end{equation}
+用截断及单调收敛即可允许无界的乘子。各个乘积测度均不给对角线质量。式 \eqref{variance} 在全空间上的值还保证左端的条件总质量有限。对任意有理端点区间 \(B\) 用测试函数
+\((\one_B(a)-\beta_D(B))(\one_B(d)-\beta_D(B))\)，得到
+\[
+   \Exp\left[\left.\frac{(\sigma(B)-\beta_D(B))^2}{W(\sigma)}
+                       \right|t,h\right]=0 .
+\]
+因此 \(\sigma=\beta_D\) 几乎处处成立。式 \eqref{common} 给出
+\[
+                         \mu_p=\Lambda_{X_p,t,h}.
+\]
+这一步把局部排序给出的条件律完全确定下来。
+
+\section{从固定长度传到任意次线性长度}
+对定理 2 中的 \(f\)，记有限根上的函数 \(F=f(X_q)\)，
+\(G=\int f\,d\Lambda_{X_p,t,h}\)。有标记时改为 \(F=\one_A(q)f(X_q)\)，同时把 \(G\) 乘 \(\alpha\)。记
+\[
+                    B_L F=L^{-1}\sum_{i=0}^{L-1} F\circ T^i .
+\]
+首先有
+\begin{equation}\label{iter}
+         \lim_{K\to\infty}\limsup_{n\to\infty}
+                            \Exp|B_K F-G|=0 .
+\end{equation}
+为说明两个极限的次序，先看任一局部弱极限。函数 \(G\) 在极限根处几乎必连续，因为 \(t\) 有限，\(D\) 的边界无质量，分母为正，且 \(t=0\) 的直线出现概率为零。故固定 \(K\) 的期望沿相应子列收敛。由第 7 节和引理 3，在该极限中 \(B_K F\to G\) 几乎处处且在 \(L^1\) 中成立。
+
+下面的比较同时给出式 \eqref{iter} 的一致性和所需结论。对任一 \(K\) 和 \(L\)，由首尾至多 \(2K\) 项的误差和保测性，
+\begin{equation}\label{smooth}
+ \Exp|B_L F-G|\le \frac{2K\|F\|_\infty}{L}
+               +\Exp|B_K F-G|+\Exp|B_LG-G| .
+\end{equation}
+若 \(L=o(n)\)，则最后一项趋于零。事实上，在 \(0\le i<L\) 中均匀抽一项，由式 \eqref{variation}，原根与新根的 \(\arctan t\) 之差依概率趋于零。两根共用同一 \(p\)，利用 \(G\) 在极限处的连续性及有界性即得。
+
+对任一反例子列 \(L=L(n)\to\infty,\ L=o(n)\)，再取局部弱极限。在式 \eqref{smooth} 中先固定 \(K\) 令 \(n\to\infty\)，再让 \(K\to\infty\)，右端趋于零，矛盾。这也证明了式 \eqref{iter}，否则取逐步增大的固定长度，并取足够大的 \(n\) 可得同类反例。反方向用 \(T^{-1}\)。因 \(\Prob(p\in A)\to\alpha>0\)，条件化后结论仍成立。\hfill\(\square\)
+
+
+\section{短行段里必须出现的遮挡}
+仍用定理 2 的序列，且 \(M\ge3\)。在 \(p\in A\) 条件下取均匀有序根，从 \(q\) 起取长度为 \(L\) 的行段。对任一连续子段 \(J\) 和任一侧，取从 \(X_p\) 到阈值 \(u\) 的半开区间 \(I_u\)，不含 \(X_p\)。记 \(R(J,u)\) 为该子段内横坐标属于 \(I_u\) 的项数。令 \(N_2(J,u)\) 为在这些项中同时出现离 \(p\) 最近及次近两点的射线数，远近均按原点集判断。写 \(\Lambda=\Lambda_{X_p,t,h}\)，\(D_0=M+b-5\)。
+
+\hd{推论 7}
+任意 \(L\to\infty,\ L=o(n)\)，以下不等式在所有 \(J,u\) 上一致成立，误差除以 \(L\) 后依概率趋于零。
+\begin{equation}\label{tworays}
+             N_2(J,u)\ \ge\
+              \frac{|J|}{D_0}\Lambda(I_u)-o_{\Prob}(L).
+\end{equation}
+若 \(I_v\subset I_u\) 在同一侧，仅计最近、次近两点均在 \(I_u\setminus I_v\) 的射线，记其数为 \(N_2(J;v,u)\)，则
+\begin{equation}\label{annulus}
+          N_2(J;v,u)\ \ge\
+             |J|\left(\frac{\Lambda(I_u)}{D_0}-\Lambda(I_v)\right)
+                          -o_{\Prob}(L).
+\end{equation}
+这允许在看到排列后才选择截断位置，也允许 \(L=o(k)\)。
+
+\hd{证明}
+由定理 2，
+\[
+              \sup_{J,u}\big|R(J,u)-|J|\Lambda(I_u)\big|
+                                =o_{\Prob}(L).
+\]
+确实，先取有限网格上的各前缀，用式 \eqref{local}。沿任意子列，可再取子列使直线参数和各前缀经验测度联合依分布收敛。各前缀的极限等于其长度比例乘同一个随机无原子律。弱收敛到无原子概率测度时，分布函数一致收敛，故对阈值 \(u\) 的上确界也成立。再将行段前缀长度的网格加密，用两前缀之差得到任意子段。
+
+对每个 \(p\in A\) 取第 3 节的极大岛族，令 \(F_p\) 为其所有目标的集合。给定 \(p\)，\(q\) 均匀，整段内 \(F_p\) 的项数 \(H_L\) 满足
+\[
+             \Exp(H_L\mid p)=L|F_p|/(n-1)
+                      \le LM(k-1)/(n-1)=o(L).
+\]
+由 Markov 不等式，\(H_L=o_{\Prob}(L)\)。整段经过循环端点的概率至多 \(L/(n-1)\)，可不计。
+
+对 \(J\) 补齐两端同刻的项，再取 \(I_u\) 内的点。其凸包中所有原始点都在所取点内。每条入选射线从最近点起保留一个前缀。设共有 \(m_1\) 条射线，其中 \(m_2\) 条至少含两点。从每条射线取最近点，按角次序每连续 \(M\) 条形成一个窗口。若这 \(M\) 点形成岛，则至少一项属于 \(F_p\)，每一项至多用于 \(M\) 个窗口。否则，凸包中的额外点必在内部的 \(M-2\) 条射线之一，且该射线至少含两点。每条这样的射线至多在 \(M-2\) 个窗口中处于内部。于是
+\[
+ \begin{aligned}
+       m_1&\le M-1+M(H_L+2b)+(M-2)m_2,\\
+       R(J,u)&\le m_1+(b-3)m_2,\qquad
+       m_2\le N_2(J,u)+2b .
+ \end{aligned}
+\]
+这给出式 \eqref{tworays}。从右侧计数中至多减去 \(R(J,v)\) 条射线便得式 \eqref{annulus}。\hfill\(\square\)
+
+\hd{一个具体取法}
+取 \(\Lambda\) 质量不少于一半的那一侧，令 \(I_u\) 覆盖该侧，令 \(\Lambda(I_v)=\Lambda(I_u)/(2D_0)\)。由无原子性可以这样做。取 \(J\) 为整段，则至少有
+\[
+                    L/(4D_0)-o_{\Prob}(L)
+\]
+条不同射线在去掉靠近外点的这一段后仍同时保留最近、次近两点。每条射线都给出一对确实共线的目标点，且最近点阻挡次近点。这里还没有排除这些目标点对在不同外点处同时满足所有要求的可能性。
+
+\section{一条直线两侧的窄带}
+定理 2 只涉及斜率的次序。下述结论同时确定实际斜率差的相对大小。仍取定理 2 的序列和有序根，令
+\[
+      a=X_p,\quad d=X_q,\quad t=t_{pq},\quad h=Y_p-ta,\qquad
+      Z(x)=\int_{D(t,h)}|u-x|\,\beta(du).
+\]
+记 \(V_i^+\) 和 \(V_i^-\) 分别为 \(p\) 行在根时刻右、左两侧的第 \(i\) 小绝对时刻差，略去零值。\(U_i^\pm\) 表示 \(q\) 行的对应量。此处取整行，横坐标不再限制于固定区间。令 \(w=V_L^+\)。缺项时可任意赋正值，取排名 \(\lceil sL\rceil\) 时缺项概率为 \(O_{b,s}(L/n)\)。
+
+\hd{定理 8（实际斜率与窄带内的点）}
+对任意 \(L\to\infty,\ L=o(n)\)，有 \(w\to0\) 依概率成立，且每个固定 \(s>0\) 都满足
+\begin{equation}\label{relative}
+        \frac{V^\pm_{\lceil sL\rceil}}w-s\longrightarrow0,\qquad
+        \frac{U^\pm_{\lceil sL\rceil}}w-s\,\frac{Z(a)}{Z(d)}
+                                                     \longrightarrow0
+\end{equation}
+（依概率）。对任意连续紧支撑函数 \(\psi:[0,1]\times\R\to\R\)，依概率有
+\begin{equation}\label{strip}
+ \frac1L\sum_{r\in P}\psi\left(X_r,\frac{Y_r-tX_r-h}{w}\right)
+  -\frac1{Z(a)}\int_{D(t,h)}\int_\R\psi(x,z)\,\dd z\,\beta(dx)
+                 \ \longrightarrow\ 0.
+\end{equation}
+分母为零时任选有限值。若只对标记点求和，则积分乘 \(\alpha\)。结论同样适用于条件 \(p\in A\)。这里没有宣称 \(w\) 与 \(L/n\) 渐近相等。
+
+\hd{准备}
+式 \eqref{variation} 与 \(t\) 在极限中有限给出 \(w\to0\)，同刻至多 \(b-2\) 项，只需把向前步数增至 \(L+b\)。由定理 2，对两行、两个方向和任意固定正有理数 \(s\)，从根时刻起前 \(\lceil sL\rceil\) 个严格单侧的项给出横坐标经验律 \(\Lambda_{a,t,h}\) 或 \(\Lambda_{d,t,h}\)，加上标记则再乘 \(\alpha\)。去掉同刻项只引入 \(O(b)\) 个点的变动。
+
+为逐点比较，可在任一子列上再取子列，使两端坐标、上述可数个经验测度和下面所用的正时刻差比值联合收敛，后者取值于 \([0,\infty]\)。如要证明式 \eqref{strip}，把其中两项也作为扩充实数加入记录。按弱极限的支撑选取有限实现，沿每列这样的收敛实现论证即可。下文 \(a,d,t,h,Z\) 代表相应的极限量。由第 7 节，给定直线时，两端坐标的联合律绝对连续于 \(\beta_D\otimes\beta_D\)，其中 \(\beta_D=\beta|_{D(t,h)}/\beta(D(t,h))\)。故 \(a,d\) 之间及两者之外都有正的 \(\beta_D\) 质量，且 \(Z(a),Z(d)>0\)。记
+\[
+        \lambda_a=\Lambda_{a,t,h},\qquad \lambda_d=\Lambda_{d,t,h},
+        \qquad c(x)=|(x-a)/(x-d)|,\quad C=Z(d)/Z(a).
+\]
+
+\hd{用点数比较分位数}
+取避开 \(a,d\) 的一个开区间，固定 \(p\) 行方向 \(\eta\)，按式 \eqref{identity} 选 \(q\) 行方向 \(\eta'\)。对其中任意 \(\beta_D\) 支撑点 \(x\) 及正有理数 \(s,y\)，有
+\begin{equation}\label{bracket}
+\begin{aligned}
+ y>sCc(x)&\ \Longrightarrow\
+ \liminf\frac{U^{\eta'}_{\lceil yL\rceil}}{V^\eta_{\lceil sL\rceil}}\ge c(x),\\
+ y<sCc(x)&\ \Longrightarrow\
+ \limsup\frac{U^{\eta'}_{\lceil yL\rceil}}{V^\eta_{\lceil sL\rceil}}\le c(x).
+\end{aligned}
+\end{equation}
+事实上，在 \(x\) 的小区间 \(B\) 上，
+\(\lambda_a(B)/\lambda_d(B)\to Cc(x)\)。第一种情形取 \(B\) 足够小，便有 \(y\lambda_d(B)>s\lambda_a(B)\)。于是 \(q\) 行指定前缀内落在 \(B\) 的点多于 \(p\) 行指定前缀内的点。取前者有而后者没有的一点，用式 \eqref{identity} 得比值至少为 \(\inf_B c-o(1)\)。缩小 \(B\) 即可。第二种情形交换两行计数的角色。所有比较都只用同一横坐标区间内的实际点，故并列次序不影响不等式。
+
+\hd{确定行内尺度}
+在不含 \(a,d\) 的同一正质量开区间中取两个支撑点 \(x_1,x_2\)，写 \(r=c(x_1)/c(x_2)\)。若正有理数 \(s'>rs\)，在 \(sCc(x_1)\) 与 \(s'Cc(x_2)\) 间取有理数 \(y\)。用式 \eqref{bracket} 在两点处的相反两侧界，消去 \(U_{\lceil yL\rceil}^{\eta'}\)，得
+\[
+            \liminf V^\eta_{\lceil s'L\rceil}/V^\eta_{\lceil sL\rceil}\ge r.
+\]
+若 \(s'<rs\)，相同的上极限至多为 \(r\)。
+
+无原子性和严格单调性保证有这样的 \(r>1\) 任意接近 1。固定 \(s'>s\)。当 \(r^m<s'/s\) 时，在 \(s,s'\) 间插入 \(m-1\) 个有理数，使相邻比均大于 \(r\)，连乘得到下界 \(r^m\)。当 \(r^m>s'/s\) 时，同理使相邻比均小于 \(r\)，得到上界 \(r^m\)。从两侧取最接近的幂，再令 \(r\downarrow1\)，可知该比值趋于 \(s'/s\)。取倒数和单调夹逼即适用于任意正实数比例。
+
+\hd{比较两个方向与两条行}
+固定 \(y>0\)。使 \(s\) 从两侧趋于 \(y/(Cc(x))\)，由式 \eqref{bracket} 和行内尺度的结论得到
+\[
+                  U_{\lceil yL\rceil}^{\eta'}/V_L^\eta
+                                  \longrightarrow y/C .
+\]
+在两端之间和外面各选一个支撑点，式 \eqref{identity} 分别给出反号和同号配对。因此两行各自的正反尺度之比均趋于 1，证明式 \eqref{relative}。这里用到的经验分布来自定理 2，因而同样适用于任意次线性长度，不需要把第 4 节的两次极限直接互换。
+
+\hd{由角区间还原平行带}
+时间除以 \(w\) 后，式 \eqref{relative} 及各固定比例前缀的横坐标律表明，赋予每个搭档质量 \(1/L\)，则在紧支撑测试函数意义下
+\[
+ \begin{aligned}
+ \left(X_r,\frac{t_{pr}-t}{w}\right)&\ \longrightarrow\
+                  \lambda_a(dx)\,\dd u,\\
+ \left(X_r,\frac{t_{qr}-t}{w}\right)&\ \longrightarrow\
+                  C\lambda_d(dx)\,\dd u .
+ \end{aligned}
+\]
+这里左边指相应的经验测度，各自略去中心点。先对有界时间区间用两前缀相减，再由连续函数逼近即可。同刻项的总质量为 \(O_b(1/L)\)。
+
+在远离 \(a\) 的区域用第一行，换元 \(z=(x-a)u\)，便得到式 \eqref{strip} 右端的测度。在远离 \(d\) 的区域用第二行，换元 \(z=(x-d)u\)，因 \(C/Z(d)=1/Z(a)\)，得到同一个测度。取从属这两个区域的连续单位分解，便覆盖整个横坐标区间。有限实现中用实际中心点作换元，因分母在相应支撑上远离零，两处都只涉及有界时间区间。标记情形的两个行测度同时乘 \(\alpha\)。这给出式 \eqref{strip}，也完成定理 8 的证明。\hfill\(\square\)
+
+
+\section{窄带内的例外点仍然很少看见整座岛}
+\hd{定理 9}
+取定理 8 的序列和随机窄带，写
+\[
+             W_R=\{r\in P: |Y_r-tX_r-h|\le Rw\},\qquad W=W_1 .
+\]
+对任何事先给定的有向点对族 \(\cF\subseteq P^2\)，只要 \(|\cF|=o(n^2)\)，便有
+\begin{equation}\label{rare}
+              |\cF\cap W^2|=o_{\Prob}(L^2).
+\end{equation}
+此外，\(|W|/L\) 依概率有界，且以趋于一的概率不小于 1。带内有
+\begin{equation}\label{packing}
+   \frac{|A\cap W|}{|W|}\longrightarrow\alpha,\qquad
+   \frac{1}{|W|^2}\sum_{x\in A\cap W}\nu_M(x;W)\longrightarrow0
+                   \quad\text{依概率}.
+\end{equation}
+各结论仍可在 \(p\in A\) 下使用。特别地，当原门槛可随 \(n\) 增长时，能在典型窄带内将门槛重新选为 \(o(|W|)\)，同时保留比例趋于 \(\alpha\) 的标记。窄带是岛，所以可见性始终在原点集中判断。
+
+\hd{证明}
+式 \eqref{strip} 允许截到 \(|z|\le R\)，因为两条边界的极限质量为零。严格地说，可沿任意子列再取子列，连同直线参数及可数族紧支撑测试函数的积分一起取极限，再用连续函数从两边逼近。于是对每个固定 \(R>0\)，
+\[
+        \frac{|W_R|}{L}-\frac{2R\beta(D(t,h))}{Z(a)}
+                                  \longrightarrow0
+                             \quad\text{依概率}.
+\]
+右边被减的随机量有有限的分布极限，且极限至少为 \(2R\)。标记情形多一个因子 \(\alpha\)。这证明了大小和标记比例的断言。
+
+\hd{先去掉横坐标太近的点对}
+对给定 \(\delta>0\)，只计 \(r,s\in W\) 中满足
+\[
+                   |X_r-X_p|\ge\delta,\qquad
+                   |X_s-X_r|\ge\delta
+\]
+的有向对。忽略的对数除以 \(L^2\)，先令 \(n\to\infty\) 再令 \(\delta\downarrow0\)，依概率趋于零。事实上，式 \eqref{strip} 给出带内横坐标测度除以 \(L\) 后的随机极限，为 \(2\beta|_D/Z(a)\)。它有限且无原子，因此在 \(a\) 处以及自身乘积的对角线上均无质量。用闭邻域的弱收敛上界即可。
+
+\hd{反向数可能的根}
+对保留的点对 \(r,s\)，有
+\[
+                |t_{pr}-t|\le w/\delta,\qquad
+                |t_{rs}-t|\le 2w/\delta .
+\]
+在 \(r\) 行从 \(s\) 走到 \(p\)，途中每个搭档 \(j\) 都满足
+\[
+        |Y_j-tX_j-h|\le |Y_r-tX_r-h|+|t_{rj}-t|\,|X_j-X_r|
+                             \le (1+2/\delta)w .
+\]
+在 \(p\) 行从 \(r\) 走到 \(q\) 也有同样的界。故只要 \(R=1+2/\delta\) 且 \(|W_R|\le KL\)，给定 \((r,s)\)，在 \(r\) 行从 \(s\) 向前或向后至多走 \(KL\) 步即可枚举 \(p\)，再在 \(p\) 行从 \(r\) 向两侧同样枚举 \(q\)。这只用原始排列，无需预先知道该根的 \(w\)。
+
+所以满足大小限制的根上，保留的禁配数的期望（其余根计零）至多
+\[
+                     \frac{(2KL+1)^2|\cF|}{n(n-1)}
+                                =o_K(L^2).
+\]
+固定 \(\delta\)，可把 \(K\) 取得足够大，使不满足大小限制的概率任意小。再用 Markov 不等式并令 \(\delta\downarrow0\)，得式 \eqref{rare}。
+
+\hd{回到不交岛}
+取第 3 节的极大岛族给出的禁配，满足 \(|\cF|\le nM(k-1)=o(n^2)\)。对每个 \(x\in A\cap W\)，在 \(W\) 内被 \(x\) 看见的每座 \(M\) 点岛都必须遇到 \(x\) 的禁配目标。因此
+\[
+            \sum_{x\in A\cap W}\nu_M(x;W)
+                                  \le|\cF\cap W^2| .
+\]
+于是式 \eqref{packing} 成立。具体地，令 \(m=|W|\)，\(h_0=|\cF\cap W^2|\)，取 \(k'=1+\lfloor\sqrt{h_0}\rfloor\)。至多 \(h_0/k'\) 个标记达到门槛 \(k'\)。取消这些标记，不删除点，就有 \(k'/m\to0\) 且损失的比例趋于零，均为依概率收敛。固定门槛时也可直接继承原门槛。\hfill\(\square\)
+
+\hd{与几乎所有外点的距离}
+定理 9 给出保留极大例外比例的任意次线性尺度截取。它允许在这些窄带内继续研究式 \eqref{annulus} 要求的精确遮挡。仍须证明带内各外点的遮挡要求不能同时满足，才能由此排除一般的正密度反例。
+\small
+\begin{thebibliography}{9}
+\bibitem{R} \emph{A product limit for two projection ranks}, 配套证明 \texttt{rank-product.pdf}，定理 1 及第 3 节。
+\bibitem{S} 《避开稀疏点对的可见岛》，配套证明 \texttt{sparse-pairs.pdf}，第 2 至 8 节。
+\bibitem{T} N. Thrubwell, \emph{Collinear triples, cubic curves and visibility Ramsey},
+\href{https://hexagonmath.org/pdf/2612.01655v1}{Hexagon 2612.01655v1}, Sections 4.2--4.3.
+\bibitem{LS} Y. Li and T. Sun, \emph{Two islands and a tower bound for visibility Ramsey numbers}, 项目第七版稿件，相邻跨度比较引理。
+\end{thebibliography}
+\end{document}
