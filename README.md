@@ -9,6 +9,14 @@ For every $k,\ell \ge 1$ there exists $N=N(k,\ell)$ such that every finite set $
 
 Two distinct points of $P$ are visible if their open segment contains no point of $P$. Visibility is tested against the entire set, including points outside the chosen clique.
 
+## Proof timeline
+
+The first written proof for all positive integers $k$ and $\ell$ was complete by **12 December 2026 at 22:31:27 Beijing time** (China Standard Time, UTC+08:00), equivalent to **14:31:27 UTC**.
+
+Local file records show that the manuscript source was created at **22:15:20** and the first PDF was generated at **22:20:23** that evening, both in Beijing time. The **22:31:27** timestamp comes from the earliest surviving complete draft, a 16-page PDF.
+
+The [Lean 4 proof](https://github.com/Dingmao-wx/big-line-big-clique/commit/1c7cf551f06f5eda62973576c92e03d88423834e) and the [20-page manuscript](https://github.com/Dingmao-wx/big-line-big-clique/commit/54d389ea7b21de71b7a23bcc9cd949f116035497) were committed to this repository the following day, **13 December 2026**, Beijing time.
+
 ## Read the proof
 
 Yincheng Li and Taole Sun, [*The big-line-big-clique conjecture for finite planar point sets*](paper/main.pdf) (PDF, 20 pages).
