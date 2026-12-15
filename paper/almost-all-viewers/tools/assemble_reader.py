@@ -1,4 +1,4 @@
-"""Assemble the twelve papers without collisions between LaTeX named destinations."""
+"""Assemble the papers and the two-page reading guide without collisions between LaTeX named destinations."""
 from pathlib import Path
 import fitz
 root = Path(__file__).resolve().parent.parent
@@ -16,12 +16,13 @@ chapters = [
  ('edge-peeling','避开禁用点的不交岛'),
  ('ray-layers','相邻射线在多层截取下的次序'),
  ('positive-density','正比例例外点与投影的原子'),
+ ('endpoint','可见岛的端点、例外点数与空五边形'),
 ]
 out = fitz.open()
 with fitz.open(build/'reader-index.pdf') as guide:
-    assert guide.page_count == 1
+    assert guide.page_count == 2
     out.insert_pdf(guide)
-toc = [[1,'导读与目录',1]]
+toc = [[1,'成果导读',1], [1,'分篇目录',2]]
 starts = {}
 expected = []
 def connect(p,rect,page,y=0):
@@ -55,11 +56,33 @@ for i,(file,title) in enumerate(chapters,1):
         if i==1:
             toc.append([2,'证明依赖与文献',off+len(d)])
 for i,(file,title) in enumerate(chapters,1):
-    page=out[0]
+    page=out[1]
     hits=page.search_for(title)
     assert len(hits)==1,(title,hits)
     r=hits[0]
     connect(page,fitz.Rect(65,r.y0-3,530,r.y1+3),starts[file])
+
+# Resolve the reading guide's shortcuts by heading, not by page offsets.
+def shortcut(source, label, dest):
+    p = out[source]
+    hits = p.search_for(label)
+    assert len(hits) == 1, (label, hits)
+    r = hits[0]
+    connect(p, fitz.Rect(63, r.y0-2, 533, r.y1+2), dest)
+
+with fitz.open(root/'endpoint.pdf') as ep:
+    sections = {name: starts['endpoint'] + page - 1
+                for level, name, page in ep.get_toc() if level == 1}
+    toc.append([2,'怎样由精度算出充分规模与参考文献',starts['endpoint']+len(ep)])
+shortcut(0, '从一座岛到任意次线性座数', starts['all-sizes'])
+shortcut(0, '精确系数与端点', sections['定理的含义'])
+shortcut(0, '同一批外点，多个岛大小', sections['例外比例中的可计算函数'])
+shortcut(0, '可见的空五边形', sections['几乎每个外点看见的空五边形'])
+shortcut(0, '接近一条三次曲线的点集', sections['接近一条三次曲线时的直接界'])
+shortcut(0, '进入分篇目录', 1)
+shortcut(1, '怎样看待旧稿中的问题', sections['上界构造与端点以上的例外比例'])
+shortcut(1, '两条证明路线', starts['almost-all-viewers']-1)
+shortcut(1, '返回成果导读', 0)
 for i,(file,title) in enumerate(chapters,1):
     src=starts[file]
     end = starts[chapters[i][0]] if i<len(chapters) else len(out)
@@ -70,7 +93,7 @@ for i,(file,title) in enumerate(chapters,1):
                 for rect in page.search_for(name+'.pdf'):
                     connect(page,rect,first)
         if j==src:
-            connect(page,fitz.Rect(0,0,595,24),0)
+            connect(page,fitz.Rect(0,0,595,24),1)
 out.set_toc(toc,collapse=1)
 out.set_metadata({'title':'从一个外点到几乎每个外点 · 证明合订本','subject':'大直线或大可见团猜想'})
 out.save(build/'viewer-proofs.pdf',garbage=3,deflate=True)
@@ -83,7 +106,8 @@ with fitz.open(build/'viewer-proofs.pdf') as test:
     assert len(expected)==len(actual)
     for x,y in zip(sorted(actual),sorted(expected)):
         assert x[:2]==y[:2] and abs(x[2]-y[2])<.2,(x,y)
-    assert [link['page'] for link in test[0].get_links()]==list(starts.values())
+    assert len(test[0].get_links())==6
+    assert [x['page'] for x in test[1].get_links()][:len(chapters)]==list(starts.values())
     assert not [p.number+1 for p in test if '??' in p.get_text()]
     assert all(len(p.get_text())>80 for p in test)
     print('Navigation and text checks OK')

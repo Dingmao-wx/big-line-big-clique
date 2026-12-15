@@ -1,29 +1,46 @@
 \documentclass[UTF8,12pt,fontset=fandol,a4paper]{ctexart}
-\usepackage[margin=24mm]{geometry}
-\usepackage{amsmath,amssymb,xcolor,tabularx,booktabs,array}
+\usepackage[margin=23mm,top=20mm,bottom=20mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor,booktabs,array}
 \definecolor{ink}{HTML}{104659}
 \definecolor{rust}{HTML}{A04726}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
-\linespread{1.17}
+\setlength{\emergencystretch}{2em}
+\linespread{1.22}
+\newcommand{\mast}[2]{{\small\color{ink}大直线或大可见团猜想\quad / \quad 外点与可见岛\hfill #1}\par
+{\color{ink}\rule{\textwidth}{.8pt}}\par\vspace{8pt}
+{\LARGE\bfseries #2}\par\vspace{12pt}}
+\newcommand{\topic}[2]{\par\vspace{10pt}{\large\bfseries\color{ink}#1}\hfill{\small\color{rust}#2}\par\vspace{3pt}}
 \begin{document}
-{\small\color{ink}大直线或大可见团猜想\quad / \quad 外点与可见岛\hfill 证明合订本}\par
-{\color{ink}\rule{\textwidth}{.8pt}}\par
-\vspace{7pt}
-{\LARGE\bfseries 从一个外点到几乎每个外点}\par
-\vspace{12pt}
-固定 \(b\ge4\) 和 \(M\ge1\)。在无 \(b\) 点共线的 \(n\) 点集中，每个外点 \(p\) 各自选取它完整看见的两两不交的 \(M\) 点岛，最多可选 \(\nu_M(p;P)\) 座。对任意整数门槛 \(1\le t=o(n)\)，有
+\mast{成果导读\quad 2026 年 12 月 15 日}{几乎每个外点能看见多少座岛？}
+设 \(P\) 是无 \(b\) 点共线的平面 \(n\) 点集，固定 \(b\ge4\)。岛是 \(P\) 与凸集的非空交。记 \(\nu_m(p)\) 为外点 \(p\in P\) 能完整看见的两两不交的 \(m\) 点岛的最大座数。每个外点可以另选岛族，所有可见性都在原点集中判定。
+\topic{从一座岛到任意次线性座数}{第 01 篇\quad 首页定理}
+固定 \(m\ge1\)。给定任意正整数门槛 \(t(n)=o(n)\)，只有 \(o(n)\) 个外点满足 \(\nu_m(p)<t(n)\)。这一论证不假设一般的共线三元组结构定理 H。它还允许每个外点各自指定 \(o(n)\) 个要避开的点。
+\topic{精确系数与端点}{第 13 篇\quad 第 1 节}
+要求例外点数为 \(o(n)\)。在 Thrubwell 的指定共线三元组定理 H 下，固定 \(m\) 的最优线性系数为
 \[
-       \color{ink}\#\{p\in P:\nu_M(p;P)<t\}=o(n).
+   \color{ink} c_{b,m}=\frac{1}{D_m},\qquad
+   D_m=\left\lfloor\frac{(m+2)^2}{4}\right\rfloor .
 \]
-等价地，给定例外比例 \(\varepsilon>0\)，至少 \((1-\varepsilon)n\) 个点各能看见 \(c(b,M,\varepsilon)n\) 座这样的岛，其中 \(c>0\)，点集充分大。不同外点可以选不同的岛。可见性始终在原点集中判定。\par
+例如 \(m=5\) 时，几乎每个外点至少看见 \(\lceil n/12\rceil\) 座五点岛。五点岛可以含有内点。若将门槛提高到 \((1+\varepsilon)n/D_m\)，固定 \(m\) 的最坏例外比例在极限中为 \(\Theta_m(\varepsilon)\)。
+\topic{同一批外点，多个岛大小}{第 13 篇\quad 第 4 节}
+有至多 \(64M\sqrt{E_b(n)}\,n\) 个例外点。其余每个点同时对所有 \(1\le m\le M\) 达到 \(\lceil n/D_m\rceil\) 的门槛。有限判定定义了 \(E_b(n)\)，H 保证它趋于零。因此可让 \(M\) 增长，只要 \(M\sqrt{E_b(n)}\to0\)。一般情形的判定代价很高。
+\topic{可见的空五边形}{第 13 篇\quad 第 9 节}
+结合 Barát 等的空五边形定理，在 H 下，几乎每个外点各看见至少
+\[
+        \color{ink}\frac{(1-o(1))\,n}{328b^2(8b+1)}
+\]
+个凸包两两不交的空五边形。每个五边形与该外点组成一个六点可见团。
+\topic{接近一条三次曲线的点集}{第 13 篇\quad 第 11 节}
+若只有 \(k\) 个点在一条几何不可约实三次曲线外，则无须 H，同时对 \(1\le m\le n/(1500+25k)\) 保证上述端点，例外点至多 \(69099+1189k\) 个。
+\vfill
+{\small\color{ink}证明合订本\quad / \quad 13 篇研究稿\hfill 进入分篇目录\enspace\(\longrightarrow\)}
+\newpage
+\mast{证明合订本\quad / \quad 目录}{从一个外点到几乎每个外点}
+定性结论从第 01 篇读起。最优系数、统一例外界及空五边形见第 13 篇。各篇保留独立页码，点击表内篇名或导读标题可跳转至正文。侧栏书签可直接定位各节。\par
 \vspace{10pt}
-{\large\bfseries\color{ink}阅读顺序}\par
-\vspace{3pt}
-先读第一篇。点击下表篇名可跳转到各篇首页，侧栏书签可直达各节。页脚和文内引用沿用各篇原页码。表中最后一列给出对应的重点位置。\par
-\vspace{4pt}
 {\small
-\renewcommand{\arraystretch}{1.4}
+\renewcommand{\arraystretch}{1.53}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}>{\color{rust}}l>{\color{ink}}ll@{}}
 \toprule
 编号 & 篇名 & 建议先读\\
@@ -40,13 +57,14 @@
 10 & 避开禁用点的不交岛 & 第 1、4、5 节\\
 11 & 相邻射线在多层截取下的次序 & 第 4、7、8 节\\
 12 & 正比例例外点与投影的原子 & 第 6 至 8 节\\
+13 & 可见岛的端点、例外点数与空五边形 & 第 1、8 至 11 节\\
 \bottomrule
 \end{tabular*}}
-\vspace{13pt}
 
-{\large\bfseries\color{ink}两种数量界}\par
-\vspace{3pt}
-第一篇给出上面的结论，沿用 Thrubwell 的有序三元组与刚性方法。第二篇第 4 节给出经过凸位置子集的另一条归约。该篇第 5 至 7 节与第九篇讨论与例外比例无关的常数，其下界另用 Thrubwell 的指定共线三元组定理 H。\par
-\vspace{7pt}
-第三至十二篇保留各自的证明范围。文中提到的未决步骤指该篇单独能达到的位置。第一篇第 19 页集中列出所用的前置结果。
+\topic{怎样看待旧稿中的问题}{第 13 篇\quad 第 10 节}
+第 01 篇末尾和第 02、09 篇记录了当时的系数上下界。第 13 篇沿用第 02 篇的上界构造，在 H 下给出匹配下界，并进一步证明端点可以取到。上界构造无需 H。新稿仍未给出一般点集上形如 \(O_{b,m}(t)\) 的例外数估计。
+\topic{两条证明路线}{第 01 篇\quad 证明依赖与文献}
+第 01 篇沿用 Thrubwell 的有序三元组和刚性方法。第 13 篇则用 H 保证有限误差函数收敛。H 要求对指定的正密度共线三元组族，存在一条几何不可约实三次曲线承载其中正密度的三元组。
+\vfill
+{\small\color{ink}各篇编号沿用原合订本，第 13 篇为本次增补。\hfill 返回成果导读\enspace\(\longrightarrow\)}
 \end{document}
